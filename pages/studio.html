@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Studio — Configurador de Vehículos | Aura Motors</title>
+  <meta name="description" content="Personalice su próximo vehículo en Aura Studio: elija modelo, color exterior, aros, tapicería, paquetes de equipamiento y simulación en RD$.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: { void: '#060607', base: '#111113', elevated: '#1A1A1E', hairline: '#27272D', red: '#DA291C', yellow: '#FFC000' }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/pages/studio.css">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="studio-shell selection:bg-[#DA291C] selection:text-white min-h-screen flex flex-col">
+
+  <!-- Header consistente -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav border-b border-[#27272D]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 border border-white/30 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
+          <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.2em] text-white leading-none whitespace-nowrap">AURA MOTORS</span>
+          <span class="text-[9px] font-mono-tech tracking-[0.25em] text-[#9E9EA7] uppercase whitespace-nowrap">AURA STUDIO · BESPOKE</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-[11px] font-mono-tech tracking-[0.16em] uppercase whitespace-nowrap">
+        <a href="../index.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Inicio</a>
+        <a href="vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
+        <a href="studio.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Aura Studio</a>
+        <a href="comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
+        <a href="nosotros.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Nosotros</a>
+        <a href="contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="auth-user-container"></div>
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" class="theme-toggle-btn flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all shrink-0">
+          <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <a href="../index.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">INICIO</a>
+      <a href="vehiculos.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CATÁLOGO</a>
+      <a href="studio.html" class="block py-2 text-sm font-mono-tech text-white font-semibold" aria-current="page">AURA STUDIO</a>
+      <a href="comparador.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">COMPARADOR</a>
+      <a href="nosotros.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">NOSOTROS</a>
+      <a href="contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CONTACTO</a>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-28 pb-20 px-6 lg:px-12 max-w-7xl w-full mx-auto space-y-8">
+    <!-- Encabezado editorial -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b pb-6" style="border-color: var(--studio-border);">
+      <div class="space-y-2">
+        <span class="text-xs font-mono-tech tracking-[0.22em] text-[#DA291C] uppercase block">CONFIGURACIÓN A MEDIDA · VALIDACIÓN EN TIEMPO REAL</span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">Aura Studio Configurator</h1>
+        <p class="text-sm max-w-2xl" style="color: var(--studio-ink-sec);">
+          Personalice su unidad en cinco etapas con precios verificados en servidor, reglas técnicas de compatibilidad y cálculo financiero transparente en RD$.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 overflow-x-auto pb-1" id="studio-stepper" role="group" aria-label="Pasos de configuración">
+        <button type="button" class="studio-step-btn is-active" aria-current="step" data-step="1">01 · Modelo</button>
+        <button type="button" class="studio-step-btn" data-step="2">02 · Exterior y Aros</button>
+        <button type="button" class="studio-step-btn" data-step="3">03 · Interior</button>
+        <button type="button" class="studio-step-btn" data-step="4">04 · Equipamiento</button>
+        <button type="button" class="studio-step-btn" data-step="5">05 · Resumen</button>
+      </div>
+    </div>
+
+    <!-- Banner de configuración compartida si viene con ?share= -->
+    <div id="studio-shared-banner" class="hidden p-4 rounded-xl border border-[#FFC000]/40 bg-[#FFC000]/10 text-xs font-mono-tech flex flex-wrap items-center justify-between gap-3">
+      <span id="studio-shared-text"></span>
+      <button type="button" id="studio-shared-dismiss" class="underline">Cerrar aviso</button>
+    </div>
+
+    <!-- Alerta de regla de compatibilidad o error -->
+    <div id="studio-rule-alert" class="hidden p-4 rounded-xl border border-[#DA291C]/50 bg-[#DA291C]/10 text-xs font-mono-tech text-[#DA291C]"></div>
+
+    <!-- Layout Principal 12 columnas -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Escenario visual + Resumen fijo (7 cols en desktop) -->
+      <section class="lg:col-span-7 space-y-5 lg:sticky lg:top-24">
+        <div class="studio-stage-card">
+          <div class="aspect-[16/10] bg-black/80 relative overflow-hidden">
+            <img id="studio-stage-img" src="" alt="Vista previa de configuración Aura Studio" class="w-full h-full object-cover transition-opacity duration-300">
+            <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div id="studio-stage-brand" class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-white/75"></div>
+                <h2 id="studio-stage-title" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Cargando modelo...</h2>
+                <div id="studio-stage-note" class="text-xs text-white/70 mt-0.5"></div>
+              </div>
+              <div class="text-right">
+                <span id="studio-total-label" class="block text-[10px] font-mono-tech uppercase text-white/70">Total configurado</span>
+                <strong id="studio-total-display" class="font-display font-bold text-2xl sm:text-3xl text-white studio-num">RD$ 0</strong>
+              </div>
+            </div>
+          </div>
+          <!-- Thumbnails de galería -->
+          <div id="studio-stage-thumbs" class="p-3 flex items-center gap-2 overflow-x-auto border-t" style="border-color: var(--studio-border);"></div>
+        </div>
+
+        <!-- Desglose compacto en vivo -->
+        <div class="studio-panel rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase" style="color: var(--studio-ink-muted);">Precio Base</span>
+            <strong id="studio-kpi-base" class="font-display text-lg studio-num">RD$ 0</strong>
+          </div>
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase" style="color: var(--studio-ink-muted);">Personalización</span>
+            <strong id="studio-kpi-options" class="font-display text-lg studio-num text-[#FFC000]">+ RD$ 0</strong>
+          </div>
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase" style="color: var(--studio-ink-muted);">Cuota Ref. (20% / 60m)</span>
+            <strong id="studio-kpi-monthly" class="font-display text-lg studio-num text-[#DA291C]">RD$ 0/mes</strong>
+          </div>
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase" style="color: var(--studio-ink-muted);">Opciones Activas</span>
+            <strong id="studio-kpi-count" class="font-display text-lg studio-num">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel de selección del paso actual (5 cols en desktop) -->
+      <section class="lg:col-span-5 studio-panel rounded-2xl p-6 space-y-6">
+        <div id="studio-step-content" class="space-y-5">
+          <div class="text-sm font-mono-tech" style="color: var(--studio-ink-muted);">Cargando opciones de Aura Studio...</div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--studio-border);">
+          <button type="button" id="studio-prev-btn" class="px-4 py-2.5 rounded-xl border text-xs font-mono-tech uppercase font-semibold transition-colors disabled:opacity-40" style="border-color: var(--studio-border);">
+            ← Anterior
+          </button>
+          <button type="button" id="studio-next-btn" aria-describedby="studio-next-help" class="btn-rosso px-5 py-2.5 rounded-xl text-xs font-mono-tech uppercase font-semibold">
+            Siguiente →
+          </button>
+        </div>
+        <p id="studio-next-help" class="aura-form-hint" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#27272D] bg-[#060607] py-10 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-display font-bold text-base tracking-[0.2em] text-white">AURA MOTORS DOMINICANA</span>
+      <div class="flex flex-wrap items-center gap-5 text-[11px]">
+        <a href="../index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="vehiculos.html" class="hover:text-white transition-colors">Catálogo</a>
+        <a href="studio.html" class="text-white font-semibold">Aura Studio</a>
+        <a href="comparador.html" class="hover:text-white transition-colors">Comparador</a>
+        <a href="nosotros.html" class="hover:text-white transition-colors">Nosotros</a>
+        <a href="contacto.html" class="hover:text-white transition-colors">Contacto</a>
+      </div>
+      <span class="text-[10px] text-[#63636E]">© 2026 Aura Motors Dominicana S.R.L.</span>
+    </div>
+  </footer>
+
+  <script src="/js/formularios.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/studio.js"></script>
+</body>
+</html>

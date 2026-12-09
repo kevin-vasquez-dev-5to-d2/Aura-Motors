@@ -1,0 +1,32 @@
+/* ==========================================================================
+   AURA MOTORS — FOOTER.CSS
+   Diseño arquitectónico del pie de página, enlaces y redes sociales
+   ========================================================================== */
+
+footer {
+  border-top: 1px solid var(--aura-hairline);
+  background-color: var(--aura-void);
+  color: var(--aura-text-muted);
+}
+
+footer a {
+  transition: color 0.25s var(--aura-ease), transform 0.25s var(--aura-ease);
+}
+
+footer a:hover {
+  color: var(--aura-text);
+}
+
+/* Iconos de redes sociales */
+footer .social-icon-btn {
+  transition: all 0.3s var(--aura-ease);
+  color: var(--aura-text);
+  border-color: var(--aura-hairline);
+}
+
+footer .social-icon-btn:hover {
+  border-color: var(--aura-red);
+  color: var(--aura-red);
+  background-color: var(--aura-hover);
+  transform: translateY(-2px);
+}

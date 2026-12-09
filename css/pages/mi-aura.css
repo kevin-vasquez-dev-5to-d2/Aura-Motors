@@ -1,0 +1,132 @@
+/* ==========================================================================
+   MI AURA — CONCIERGE DIGITAL DE LUJO
+   Dual-Theme (Claro / Oscuro) con contraste verificado y figuras tabulares
+   ========================================================================== */
+
+:root {
+  --ma-bg: #070709;
+  --ma-sidebar: #0B0B0E;
+  --ma-surface: #111115;
+  --ma-surface-soft: #17171D;
+  --ma-border: rgba(255, 255, 255, 0.1);
+  --ma-ink: #FBFBFD;
+  --ma-ink-sec: #B8B8C4;
+  --ma-ink-muted: #9A9AA7;
+  --ma-accent: #DA291C;
+  --ma-danger-ink: #F5685F;
+  --ma-success-ink: #22C55E;
+}
+
+html.theme-light {
+  --ma-danger-ink: #A32119;
+  --ma-success-ink: #166534;
+  --ma-bg: #F5F6F8;
+  --ma-sidebar: #FFFFFF;
+  --ma-surface: #FFFFFF;
+  --ma-surface-soft: #F1F2F6;
+  --ma-border: #E2E3EA;
+  --ma-ink: #111113;
+  --ma-ink-sec: #3A3B45;
+  --ma-ink-muted: #6C6D7A;
+}
+
+.miaura-body {
+  background-color: var(--ma-bg);
+  color: var(--ma-ink);
+}
+
+.miaura-sidebar {
+  background-color: var(--ma-sidebar);
+}
+
+.miaura-topbar {
+  background-color: var(--ma-sidebar);
+  backdrop-filter: blur(12px);
+}
+
+.miaura-card {
+  background-color: var(--ma-surface);
+  border: 1px solid var(--ma-border);
+}
+
+.miaura-subcard {
+  background-color: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+}
+
+.miaura-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background-color: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  color: var(--ma-ink);
+  font-size: 0.8rem;
+}
+
+.miaura-input:focus {
+  outline: none;
+  border-color: var(--ma-accent);
+}
+
+.miaura-nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  color: var(--ma-ink-sec);
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.miaura-nav-item:hover {
+  background-color: var(--ma-surface-soft);
+  color: var(--ma-ink);
+}
+
+.miaura-nav-item.is-active {
+  background-color: var(--ma-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.miaura-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.miaura-timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  min-width: 90px;
+}
+
+.miaura-timeline-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--ma-border);
+  background: var(--ma-surface-soft);
+  color: var(--ma-ink-muted);
+}
+
+.miaura-timeline-step.is-done .miaura-timeline-dot {
+  background: #16A34A;
+  border-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.miaura-timeline-step.is-current .miaura-timeline-dot {
+  background: var(--ma-accent);
+  border-color: var(--ma-accent);
+  color: #FFFFFF;
+}

@@ -1,0 +1,504 @@
+/* ==========================================================================
+   AURA MOTORS — PANEL DE ADMINISTRACIÓN (ADMIN.CSS)
+   Composición arquitectónica inspirada en la referencia AiDrive,
+   adaptada 100% a la paleta, tipografía y temas Claro / Oscuro de Aura Motors.
+   ========================================================================== */
+
+:root {
+  --adm-bg: #070709;
+  --adm-surface: #111114;
+  --adm-surface-2: #17171B;
+  --adm-surface-3: #1E1E24;
+  --adm-border: #27272E;
+  --adm-border-soft: rgba(255, 255, 255, 0.06);
+  --adm-text: #FBFBFD;
+  --adm-text-muted: #9E9EA7;
+  --adm-text-dim: #9696A1;
+  --adm-accent: #DA291C;
+  --adm-accent-ink: #F5685F;
+  --adm-accent-hover: #EA3A2D;
+  --adm-gold: #FFC000;
+  --adm-green: #28CD41;
+  --adm-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.78);
+  --adm-topbar-bg: rgba(12, 12, 15, 0.88);
+  --adm-rail-bg: #0B0B0E;
+  --adm-nav-bg: #101014;
+  --adm-chart-grid: rgba(255, 255, 255, 0.06);
+  --adm-chart-axis: #71717A;
+}
+
+html.theme-light {
+  --adm-bg: #F3F4F6;
+  --adm-surface: #FFFFFF;
+  --adm-surface-2: #F8F8FA;
+  --adm-surface-3: #EFEFF4;
+  --adm-border: #E2E2E8;
+  --adm-border-soft: rgba(17, 17, 19, 0.07);
+  --adm-text: #111113;
+  --adm-text-muted: #52525B;
+  --adm-text-dim: #60606B;
+  --adm-accent: #DA291C;
+  --adm-accent-ink: #A32119;
+  --adm-accent-hover: #BF1E12;
+  --adm-gold: #795500;
+  --adm-green: #166534;
+  --adm-shadow: 0 12px 32px -12px rgba(17, 17, 19, 0.12), 0 2px 6px rgba(17, 17, 19, 0.04);
+  --adm-topbar-bg: rgba(255, 255, 255, 0.9);
+  --adm-rail-bg: #FAFAFC;
+  --adm-nav-bg: #FFFFFF;
+  --adm-chart-grid: rgba(17, 17, 19, 0.07);
+  --adm-chart-axis: #71717A;
+}
+
+body.admin-body {
+  background-color: var(--adm-bg) !important;
+  color: var(--adm-text) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SHELL DE DASHBOARD 2-TIER SIDEBAR + TOPBAR (COMPOSICIÓN AIDRIVE)
+   ========================================================================== */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--adm-bg);
+}
+
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  background-color: var(--adm-nav-bg);
+  border-right: 1px solid var(--adm-border);
+  transition: width 0.25s var(--aura-ease), transform 0.25s var(--aura-ease);
+}
+
+/* Tier 1: Rail estrecho de iconos (64px) */
+.admin-rail {
+  width: 64px;
+  flex-shrink: 0;
+  background-color: var(--adm-rail-bg);
+  border-right: 1px solid var(--adm-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+  gap: 8px;
+}
+
+.admin-rail-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--adm-text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.admin-rail-btn:hover {
+  color: var(--adm-text);
+  background-color: var(--adm-surface-3);
+}
+
+.admin-rail-btn.is-active {
+  background-color: var(--adm-accent);
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px -4px rgba(218, 41, 28, 0.55);
+}
+
+/* Tier 2: Navegación secundaria por módulos (216px) */
+.admin-subnav {
+  width: 216px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  overflow-y: auto;
+  background-color: var(--adm-nav-bg);
+  transition: width 0.25s var(--aura-ease), opacity 0.2s ease, padding 0.25s ease;
+}
+
+.admin-shell.is-collapsed .admin-subnav {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--adm-text-muted);
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.admin-nav-link:hover {
+  color: var(--adm-text);
+  background-color: var(--adm-surface-2);
+}
+
+.admin-nav-link.is-active {
+  color: var(--adm-text);
+  background-color: var(--adm-surface-3);
+  border-color: var(--adm-border);
+  font-weight: 600;
+}
+
+.admin-nav-link.is-active .admin-nav-dot {
+  background-color: var(--adm-accent);
+  box-shadow: 0 0 8px rgba(218, 41, 28, 0.65);
+}
+
+.admin-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--adm-text-dim);
+  flex-shrink: 0;
+}
+
+/* Main container shifts according to sidebar width */
+.admin-main-wrap {
+  flex: 1;
+  min-width: 0;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.25s var(--aura-ease);
+}
+
+.admin-shell.is-collapsed .admin-main-wrap {
+  margin-left: 64px;
+}
+
+@media (max-width: 1023px) {
+  .admin-main-wrap,
+  .admin-shell.is-collapsed .admin-main-wrap {
+    margin-left: 0;
+  }
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-sidebar.is-mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Topbar compacta */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 62px;
+  background-color: var(--adm-topbar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--adm-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+/* Tarjetas & Superficies */
+.admin-card {
+  min-width: 0;
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 12px;
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-card-subtle {
+  background-color: var(--adm-surface-2);
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   FILA HORIZONTAL DE VEHÍCULOS (ESTILO AIDRIVE EN MODO CLARO Y OSCURO)
+   ========================================================================== */
+.showcase-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+}
+
+.showcase-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.showcase-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.showcase-scroll::-webkit-scrollbar-thumb {
+  background: var(--adm-border);
+  border-radius: 999px;
+}
+
+.showcase-vehicle-card {
+  flex: 0 0 252px;
+  scroll-snap-align: start;
+  background-color: var(--adm-surface-2);
+  border: 1px solid var(--adm-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.showcase-vehicle-card:hover {
+  border-color: var(--adm-accent);
+  transform: translateY(-2px);
+}
+
+/* Badges semánticos limpios (sin píldoras saturadas) */
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.adm-badge-green {
+  background: rgba(40, 205, 65, 0.12);
+  color: var(--adm-green);
+  border-color: rgba(40, 205, 65, 0.3);
+}
+
+.adm-badge-gold {
+  background: rgba(255, 192, 0, 0.12);
+  color: var(--adm-gold);
+  border-color: rgba(255, 192, 0, 0.35);
+}
+
+.adm-badge-red {
+  background: rgba(218, 41, 28, 0.12);
+  color: var(--adm-accent-ink);
+  border-color: rgba(218, 41, 28, 0.35);
+}
+
+.adm-badge-muted {
+  background: var(--adm-surface-3);
+  color: var(--adm-text-muted);
+  border-color: var(--adm-border);
+}
+
+/* Tablas administrativas */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 11px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-text-dim);
+  border-bottom: 1px solid var(--adm-border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--adm-border-soft);
+  color: var(--adm-text);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--adm-surface-2);
+}
+
+/* Inputs & Botones administrativos */
+.adm-input,
+.adm-select,
+.adm-textarea {
+  width: 100%;
+  background-color: var(--adm-surface-2);
+  border: 1px solid var(--adm-border);
+  color: var(--adm-text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  outline: none;
+  border-color: var(--adm-accent);
+  box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.14);
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: 1px solid var(--adm-border);
+  background-color: var(--adm-surface-2);
+  color: var(--adm-text);
+}
+
+.adm-btn:hover:not(:disabled) {
+  border-color: var(--adm-text-muted);
+  background-color: var(--adm-surface-3);
+}
+
+.adm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background-color: var(--adm-accent);
+  border-color: var(--adm-accent);
+  color: #FFFFFF !important;
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background-color: var(--adm-accent-hover);
+  border-color: var(--adm-accent-hover);
+  box-shadow: 0 6px 18px -4px rgba(218, 41, 28, 0.55);
+}
+
+.adm-btn-danger {
+  background-color: rgba(218, 41, 28, 0.12);
+  border-color: rgba(218, 41, 28, 0.35);
+  color: var(--adm-accent-ink);
+}
+
+.adm-btn-danger:hover:not(:disabled) {
+  background-color: var(--adm-accent);
+  color: #FFFFFF !important;
+}
+
+/* Override global.css theme-light rules that look too broad for admin */
+html.theme-light body.admin-body,
+html.theme-light .admin-shell,
+html.theme-light .admin-main-wrap {
+  background-color: var(--adm-bg) !important;
+}
+
+html.theme-light .admin-sidebar,
+html.theme-light .admin-subnav,
+html.theme-light .admin-card {
+  background-color: var(--adm-surface) !important;
+  border-color: var(--adm-border) !important;
+}
+
+html.theme-light .admin-card-subtle,
+html.theme-light .showcase-vehicle-card {
+  background-color: var(--adm-surface-2) !important;
+  border-color: var(--adm-border) !important;
+}
+
+html.theme-light .admin-nav-link.is-active {
+  background-color: var(--adm-surface-3) !important;
+  color: #111113 !important;
+}
+
+html.theme-light .adm-btn-primary,
+html.theme-light .adm-btn-primary * {
+  color: #FFFFFF !important;
+}
+
+html.theme-light .admin-rail-btn.is-active,
+html.theme-light .admin-rail-btn.is-active * {
+  color: #FFFFFF !important;
+}
+
+/* Impresión para Exportación a PDF */
+#admin-print-area {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #admin-print-area,
+  #admin-print-area * {
+    visibility: visible !important;
+    color: #111113 !important;
+    background: #FFFFFF !important;
+  }
+  #admin-print-area {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+#admin-notif-count.hidden { display: none; }
+
+body.admin-body [class~="text-[var(--adm-accent)]"] { color: var(--adm-accent-ink); }

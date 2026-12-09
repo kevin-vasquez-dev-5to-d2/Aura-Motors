@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar Acceso — Aura Motors Dominicana</title>
+  <meta name="description" content="Solicite un enlace seguro de recuperación de contraseña para su cuenta en Aura Motors.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: { void: '#060607', base: '#111113', elevated: '#1A1A1E', hairline: '#27272D', red: '#DA291C', yellow: '#FFC000' }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white min-h-screen flex flex-col">
+
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav border-b border-[#27272D]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <a href="/index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 border border-white/30 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
+          <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.2em] text-white leading-none whitespace-nowrap">AURA MOTORS</span>
+          <span class="text-[9px] font-mono-tech tracking-[0.25em] text-[#9E9EA7] uppercase whitespace-nowrap">CONCESIONARIO INTEGRAL</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-[11px] font-mono-tech tracking-[0.16em] uppercase whitespace-nowrap">
+        <a href="/index.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Inicio</a>
+        <a href="/pages/vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
+        <a href="/pages/studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Aura Studio</a>
+        <a href="/pages/comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
+        <a href="/pages/nosotros.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Nosotros</a>
+        <a href="/pages/contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="auth-user-container"></div>
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" class="theme-toggle-btn flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all shrink-0">
+          <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/index.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">INICIO</a>
+      <a href="/pages/vehiculos.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CATÁLOGO</a>
+      <a href="/pages/studio.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">AURA STUDIO</a>
+      <a href="/pages/comparador.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">COMPARADOR</a>
+      <a href="/pages/nosotros.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">NOSOTROS</a>
+      <a href="/pages/contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CONTACTO</a>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-28 pb-20 px-6 lg:px-12 flex items-center justify-center">
+    <div class="w-full max-w-lg bg-[#111113] border border-[#27272D] rounded-2xl p-6 sm:p-10 space-y-6 shadow-2xl">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-mono-tech text-[#DA291C] tracking-[0.22em] uppercase font-semibold block">RECUPERACIÓN SEGURA · AURA MOTORS</span>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight">RECUPERAR CONTRASEÑA</h1>
+        <p class="text-xs sm:text-sm text-[#9E9EA7] font-light leading-relaxed">
+          Ingrese el correo electrónico asociado a su cuenta para recibir un enlace de un solo uso válido por 30 minutos.
+        </p>
+      </div>
+
+      <div id="rec-alert" role="status" class="hidden p-3.5 rounded-xl border text-xs font-mono-tech leading-relaxed"></div>
+
+      <form id="rec-form" class="space-y-4 text-xs font-mono-tech">
+        <div class="space-y-1.5">
+          <label for="rec-email" class="block text-[#9E9EA7] uppercase">Correo Electrónico *</label>
+          <input id="rec-email" required placeholder="usuario@correo.do" class="w-full px-4 py-3 bg-[#1A1A1E] border border-[#27272D] rounded-xl text-white placeholder-[#63636E] focus:outline-none focus:border-white" name="email" type="email" autocomplete="email" maxlength="180" data-aura-rule="email" enterkeyhint="next">
+        </div>
+        <button id="rec-submit" type="submit" class="w-full btn-rosso py-3.5 rounded-xl font-semibold uppercase tracking-wider">
+          ENVIAR ENLACE DE RECUPERACIÓN
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-[#27272D] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech text-[#9E9EA7]">
+        <a href="/pages/restablecer.html" class="text-[#FFC000] hover:underline uppercase">Ya tengo un código de recuperación →</a>
+        <a href="/index.html" class="hover:text-white transition-colors">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#27272D] bg-[#060607] py-10 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-display font-bold text-base tracking-[0.2em] text-white">AURA MOTORS DOMINICANA</span>
+      <div class="flex flex-wrap items-center gap-5 text-[11px]">
+        <a href="/index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="/pages/vehiculos.html" class="hover:text-white transition-colors">Catálogo</a>
+        <a href="/pages/studio.html" class="hover:text-white transition-colors">Aura Studio</a>
+        <a href="/pages/nosotros.html" class="hover:text-white transition-colors">Nosotros</a>
+        <a href="/pages/contacto.html" class="hover:text-white transition-colors">Contacto</a>
+      </div>
+      <span class="text-[10px] text-[#63636E]">© 2026 Aura Motors Dominicana S.R.L.</span>
+    </div>
+  </footer>
+
+  <script src="/js/formularios.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('rec-form');
+        const alertEl = document.getElementById('rec-alert');
+
+        function setAlert(msg, ok) {
+          if (!alertEl) return;
+          alertEl.className = ok
+            ? 'p-3.5 rounded-xl bg-[#28CD41]/10 border border-[#28CD41]/40 text-xs font-mono-tech text-[#28CD41] leading-relaxed'
+            : 'p-3.5 rounded-xl bg-[#DA291C]/10 border border-[#DA291C]/40 text-xs font-mono-tech text-[#DA291C] leading-relaxed';
+          alertEl.textContent = msg;
+          alertEl.classList.remove('hidden');
+        }
+
+        form?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          alertEl?.classList.add('hidden');
+          const email = document.getElementById('rec-email')?.value.trim() || '';
+          const finish = AuraForms.begin(form);
+          if (!finish) return;
+          try {
+            const res = await fetch('/api/auth/recover', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+              body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'No se pudo procesar la solicitud.');
+            setAlert(data.message, true);
+          } catch (err) {
+            setAlert(AuraForms.errorText(err), false);
+          } finally {
+            finish();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

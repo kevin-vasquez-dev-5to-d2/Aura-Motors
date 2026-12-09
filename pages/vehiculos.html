@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Completo de Vehículos — Aura Motors</title>
+  <meta name="description" content="Explore nuestro inventario completo de vehículos nuevos 0 km y usados certificados en RD$. SUVs 4x4, pickups, sedanes, híbridos y deportivos.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              void: '#060607',
+              base: '#111113',
+              elevated: '#1A1A1E',
+              hover: '#24242A',
+              hairline: '#27272D',
+              focus: '#404048',
+              red: '#DA291C',
+              'red-hover': '#EA3A2D',
+              yellow: '#FFC000',
+              'yellow-hover': '#FFD033'
+            }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Estilos modulares organizados por responsabilidad -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/vehicle-detail.css">
+  <link rel="stylesheet" href="../css/pages/vehiculos.css">
+
+  <!-- Inicialización inmediata del tema visual (Claro / Oscuro) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
+
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav border-b border-[#27272D]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 border border-white/30 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
+          <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.2em] text-white leading-none whitespace-nowrap">AURA MOTORS</span>
+          <span class="text-[9px] font-mono-tech tracking-[0.25em] text-[#9E9EA7] uppercase whitespace-nowrap">CONCESIONARIO INTEGRAL</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-[11px] font-mono-tech tracking-[0.18em] uppercase whitespace-nowrap">
+        <a href="../index.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Inicio</a>
+        <a href="vehiculos.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Catálogo</a>
+        <a href="studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Studio</a>
+        <a href="comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
+        <a href="nosotros.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Nosotros</a>
+        <a href="contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+      </nav>
+
+      <!-- Acciones de escritorio: Selector de Tema + Botón Consultar -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="auth-user-container"></div>
+
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema (Claro / Oscuro)" class="theme-toggle-btn flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all duration-300 shrink-0">
+          <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="contacto.html" class="hidden sm:inline-flex btn-rosso px-4 py-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase whitespace-nowrap shrink-0">
+          CONSULTAR
+        </a>
+
+        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <a href="../index.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">INICIO</a>
+      <a href="vehiculos.html" class="block py-2 text-sm font-mono-tech text-white font-semibold" aria-current="page">CATÁLOGO DE VEHÍCULOS</a>
+      <a href="nuevos.html" class="block py-2 text-sm font-mono-tech text-[#DA291C]">VEHÍCULOS NUEVOS (0 KM)</a>
+      <a href="usados.html" class="block py-2 text-sm font-mono-tech text-[#FFC000]">VEHÍCULOS USADOS CERTIFICADOS</a>
+      <a href="studio.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">AURA STUDIO</a>
+      <a href="comparador.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">COMPARADOR DE VEHÍCULOS</a>
+      <a href="nosotros.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">NOSOTROS &amp; IDENTIDAD</a>
+      <a href="contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CONTACTO &amp; CITAS</a>
+
+      <div class="pt-3 border-t border-[#27272D] flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-[#9E9EA7]">TEMA VISUAL</span>
+        <button id="mobile-theme-toggle" type="button" class="mobile-theme-toggle-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-[#111113] text-xs font-mono-tech text-white">
+          <span id="mobile-theme-label">MODO CLARO</span>
+          <svg class="w-3.5 h-3.5 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-3.5 h-3.5 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-10">
+    
+    <!-- Hero Banner Catálogo -->
+    <div class="border-b border-[#27272D] pb-8 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111113] border border-[#27272D] text-xs font-mono-tech text-[#DA291C]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#DA291C]"></span>
+        <span>INVENTARIO MULTI-GAMA OFICIAL 2026</span>
+      </div>
+      <h1 class="font-display font-bold text-4xl sm:text-6xl text-white uppercase tracking-wide">
+        CATÁLOGO DE VEHÍCULOS
+      </h1>
+      <p class="text-sm text-[#9E9EA7] max-w-2xl font-light">
+        Su concesionario integral: SUVs 4x4 (Toyota Fortuner, Land Cruiser), pickups de trabajo y aventura, berlinas de lujo, híbridos de alta eficiencia y deportivos icónicos. Precios en Pesos Dominicanos (RD$).
+      </p>
+    </div>
+
+    <!-- Barra de Búsqueda y Filtros Combinados -->
+    <div class="space-y-4 bg-[#111113] p-5 rounded-2xl border border-[#27272D]">
+      
+      <!-- Fila Superior: Buscador y Contador -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Buscador en tiempo real -->
+        <div class="relative flex-1 max-w-md">
+          <input
+            id="catalog-search-input"
+            type="text"
+            placeholder="Buscar por modelo, marca o versión (ej. Fortuner, Hilux, Camry, BMW)..."
+            class="w-full pl-10 pr-4 py-2.5 bg-[#1A1A1E] border border-[#27272D] focus:border-white rounded-xl text-xs font-mono-tech text-white placeholder-[#63636E] focus:outline-none transition-colors"
+          >
+          <svg class="w-4 h-4 text-[#9E9EA7] absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Contador, ordenamiento y cambio de vista -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="vehicle-results-count" class="text-xs font-mono-tech text-[#9E9EA7] font-medium">
+            12 vehículos disponibles
+          </span>
+          <select id="catalog-sort-select" aria-label="Ordenar vehículos" class="px-3 py-1.5 rounded-lg bg-[#1A1A1E] border border-[#27272D] text-xs font-body text-white focus:outline-none">
+            <option value="relevant">Más relevantes</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="year-desc">Año más reciente</option>
+            <option value="mileage-asc">Menor kilometraje</option>
+          </select>
+          <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-[#1A1A1E] border border-[#27272D]">
+            <button type="button" data-catalog-view="grid" class="px-2.5 py-1 rounded text-xs font-body bg-white text-black font-semibold" title="Vista en cuadrícula">Cuadrícula</button>
+            <button type="button" data-catalog-view="list" class="px-2.5 py-1 rounded text-xs font-body text-[#9E9EA7]" title="Vista horizontal">Lista</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila Inferior: Botones de Categoría de Carrocería y Condición -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#27272D]/60">
+        
+        <!-- Categorías -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-category-filter="all" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase bg-white text-black font-semibold transition-all">
+            TODAS LAS CATEGORÍAS
+          </button>
+          <button data-category-filter="suv" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase text-[#9E9EA7] hover:text-white transition-all">
+            SUVS & JEEPETAS 4X4
+          </button>
+          <button data-category-filter="pickup" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase text-[#9E9EA7] hover:text-white transition-all">
+            PICKUPS & CAMIONETAS
+          </button>
+          <button data-category-filter="sedan" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase text-[#9E9EA7] hover:text-white transition-all">
+            SEDANES & GLP
+          </button>
+          <button data-category-filter="compacto" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase text-[#9E9EA7] hover:text-white transition-all">
+            COMPACTOS URBANOS
+          </button>
+          <button data-category-filter="deportivo" class="px-4 py-2 rounded-xl text-xs font-mono-tech uppercase text-[#9E9EA7] hover:text-[#DA291C] transition-all">
+            DEPORTIVOS
+          </button>
+        </div>
+
+        <!-- Condición: Nuevo o Usado -->
+        <div class="flex items-center gap-1.5 bg-[#1A1A1E] p-1 rounded-xl border border-[#27272D]">
+          <button data-condition-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-mono-tech uppercase bg-white text-black font-semibold">TODOS</button>
+          <button data-condition-filter="Nuevo" class="px-3 py-1.5 rounded-lg text-xs font-mono-tech uppercase text-[#DA291C]">0 KM</button>
+          <button data-condition-filter="Usado" class="px-3 py-1.5 rounded-lg text-xs font-mono-tech uppercase text-[#FFC000]">USADOS</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Estado vacío si la búsqueda no arroja resultados -->
+    <div id="catalog-empty-state" class="hidden text-center py-20 bg-[#111113] rounded-2xl border border-[#27272D] space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[#1A1A1E] flex items-center justify-center text-[#9E9EA7]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="font-display font-bold text-xl text-white uppercase">No se encontraron unidades</h3>
+      <p class="text-xs text-[#9E9EA7] max-w-sm mx-auto">
+        No hay vehículos que coincidan con los filtros seleccionados. Intente ajustar el término de búsqueda o la categoría.
+      </p>
+      <div class="pt-2">
+        <button id="empty-state-reset-btn" type="button" class="px-5 py-2.5 rounded-lg bg-[#DA291C] hover:bg-[#EA3A2D] text-white text-xs font-mono-tech uppercase font-semibold transition-colors cursor-pointer">
+          Restablecer filtros
+        </button>
+      </div>
+    </div>
+
+    <!-- Grilla de Vehículos -->
+    <div id="vehicles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      
+      <!-- 1. Hyundai Sonata LF 2.0 LPi (Sedán - Ícono Dominicano) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="sedan"
+        data-title="Hyundai Sonata LF 2.0 LPi Smart"
+        data-brand="Hyundai"
+        data-model="Sonata"
+        data-sku="AM-2022-01"
+        data-year="2022"
+        data-price-rd="RD$ 845,000"
+        data-price-numeric="845000"
+        data-mileage="34,200 km"
+        data-power="155 CV / 196 Nm"
+        data-transmission="Automática Shiftronic 6 Vel."
+        data-traction="Delantera FWD"
+        data-fuel="Gas Licuado LPi (Original de Fábrica)"
+        data-capacity="5 Pasajeros Cómodos"
+        data-image="/src/assets/images/hyundai_sonata_lf_1794259285846.jpg"
+        data-desc="El sedán por excelencia de República Dominicana. Motor 2.0L a gas LPi original de fábrica de altísimo rendimiento y mínimo costo por kilómetro. Interior espacioso en piel negra, pantalla táctil con Apple CarPlay/Android Auto, cámara de reversa y llave inteligente."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/hyundai_sonata_lf_1794259285846.jpg" alt="Hyundai Sonata LF LPi" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#28CD41] text-[#28CD41] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ GLP LPi ORIGINAL · USADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            SEDÁN · 2022
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">HYUNDAI · ÍCONO DOMINICANO</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">34,200 KM</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">SONATA LF 2.0 LPi</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Combustible: <strong class="text-white">GLP LPi Fábrica</strong></span>
+            <span>Transmisión: <strong class="text-white">Aut. 6 Vel.</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 845,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Toyota Vitz F 1.3L (Compacto - Favorito Dominicano) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="compacto"
+        data-title="Toyota Vitz F 1.3L VVT-i Eco"
+        data-brand="Toyota"
+        data-model="Vitz"
+        data-sku="AM-2021-02"
+        data-year="2021"
+        data-price-rd="RD$ 625,000"
+        data-price-numeric="625000"
+        data-mileage="38,500 km"
+        data-power="99 CV VVT-i"
+        data-transmission="Automática Super CVT-i"
+        data-traction="Delantera FWD"
+        data-fuel="Gasolina (22 km / litro)"
+        data-capacity="5 Pasajeros"
+        data-image="/src/assets/images/toyota_vitz_hatch_1794259286877.jpg"
+        data-desc="El hatchback más querido y buscado en República Dominicana por su legendaria fiabilidad japonesa. Motor 1.3L de mínimo consumo, aire acondicionado congelando, cámara de retroceso, 5 puertas y facilidad insuperable de estacionamiento."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/toyota_vitz_hatch_1794259286877.jpg" alt="Toyota Vitz Hatchback" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ RECIÉN IMPORTADO · USADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            COMPACTO · 2021
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">TOYOTA · COMPACTO URBANO</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">22 KM/L</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">VITZ F 1.3L ECO</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Motor: <strong class="text-white">1.3L VVT-i</strong></span>
+            <span>Odómetro: <strong class="text-white">38,500 km</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 625,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. Toyota Hilux SR5 4x4 (Camioneta - La Reina de RD) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Nuevo"
+        data-category="Nuevo"
+        data-body-type="pickup camioneta"
+        data-title="Toyota Hilux SR5 4x4 2.8 D-4D Doble Cabina"
+        data-brand="Toyota"
+        data-model="Hilux"
+        data-sku="AM-2025-03"
+        data-year="2025"
+        data-price-rd="RD$ 3,450,000"
+        data-price-numeric="3450000"
+        data-mileage="0 km"
+        data-power="204 CV / 500 Nm"
+        data-transmission="Automática Secuencial 6 Vel."
+        data-traction="4x4 con Bloqueo y Reductora"
+        data-fuel="Diésel 2.8 D-4D Turbo"
+        data-capacity="5 Pasajeros · 1 Ton Carga"
+        data-image="/src/assets/images/toyota_hilux_truck_1794259286378.jpg"
+        data-desc="La camioneta pickup insustituible en República Dominicana. Tracción 4x4 con caja reductora y bloqueo de diferencial trasero, estribos tubulares, protector de cama bedliner resistente, capacidad de carga de 1 tonelada y 3,500 kg de remolque."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/toyota_hilux_truck_1794259286378.jpg" alt="Toyota Hilux 4x4 Doble Cabina" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#DA291C] text-[#DA291C] text-[10px] font-mono-tech uppercase font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#DA291C] animate-pulse"></span> 0 KM · NUEVO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            PICKUP 4X4 · 2025
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">TOYOTA · LA CAMIONETA DE RD</span>
+              <span class="text-[10px] font-mono-tech text-[#DA291C]">4X4 REDUCTORA</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">HILUX SR5 4X4 2.8 D-4D</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Potencia: <strong class="text-white">204 CV / 500 Nm</strong></span>
+            <span>Carga: <strong class="text-white">1 Tonelada Útil</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 3,450,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. Toyota Land Cruiser Prado TXL (Jeepeta - Símbolo Dominicano) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Nuevo"
+        data-category="Nuevo"
+        data-body-type="suv jeepeta"
+        data-title="Toyota Land Cruiser Prado TXL 2.8 D-4D"
+        data-brand="Toyota"
+        data-model="Prado"
+        data-sku="AM-2025-04"
+        data-year="2025"
+        data-price-rd="RD$ 5,850,000"
+        data-price-numeric="5850000"
+        data-mileage="0 km"
+        data-power="204 CV / 500 Nm"
+        data-transmission="Automática Direct Shift 6 Vel."
+        data-traction="4WD Permanente con Bloqueo Torsen"
+        data-fuel="Diésel 2.8 D-4D Turbo Intercooler"
+        data-capacity="7 Pasajeros VIP (3 Filas)"
+        data-image="/src/assets/images/toyota_prado_txl_1794259287371.jpg"
+        data-desc="El símbolo indiscutible de jerarquía y confort familiar en la República Dominicana: 'La Prado'. Configuración TXL con 3 filas de asientos en cuero, neverita CoolBox en consola central, climatizador digital bizona trasero, sunroof y estribos con iluminación de cortesía."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/toyota_prado_txl_1794259287371.jpg" alt="Toyota Prado TXL" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#DA291C] text-[#DA291C] text-[10px] font-mono-tech uppercase font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#DA291C] animate-pulse"></span> 0 KM · NUEVO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            JEEPETA · 2025
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">TOYOTA · 'LA PRADO'</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">COOLBOX</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">PRADO TXL 2.8 D-4D</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Asientos: <strong class="text-white">3 Filas / 7 Plazas</strong></span>
+            <span>Tracción: <strong class="text-white">4WD Bloqueo</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 5,850,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 5. Kia K5 SX Turbo (Sedán Deportivo) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="sedan"
+        data-title="Kia K5 SX 2.0 Turbo GT-Line"
+        data-brand="Kia"
+        data-model="K5"
+        data-sku="AM-2022-05"
+        data-year="2022"
+        data-price-rd="RD$ 895,000"
+        data-price-numeric="895000"
+        data-mileage="29,800 km"
+        data-power="160 CV"
+        data-transmission="Automática Deportiva 6 Vel."
+        data-traction="Delantera FWD"
+        data-fuel="Gas Licuado LPi / Gasolina"
+        data-capacity="5 Pasajeros"
+        data-image="/src/assets/images/kia_k5_sedan_1794259289397.jpg"
+        data-desc="El sedán deportivo que domina las avenidas de Santo Domingo. Diseño vanguardista con faros LED 'Heartbeat', rines bitono de 18 pulgadas, asientos deportivos en cuero con costuras rojas, pantalla panorámica digital con cargador inalámbrico y techo panorámico."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/kia_k5_sedan_1794259289397.jpg" alt="Kia K5 Sedán Deportivo" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ USADO CERTIFICADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            SEDÁN · 2022
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">KIA · SEDÁN GT-LINE</span>
+              <span class="text-[10px] font-mono-tech text-[#FFC000]">29,800 KM</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">K5 SX 2.0 GT-LINE</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Techo: <strong class="text-white">Panorámico Doble</strong></span>
+            <span>Rines: <strong class="text-white">18" GT-Line Bitono</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 895,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 6. Honda CR-V EX-L AWD (Jeepeta Familiar) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="suv jeepeta"
+        data-title="Honda CR-V EX-L 1.5 Turbo AWD"
+        data-brand="Honda"
+        data-model="CR-V"
+        data-sku="AM-2022-06"
+        data-year="2022"
+        data-price-rd="RD$ 1,680,000"
+        data-price-numeric="1680000"
+        data-mileage="31,200 km"
+        data-power="190 CV Earth Dreams"
+        data-transmission="CVT con Modo Sport"
+        data-traction="Real Time AWD Inteligente"
+        data-fuel="Gasolina Turbo 1.5L"
+        data-capacity="5 Pasajeros Familiares"
+        data-image="/src/assets/images/honda_crv_suv_1794259290558.jpg"
+        data-desc="La Jeepeta predilecta de las familias dominicanas por su durabilidad y altísimo valor de reventa. Versión EX-L con techo solar eléctrico, compuerta trasera automática con sensor de pie, asientos en piel genuina, suite de seguridad Honda Sensing y tracción integral AWD."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/honda_crv_suv_1794259290558.jpg" alt="Honda CR-V AWD" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ USADO CERTIFICADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            JEEPETA AWD · 2022
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">HONDA · JEEPETA FAMILIAR</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">AWD INTEGRAL</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">CR-V EX-L 1.5 TURBO</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Potencia: <strong class="text-white">190 CV Turbo</strong></span>
+            <span>Interior: <strong class="text-white">Cuero · Sunroof</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 1,680,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 7. Honda Civic Touring (Sedán Deportivo) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="sedan coupe"
+        data-title="Honda Civic Touring 1.5 Turbo"
+        data-brand="Honda"
+        data-model="Civic"
+        data-sku="AM-2023-07"
+        data-year="2023"
+        data-price-rd="RD$ 1,420,000"
+        data-price-numeric="1420000"
+        data-mileage="24,500 km"
+        data-power="182 CV / 240 Nm"
+        data-transmission="CVT con Paddle Shifters"
+        data-traction="Delantera FWD"
+        data-fuel="Gasolina 1.5L VTEC Turbo"
+        data-capacity="5 Pasajeros"
+        data-image="/src/assets/images/honda_civic_sedan_1794259289266.jpg"
+        data-desc="Un ícono de la pasión automotriz en Quisqueya. Nivel de equipamiento Touring con sistema de audio premium Bose de 12 bocinas, asientos de cuero eléctricos, pantalla táctil de 9 pulgadas con Apple CarPlay inalámbrico, rines de 18 pulgadas y escape deportivo."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/honda_civic_sedan_1794259289266.jpg" alt="Honda Civic Touring Turbo" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ USADO CERTIFICADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            SEDÁN SPORT · 2023
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">HONDA · 'EL CIVIC'</span>
+              <span class="text-[10px] font-mono-tech text-[#DA291C]">1.5L VTEC TURBO</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">CIVIC TOURING 1.5 TURBO</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Audio: <strong class="text-white">Bose 12 Bocinas</strong></span>
+            <span>Potencia: <strong class="text-white">182 CV VTEC</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 1,420,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 8. Toyota 4Runner Limited 4x4 (Jeepeta Todoterreno) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="suv jeepeta"
+        data-title="Toyota 4Runner Limited 4x4 V6"
+        data-brand="Toyota"
+        data-model="4Runner"
+        data-sku="AM-2022-08"
+        data-year="2022"
+        data-price-rd="RD$ 3,150,000"
+        data-price-numeric="3150000"
+        data-mileage="36,000 km"
+        data-power="270 CV / 377 Nm"
+        data-transmission="Automática ECT 5 Vel."
+        data-traction="4x4 Full-Time con Reductora"
+        data-fuel="Gasolina 4.0L V6 DOHC"
+        data-capacity="7 Pasajeros (3 Filas)"
+        data-image="/src/assets/images/toyota_4runner_suv_1794259290664.jpg"
+        data-desc="La Jeepeta todoterreno por excelencia para aventuras en las dunas de Baní, ríos de Jarabacoa o autovías del Este. Versión Limited con rines pulidos de 20 pulgadas, suspensión X-REAS deportiva, asientos ventilados en piel camel y compuerta trasera con ventana corrediza eléctrica."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/toyota_4runner_suv_1794259290664.jpg" alt="Toyota 4Runner Limited 4x4" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ USADO CERTIFICADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            JEEPETA 4X4 · 2022
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">TOYOTA · 'LA 4RUNNER'</span>
+              <span class="text-[10px] font-mono-tech text-[#DA291C]">4.0L V6 4X4</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">4RUNNER LIMITED 4X4</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Motor: <strong class="text-white">4.0L V6 270 CV</strong></span>
+            <span>Asientos: <strong class="text-white">3 Filas de Piel</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 3,150,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 9. Toyota Fortuner Legender 4x4 (SUV 7 Plazas) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Nuevo"
+        data-category="Nuevo"
+        data-body-type="suv jeepeta"
+        data-title="Toyota Fortuner Legender 4x4 2.8 D-4D"
+        data-brand="Toyota"
+        data-model="Fortuner"
+        data-sku="AM-2025-09"
+        data-year="2025"
+        data-price-rd="RD$ 4,650,000"
+        data-price-numeric="4650000"
+        data-mileage="0 km"
+        data-power="204 CV / 500 Nm"
+        data-transmission="Automática Secuencial 6 Vel."
+        data-traction="4x4 con Reductora"
+        data-fuel="Diésel D-4D Turbo"
+        data-capacity="7 Pasajeros (3 Filas)"
+        data-image="/src/assets/images/toyota_fortuner_suv_1794259290778.jpg"
+        data-desc="La SUV todoterreno moderna por excelencia en República Dominicana. Paquete Legender con iluminación Bi-LED, 3 filas de asientos en cuero bitono, tracción 4x4 con bloqueo de diferencial y suite de seguridad Toyota Safety Sense."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/toyota_fortuner_suv_1794259290778.jpg" alt="Toyota Fortuner Legender 4x4" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#DA291C] text-[#DA291C] text-[10px] font-mono-tech uppercase font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#DA291C] animate-pulse"></span> 0 KM · NUEVO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            SUV 4X4 · 2025
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">TOYOTA · SUV 7 PLAZAS</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">3 FILAS CUERO</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">FORTUNER LEGENDER 4X4</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Motor: <strong class="text-white">2.8 D-4D 204 CV</strong></span>
+            <span>Tracción: <strong class="text-white">4x4 Reductora</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 4,650,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 10. Daihatsu Hijet Truck 4x4 (El 'Platanerito') -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="pickup camioneta"
+        data-title="Daihatsu Hijet Truck 4x4 Cabina A/C"
+        data-brand="Daihatsu"
+        data-model="Hijet"
+        data-sku="AM-2021-10"
+        data-year="2021"
+        data-price-rd="RD$ 485,000"
+        data-price-numeric="485000"
+        data-mileage="32,000 km"
+        data-power="53 CV Twin Cam"
+        data-transmission="Manual 5 Vel. con 4x4"
+        data-traction="4x4 Desconectable"
+        data-fuel="Gasolina (Más de 30 km / galón)"
+        data-capacity="2 Pasajeros · 350 kg Carga"
+        data-image="/src/assets/images/daihatsu_hijet_truck_1794259288390.jpg"
+        data-desc="El emblemático vehículo utilitario y de carga liviana que mueve el comercio diario en República Dominicana ('El Platanerito'). Cabina con aire acondicionado original, tracción 4x4 para caminos de lodo o campo, compuertas de batea abatibles a los tres costados y mantenimiento súper accesible."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/daihatsu_hijet_truck_1794259288390.jpg" alt="Daihatsu Hijet Truck" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#28CD41] text-[#28CD41] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ ULTRA ECONÓMICO · 4X4
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            CAMIONETA · 2021
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">DAIHATSU · 'EL PLATANERITO'</span>
+              <span class="text-[10px] font-mono-tech text-[#28CD41]">A/C CONGELANDO</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight mt-1">HIJET TRUCK 4X4 A/C</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Tracción: <strong class="text-white">4x4 con Palanca</strong></span>
+            <span>Batea: <strong class="text-white">Abatible 3 Lados</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 485,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 11. Mercedes-Benz GLE 450 AMG Line (SUV Lujo) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#FFC000] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Usado"
+        data-category="Usado"
+        data-body-type="suv jeepeta"
+        data-title="Mercedes-Benz GLE 450 4MATIC AMG Line"
+        data-brand="Mercedes-Benz"
+        data-model="GLE 450"
+        data-sku="AM-2024-11"
+        data-year="2024"
+        data-price-rd="RD$ 5,850,000"
+        data-price-numeric="5850000"
+        data-mileage="18,200 km"
+        data-power="381 CV EQ Boost"
+        data-transmission="9G-TRONIC Automática"
+        data-traction="4MATIC Tracción Integral"
+        data-fuel="Gasolina Turbo + Microhíbrido 48V"
+        data-capacity="7 Pasajeros"
+        data-image="/src/assets/images/mercedes_gle_suv_1794259292066.jpg"
+        data-desc="Elegancia alemana y capacidad todoterreno suprema. Paquete AMG Line exterior e interior, suspensión neumática AIRMATIC con nivelación automática, techo panorámico corredizo doble y sistema de audio Burmester Surround 3D."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/mercedes_gle_suv_1794259292066.jpg" alt="Mercedes-Benz GLE 450" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-black/30 opacity-70"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#FFC000] text-[#FFC000] text-[10px] font-mono-tech uppercase font-semibold">
+              ★ USADO CERTIFICADO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            SUV LUJO · 2024
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">MERCEDES-BENZ · SUV</span>
+              <span class="text-[10px] font-mono-tech text-[#FFC000]">18,200 KM</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#FFC000] transition-colors leading-tight mt-1">GLE 450 4MATIC AMG LINE</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Potencia: <strong class="text-white">381 CV EQ Boost</strong></span>
+            <span>Suspensión: <strong class="text-white">AIRMATIC</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 5,850,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-[#FFC000] hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+      <!-- 12. Porsche 911 GT3 RS Weissach (Deportivo Nuevo) -->
+      <article
+        class="vehicle-card group bg-[#111113] border border-[#27272D] hover:border-[#DA291C] rounded-[12px] overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between"
+        data-vehicle-category="Nuevo"
+        data-category="Nuevo"
+        data-body-type="coupe deportivo"
+        data-title="Porsche 911 GT3 RS Weissach"
+        data-brand="Porsche"
+        data-model="911"
+        data-sku="AM-2025-12"
+        data-year="2025"
+        data-price-rd="RD$ 19,850,000"
+        data-price-numeric="19850000"
+        data-mileage="0 km"
+        data-power="525 CV Atmosférico 9,000 RPM"
+        data-transmission="PDK 7 Velocidades"
+        data-traction="Trasera RWD con Autoblocante"
+        data-fuel="Gasolina 4.0L Boxer 6 Cilindros"
+        data-capacity="2 Plazas Competición"
+        data-image="/src/assets/images/porsche_911_gt3rs_1794259292474.jpg"
+        data-desc="Superdeportivo de circuito homologado para la calle con paquete Weissach en fibra de carbono expuesta, sistema DRS de alerón activo, jaula antivuelco de titanio y frenos PCCB carbocerámicos."
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/40">
+          <img src="/src/assets/images/porsche_911_gt3rs_1794259292474.jpg" alt="Porsche 911 GT3 RS" class="vehicle-card-image w-full h-full object-cover">
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#DA291C] text-[#DA291C] text-[10px] font-mono-tech uppercase font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#DA291C] animate-pulse"></span> 0 KM · NUEVO
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono-tech text-[#D1D1D6]">
+            DEPORTIVO · 2025
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <span class="text-[10px] font-mono-tech tracking-widest text-[#9E9EA7] uppercase">PORSCHE · SUPERDEPORTIVO</span>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-[#DA291C] transition-colors leading-tight">911 GT3 RS WEISSACH</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono-tech text-[#9E9EA7] py-2 border-y border-[#27272D]">
+            <span>Potencia: <strong class="text-white">525 CV Atmosférico</strong></span>
+            <span>Odómetro: <strong class="text-white">0 km</strong></span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="font-display font-bold text-2xl text-white">RD$ 19,850,000</span>
+          </div>
+          <button data-open-modal class="w-full py-3 bg-[#1A1A1E] hover:bg-white hover:text-black border border-[#27272D] text-white text-xs font-mono-tech tracking-wider uppercase transition-colors">
+            CONOCER MÁS
+          </button>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER IDÉNTICO AL INICIO (4 COLUMNAS DE ALTA GAMA)
+       ========================================================================= -->
+  <footer class="border-t border-[#27272D] bg-[#060607] py-16 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <!-- Columna 1: Información de Marca -->
+      <div class="space-y-3">
+        <span class="font-display font-bold text-xl tracking-[0.2em] text-white">AURA MOTORS</span>
+        <p class="text-[11px] text-[#63636E] font-light leading-relaxed">
+          Concesionario oficial y atelier de compra/venta de vehículos nuevos y seminuevos certificados de alta gama en República Dominicana.
+        </p>
+        <p class="text-[10px] text-[#DA291C] font-semibold">
+          SANTO DOMINGO · SANTIAGO · PUNTA CANA
+        </p>
+      </div>
+
+      <!-- Columna 2: Navegación -->
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">NAVEGACIÓN</span>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="../index.html" class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href="vehiculos.html" class="text-white font-semibold transition-colors" aria-current="page">Catálogo de Vehículos</a></li>
+          <li><a href="nuevos.html" class="hover:text-[#DA291C] transition-colors">Vehículos Nuevos (0 Km)</a></li>
+          <li><a href="usados.html" class="hover:text-[#FFC000] transition-colors">Vehículos Usados Certificados</a></li>
+          <li><a href="studio.html" class="hover:text-white transition-colors">Aura Studio</a></li>
+          <li><a href="comparador.html" class="hover:text-white transition-colors">Comparador de Vehículos</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition-colors">Nosotros</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition-colors">Contacto &amp; Citas</a></li>
+          <li><a href="../admin.html" class="hover:text-[#DA291C] transition-colors">Acceso Administrativo</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Información de Contacto -->
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">ATELIER & CONTACTO</span>
+        <p class="text-[11px] leading-relaxed">
+          Av. Winston Churchill #1099, Piantini<br>
+          Santo Domingo, República Dominicana<br>
+          Teléfono: +1 (809) 555-AURA (2872)<br>
+          Correo: contacto@auramotors.do
+        </p>
+        <p class="text-[10px] text-[#28CD41] font-semibold">Lunes a Sábado: 9:00 AM – 7:00 PM</p>
+      </div>
+
+      <!-- Columna 4: Redes y Derechos -->
+      <div class="space-y-3">
+        <span class="text-white font-semibold block uppercase">REDES SOCIALES</span>
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="YouTube">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" class="w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+        <p class="text-[10px] text-[#63636E]">
+          © 2026 Aura Motors Dominicana S.R.L. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/js/formularios.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="/js/reservation-advisor.js"></script>
+  <script src="../js/vehicle-components.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/public-sync.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

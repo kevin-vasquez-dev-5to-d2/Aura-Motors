@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Workspace — Aura Motors Dominicana</title>
+  <meta name="description" content="Espacio operativo comercial para asesores de Aura Motors Dominicana: CRM de clientes, consultas, agenda, reservas, financiamiento y ventas propias.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Public Sans', 'sans-serif'],
+            body: ['Public Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/pages/empleado.css">
+  <link rel="stylesheet" href="css/pages/report-center.css">
+  <link rel="stylesheet" href="css/pages/rewards.css">
+
+  <!-- Pre-paint theme initialization synced with localStorage.aura_theme -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="emp-body antialiased">
+
+  <!-- =========================================================================
+       1. PANTALLA DE ACCESO AL EMPLOYEE WORKSPACE (AUTH REAL POR SESIÓN)
+       ========================================================================= -->
+  <div id="emp-login-view" class="min-h-screen flex items-center justify-center p-4 sm:p-8 hidden">
+    <div class="emp-card w-full max-w-md p-7 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md border border-[var(--emp-border)] bg-[var(--emp-surface-2)] flex items-center justify-center">
+            <span class="font-display-emp font-bold text-base text-[var(--emp-accent)]">A</span>
+          </div>
+          <div>
+            <span class="font-display-emp font-bold text-sm tracking-[0.14em] uppercase block leading-none">Aura Motors</span>
+            <span class="font-mono-emp text-[10px] tracking-[0.12em] text-[var(--emp-text-muted)] uppercase">Employee Workspace</span>
+          </div>
+        </a>
+        <button id="emp-login-theme-toggle" type="button" class="emp-btn px-2.5 py-2" title="Cambiar tema claro u oscuro" aria-label="Cambiar tema">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-1.5 border-t border-[var(--emp-border)] pt-5">
+        <span class="font-mono-emp text-[10px] tracking-[0.16em] uppercase text-[var(--emp-accent)] font-semibold">ESPACIO COMERCIAL · ASESORES CONCIERGE</span>
+        <h1 class="font-display-emp font-bold text-2xl tracking-tight">Iniciar sesión en Employee Workspace</h1>
+        <p class="text-xs text-[var(--emp-text-muted)] leading-relaxed">
+          Acceda a su mesa de trabajo comercial para atender clientes, responder consultas, agendar citas, gestionar reservas y registrar cierres propios.
+        </p>
+      </div>
+
+      <div id="emp-login-error" class="hidden p-3 rounded-md bg-[#DA291C]/10 border border-[#DA291C]/40 text-xs font-mono-emp text-[#DA291C]"></div>
+
+      <form id="emp-login-form" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="emp-login-email" class="block text-xs font-medium text-[var(--emp-text-sec)]">Correo Corporativo</label>
+          <input id="emp-login-email" name="email" type="email" required placeholder="asesor@auramotors.do" class="emp-input" autocomplete="username" maxlength="180" data-aura-rule="email">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="emp-login-password" class="block text-xs font-medium text-[var(--emp-text-sec)]">Contraseña</label>
+          <div class="relative">
+            <input id="emp-login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="emp-input pr-10">
+            <button id="emp-toggle-pwd" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--emp-text-muted)] hover:text-[var(--emp-text)] p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <button id="emp-forgot-pwd-btn" type="button" class="text-[11px] font-medium text-[var(--emp-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer">
+            ¿Olvidaste tu contraseña?
+          </button>
+          <a href="restablecer.html" class="text-[11px] text-[var(--emp-text-muted)] hover:text-[var(--emp-text)] transition-colors">
+            Abrir página dedicada →
+          </a>
+        </div>
+
+        <button id="emp-login-submit" type="submit" class="emp-btn emp-btn-primary w-full py-2.5 font-semibold">
+          Acceder al Workspace
+        </button>
+      </form>
+
+      <!-- Recuperación de contraseña para Employee Workspace -->
+      <div id="emp-reset-box" class="hidden pt-4 border-t border-[var(--emp-border)] space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="font-mono-emp text-[10px] uppercase tracking-wider text-[var(--emp-accent)] font-semibold">RECUPERACIÓN DE ACCESO</span>
+            <h2 class="font-display-emp font-bold text-lg tracking-tight">Restablecer Contraseña</h2>
+          </div>
+          <button id="emp-reset-back-btn" type="button" class="text-[11px] text-[var(--emp-text-muted)] hover:text-[var(--emp-accent)] bg-transparent border-0 p-0 cursor-pointer shrink-0">
+            ← Volver al acceso
+          </button>
+        </div>
+
+        <div id="emp-reset-feedback" class="hidden p-2.5 rounded-md border text-xs font-mono-emp"></div>
+
+        <!-- Paso 1: Solicitud -->
+        <form id="emp-reset-req-form" class="space-y-3">
+          <p class="text-[11px] text-[var(--emp-text-muted)] leading-relaxed">
+            Ingrese su correo corporativo para recibir un enlace temporal de recuperación (30 min). Si un Administrador le compartió un enlace o token, avance al Paso 2.
+          </p>
+          <div class="space-y-1">
+            <label for="emp-reset-email" class="block text-xs font-medium text-[var(--emp-text-sec)]">Correo Corporativo</label>
+            <input id="emp-reset-email" name="email" type="email" autocomplete="email" required placeholder="asesor@auramotors.do" class="emp-input" maxlength="180" data-aura-rule="email">
+          </div>
+          <button id="emp-reset-req-submit" type="submit" class="emp-btn emp-btn-primary w-full py-2 font-semibold">
+            Enviar enlace de recuperación
+          </button>
+          <div class="text-right">
+            <button id="emp-reset-go-step2" type="button" class="text-[11px] text-[var(--emp-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer">
+              Ya tengo un token →
+            </button>
+          </div>
+        </form>
+
+        <!-- Paso 2: Confirmar token y nueva clave -->
+        <form id="emp-reset-confirm-form" class="hidden space-y-3">
+          <div class="space-y-1">
+            <label for="emp-reset-token" class="block text-xs font-medium text-[var(--emp-text-sec)]">Token de Recuperación *</label>
+            <input id="emp-reset-token" name="token" type="text" required autocomplete="off" class="emp-input font-mono-emp text-xs" maxlength="64" data-aura-rule="token" inputmode="text" data-aura-hint="Pega el código completo de 64 caracteres del correo." placeholder="Pega el código recibido por correo">
+          </div>
+          <div class="space-y-1">
+            <label for="emp-reset-new-pwd" class="block text-xs font-medium text-[var(--emp-text-sec)]">Nueva Contraseña Segura *</label>
+            <div class="relative">
+              <input id="emp-reset-new-pwd" name="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="emp-input pr-10">
+              <button id="emp-eye-reset-new" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--emp-text-muted)] hover:text-[var(--emp-text)] p-1"></button>
+            </div>
+            <div id="emp-reset-pwd-rules" class="grid grid-cols-2 gap-1 text-[10px] font-mono-emp text-[var(--emp-text-muted)] mt-1">
+              <span>Mínimo 8 caracteres</span>
+              <span>Máximo 72 bytes</span>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label for="emp-reset-confirm-pwd" class="block text-xs font-medium text-[var(--emp-text-sec)]">Confirmar Nueva Contraseña *</label>
+            <div class="relative">
+              <input id="emp-reset-confirm-pwd" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="emp-input pr-10" name="confirmPassword" data-aura-confirm="emp-reset-new-pwd">
+              <button id="emp-eye-reset-confirm" type="button" aria-label="Mostrar u ocultar confirmación" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--emp-text-muted)] hover:text-[var(--emp-text)] p-1"></button>
+            </div>
+          </div>
+          <button id="emp-reset-confirm-submit" type="submit" class="emp-btn emp-btn-primary w-full py-2 font-semibold">
+            Actualizar contraseña
+          </button>
+          <div class="text-left">
+            <button id="emp-reset-go-step1" type="button" class="text-[11px] text-[var(--emp-text-muted)] hover:text-[var(--emp-accent)] bg-transparent border-0 p-0 cursor-pointer">
+              ← Solicitar nuevo enlace
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="emp-role-notice" class="hidden p-3 rounded-md border border-[var(--emp-border)] bg-[var(--emp-surface-2)] text-xs space-y-2">
+        <p id="emp-role-notice-text" class="text-[var(--emp-text-sec)]"></p>
+        <div class="flex items-center gap-2">
+          <a id="emp-role-notice-link" href="index.html" class="emp-btn text-xs">Ir al portal correspondiente</a>
+          <button id="emp-role-switch-logout" type="button" class="emp-btn text-xs text-[#DA291C]">Cerrar sesión actual</button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[var(--emp-border)] flex items-center justify-between text-xs text-[var(--emp-text-muted)]">
+        <a href="index.html" class="hover:text-[var(--emp-accent)] transition-colors">← Volver al portal público</a>
+        <span class="font-mono-emp text-[10px]">RBAC HTTPONLY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. AURA MOTORS EMPLOYEE WORKSPACE SHELL (ESTILO ATTIO CRM)
+       ========================================================================= -->
+  <div id="emp-app-view" class="emp-shell hidden">
+
+    <!-- Backdrop móvil -->
+    <div id="emp-mobile-backdrop" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
+    <!-- Sidebar lateral izquierdo -->
+    <aside id="emp-sidebar" class="emp-sidebar" aria-label="Navegación Employee Workspace">
+      <div class="emp-sidebar-brand">
+        <button type="button" data-emp-module="inicio" class="flex items-center gap-2.5 min-w-0 bg-transparent border-0 p-0 cursor-pointer text-left">
+          <div class="w-7 h-7 rounded-md bg-[var(--emp-accent)] text-white flex items-center justify-center shrink-0">
+            <span class="font-display-emp font-bold text-sm">A</span>
+          </div>
+          <div class="emp-brand-text min-w-0">
+            <span class="font-display-emp font-bold text-sm tracking-tight block leading-none truncate">Aura Motors</span>
+            <span class="text-[10.5px] text-[var(--emp-text-muted)] block truncate mt-0.5">Employee Workspace</span>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1">
+          <button id="emp-sidebar-collapse" type="button" title="Contraer / expandir barra lateral" aria-label="Contraer barra lateral" class="hidden lg:inline-flex p-1.5 rounded-md text-[var(--emp-text-muted)] hover:text-[var(--emp-text)] hover:bg-[var(--emp-surface-2)]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="emp-mobile-close" type="button" class="lg:hidden p-1.5 rounded-md text-[var(--emp-text-muted)]" aria-label="Cerrar menú">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Actions Command Trigger -->
+      <div class="px-2.5 pt-3 pb-1">
+        <button id="emp-open-cmdk" type="button" class="emp-nav-btn border-[var(--emp-border)] bg-[var(--emp-surface)]">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-3.5 h-3.5 text-[var(--emp-text-muted)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span class="emp-nav-label text-xs text-[var(--emp-text-muted)] truncate">Acciones rápidas</span>
+          </span>
+          <kbd class="emp-cmdk-kbd font-mono-emp text-[10px] px-1.5 py-0.5 rounded bg-[var(--emp-surface-2)] border border-[var(--emp-border)] text-[var(--emp-text-muted)]">⌘K</kbd>
+        </button>
+      </div>
+
+      <!-- 11 Módulos Comerciales -->
+      <nav id="emp-nav-list" class="emp-nav-scroll">
+        <div class="emp-nav-section-title">Principal</div>
+        <button type="button" data-emp-module="inicio" class="emp-nav-btn is-active">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="emp-nav-label truncate">Inicio</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="notificaciones" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="emp-nav-label truncate">Notificaciones</span>
+          </span>
+          <span id="emp-nav-count-notif" class="emp-nav-count hidden">0</span>
+        </button>
+
+        <div class="emp-nav-section-title">CRM &amp; Atención</div>
+        <button type="button" data-emp-module="clientes" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span class="emp-nav-label truncate">Clientes</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="consultas" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span class="emp-nav-label truncate">Consultas</span>
+          </span>
+          <span id="emp-nav-count-inquiries" class="emp-nav-count hidden">0</span>
+        </button>
+        <button type="button" data-emp-module="oportunidades" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+            <span class="emp-nav-label truncate">Oportunidades</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="agenda" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="emp-nav-label truncate">Agenda</span>
+          </span>
+          <span id="emp-nav-count-agenda" class="emp-nav-count hidden">0</span>
+        </button>
+        <button type="button" data-emp-module="asistencia" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="emp-nav-label truncate">Recepción</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="pruebasManejo" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="emp-nav-label truncate">Pruebas de manejo</span>
+          </span>
+        </button>
+
+        <div class="emp-nav-section-title">Operación Comercial</div>
+        <button type="button" data-emp-module="inventario" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+            <span class="emp-nav-label truncate">Inventario</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="showroom" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <span class="emp-nav-label truncate">Aura Showroom</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="cotizaciones" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span class="emp-nav-label truncate">Cotizaciones y Mi Aura</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="autorizaciones" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span class="emp-nav-label truncate">Autorizaciones</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="reservas" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span class="emp-nav-label truncate">Reservas</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="ventas" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="emp-nav-label truncate">Ventas</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="financiamiento" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span class="emp-nav-label truncate">Financiamiento</span>
+          </span>
+        </button>
+
+        <div class="emp-nav-section-title">Herramientas &amp; Productividad</div>
+        <button type="button" data-emp-module="comparaciones" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            <span class="emp-nav-label truncate">Comparaciones y espera</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="reactivacion" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span class="emp-nav-label truncate">Reactivación</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="transferencias" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <span class="emp-nav-label truncate">Transferencias</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="conocimiento" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="emp-nav-label truncate">Base de conocimiento</span>
+          </span>
+        </button>
+
+        <div class="emp-nav-section-title">Desempeño &amp; Cuenta</div>
+        <button type="button" data-emp-module="centroReportes" class="emp-nav-btn">
+          <span class="emp-nav-label">Mis reportes comerciales</span>
+        </button>
+        <button type="button" data-emp-module="reportes" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span class="emp-nav-label truncate">Resumen de rendimiento</span>
+          </span>
+        </button>
+        <button type="button" data-emp-module="perfil" class="emp-nav-btn">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span class="emp-nav-label truncate">Mi perfil</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Footer sidebar -->
+      <div class="p-2.5 border-t border-[var(--emp-border)] space-y-1.5">
+        <div class="emp-branch-footer-meta px-2 py-1 text-[11px] text-[var(--emp-text-muted)] truncate">
+          <span id="emp-sidebar-branch">Santo Domingo · Atelier</span>
+        </div>
+        <button id="emp-sidebar-logout" type="button" class="emp-nav-btn text-[#DA291C] hover:bg-[#DA291C]/10">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span class="emp-nav-label">Cerrar sesión</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="emp-main-wrap">
+      <header class="emp-topbar">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="emp-mobile-open" type="button" class="lg:hidden emp-btn px-2 py-1.5" aria-label="Abrir menú">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <div class="flex items-center gap-2 text-xs min-w-0">
+            <span class="hidden sm:inline text-[var(--emp-text-muted)]">Employee Workspace</span>
+            <span class="hidden sm:inline text-[var(--emp-text-muted)]">/</span>
+            <h1 id="emp-topbar-title" class="font-display-emp font-semibold text-sm sm:text-base tracking-tight truncate">Inicio</h1>
+          </div>
+          <span id="emp-admin-preview-badge" class="hidden emp-tag emp-tag--amber font-mono-emp text-[10px]">Vista Supervisión Admin</span>
+        </div>
+
+        <div class="flex items-center gap-2 relative">
+          <!-- Trigger búsqueda rápida -->
+          <button id="emp-topbar-search-btn" type="button" class="emp-btn hidden md:inline-flex text-xs text-[var(--emp-text-muted)] w-56 lg:w-72 justify-between">
+            <span class="flex items-center gap-2 truncate">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span class="truncate">Buscar vehículo, cliente, código...</span>
+            </span>
+            <kbd class="font-mono-emp text-[10px] px-1.5 py-0.5 rounded bg-[var(--emp-surface-2)] border border-[var(--emp-border)]">/</kbd>
+          </button>
+
+          <!-- Notificaciones popover -->
+          <div class="relative">
+            <button id="emp-notif-btn" type="button" class="emp-btn px-2.5 py-1.5 relative" aria-label="Notificaciones">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="emp-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#DA291C] text-white text-[9.5px] font-mono-emp font-semibold flex items-center justify-center">0</span>
+            </button>
+            <div id="emp-notif-popover" class="hidden absolute right-0 top-full mt-2 w-80 sm:w-96 emp-card p-3.5 z-50 space-y-2.5 shadow-xl"></div>
+          </div>
+
+          <!-- Theme toggle conectado a js/theme.js -->
+          <button id="theme-toggle" type="button" class="emp-btn px-2.5 py-1.5" aria-label="Cambiar tema claro u oscuro" title="Modo claro / oscuro">
+            <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Perfil de empleado -->
+          <div class="relative">
+            <button id="emp-profile-btn" type="button" class="emp-btn pl-1.5 pr-2.5 py-1 gap-2">
+              <span id="emp-user-avatar" class="w-6 h-6 rounded-md bg-[var(--emp-accent)] text-white font-display-emp font-bold text-xs flex items-center justify-center">E</span>
+              <span class="hidden sm:flex flex-col items-start text-left leading-tight">
+                <span id="emp-user-name" class="text-xs font-semibold truncate max-w-[120px]">Asesor</span>
+                <span id="emp-user-role" class="text-[10px] text-[var(--emp-text-muted)]">Asesor Concierge</span>
+              </span>
+              <svg class="w-3 h-3 text-[var(--emp-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div id="emp-profile-menu" class="hidden absolute right-0 top-full mt-2 w-60 emp-card p-1.5 z-50 space-y-0.5 text-xs shadow-xl">
+              <div class="px-2.5 py-2 border-b border-[var(--emp-border)] mb-1">
+                <p id="emp-menu-email" class="font-mono-emp text-[10.5px] text-[var(--emp-text-muted)] truncate"></p>
+                <p id="emp-menu-branch" class="text-[11px] font-medium mt-0.5 truncate"></p>
+              </div>
+              <button id="emp-menu-go-profile" type="button" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[var(--emp-surface-2)]">Mi perfil y contraseña</button>
+              <a id="emp-menu-admin-link" href="admin.html" class="hidden block px-2.5 py-1.5 rounded hover:bg-[var(--emp-surface-2)] text-[var(--emp-amber)] font-medium">Ir a Panel Administrativo →</a>
+              <a href="index.html" target="_blank" rel="noopener" class="block px-2.5 py-1.5 rounded hover:bg-[var(--emp-surface-2)]">Ver catálogo público ↗</a>
+              <button id="emp-menu-logout" type="button" class="w-full text-left px-2.5 py-1.5 rounded text-[#DA291C] hover:bg-[#DA291C]/10 font-medium">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Viewport dinámico -->
+      <main id="emp-viewport" class="flex-1 p-4 sm:p-6 space-y-5 max-w-[1520px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. SLIDE-OVER RECORD DETAIL DRAWER (ESTILO ATTIO)
+       ========================================================================= -->
+  <div id="emp-drawer" class="emp-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="emp-drawer-title">
+    <div class="emp-drawer-panel">
+      <div class="px-5 py-3.5 border-b border-[var(--emp-border)] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="emp-drawer-crumb" class="text-[11.5px] text-[var(--emp-text-muted)] flex items-center gap-1.5 truncate"></div>
+          <h2 id="emp-drawer-title" class="font-display-emp font-bold text-lg sm:text-xl tracking-tight truncate"></h2>
+        </div>
+        <div id="emp-drawer-head-actions" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+      <div id="emp-drawer-body" class="flex-1 min-h-0 flex flex-col overflow-hidden"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. COMMAND PALETTE MODAL (⌘K)
+       ========================================================================= -->
+  <div id="emp-cmdk" class="hidden fixed inset-0 z-[65] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4" role="dialog" aria-modal="true">
+    <div class="emp-card w-full max-w-xl overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-2.5 px-3.5 py-3 border-b border-[var(--emp-border)]">
+        <svg class="w-4 h-4 text-[var(--emp-text-muted)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="emp-cmdk-input" type="search" placeholder="Buscar clientes, vehículos, consultas, reservas o ir a un módulo..." class="w-full bg-transparent border-0 text-sm text-[var(--emp-text)] focus:outline-none">
+        <kbd class="font-mono-emp text-[10px] px-1.5 py-0.5 rounded bg-[var(--emp-surface-2)] border border-[var(--emp-border)] text-[var(--emp-text-muted)]">ESC</kbd>
+      </div>
+      <div id="emp-cmdk-results" class="max-h-[380px] overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. MODAL OPERATIVO + RBAC PERMISSION DENIED + TOASTS
+       ========================================================================= -->
+  <div id="emp-modal" aria-labelledby="emp-modal-title" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="emp-card w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden my-4 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[var(--emp-border)]">
+        <div>
+          <span id="emp-modal-eyebrow" class="font-mono-emp text-[10px] uppercase tracking-wider text-[var(--emp-accent)] block"></span>
+          <h2 id="emp-modal-title" class="font-display-emp font-bold text-lg tracking-tight"></h2>
+        </div>
+        <button id="emp-modal-close" type="button" class="emp-btn px-2 py-1.5" aria-label="Cerrar ventana">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="emp-modal-body" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- RBAC Permission Denied Modal -->
+  <div id="emp-permission-modal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" role="alertdialog" aria-modal="true">
+    <div class="emp-card w-full max-w-md p-6 space-y-4 border-[#DA291C]/50 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#DA291C]/12 border border-[#DA291C]/35 flex items-center justify-center text-[#DA291C] shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div class="space-y-1 min-w-0">
+          <span class="font-mono-emp text-[10px] uppercase tracking-wider text-[#DA291C] font-semibold block">Control de acceso RBAC</span>
+          <h3 class="font-display-emp font-bold text-lg">Operación no autorizada</h3>
+          <p id="emp-perm-message" class="text-xs text-[var(--emp-text-muted)] leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="emp-card-subtle p-3 space-y-1.5 text-[11px] font-mono-emp">
+        <div class="flex justify-between gap-2"><span class="text-[var(--emp-text-muted)]">Acción:</span><span id="emp-perm-action" class="font-semibold text-right truncate"></span></div>
+        <div class="flex justify-between gap-2"><span class="text-[var(--emp-text-muted)]">Rol:</span><span id="emp-perm-role" class="text-right"></span></div>
+        <div class="flex justify-between gap-2"><span class="text-[var(--emp-text-muted)]">Permiso:</span><span id="emp-perm-req" class="text-[#DA291C] text-right"></span></div>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-[var(--emp-border)]">
+        <button id="emp-perm-close" type="button" class="emp-btn emp-btn-primary">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast stack -->
+  <div id="emp-toasts" class="fixed bottom-5 right-5 z-[75] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Scripts modulares del Employee Workspace -->
+  <script src="/js/formularios.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/empleado/api.js"></script>
+  <script src="js/empleado/charts.js"></script>
+  <script src="js/empleado/modules-home.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/customer-360-ui.js"></script>
+  <script src="js/empleado/modules-crm.js"></script>
+  <script src="js/empleado/modules-ops.js"></script>
+  <script src="js/admin/report-center.js"></script>
+  <script src="js/aura-experience.js"></script>
+  <script src="js/empleado/modules-advanced.js"></script>
+  <script src="js/empleado/app.js"></script>
+  <div id="admin-print-area"></div>
+</body>
+</html>

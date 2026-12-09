@@ -1,0 +1,189 @@
+/* ==========================================================================
+   AURA MOTORS — CONTACTO.CSS
+   Estilos específicos de formularios de contacto, sedes y selector de ateliers
+   ========================================================================== */
+
+/* Entradas de formulario y estados de foco */
+#dealership-contact-form input:focus,
+#dealership-contact-form select:focus,
+#dealership-contact-form textarea:focus {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Animación de alerta de confirmación */
+#form-success-alert {
+  animation: alertFadeIn 0.4s var(--aura-ease);
+}
+
+@keyframes alertFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#dealership-contact-form :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+
+/* Directorio de visitas. Superficies y acento de la portada de Aura Motors. */
+.atelier-section {
+  color:var(--aura-text);
+  border-block:1px solid var(--aura-hairline);
+  padding-block:clamp(24px,4vw,48px);
+  scroll-margin-top:6rem;
+}
+.atelier-header { margin-bottom:clamp(20px,3vw,32px); }
+.atelier-header h2 {
+  font:700 clamp(2.4rem,6vw,4.25rem)/.94 Rajdhani,Inter,sans-serif;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+.atelier-header p {
+  color:var(--aura-text-muted);
+  font-size:.9rem;
+  margin-top:9px;
+}
+.atelier-choices {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 24px;
+  border-bottom:1px solid var(--aura-hairline);
+  margin-bottom:16px;
+}
+.atelier-choice {
+  min-height:44px;
+  padding:6px 4px 8px;
+  color:var(--aura-text-muted);
+  border-bottom:2px solid transparent;
+  font-size:.85rem;
+  font-weight:650;
+  text-transform:capitalize;
+  transition:color .2s var(--aura-ease), border-color .2s var(--aura-ease);
+}
+.atelier-choice:hover,.atelier-choice[aria-pressed="true"] { color:var(--aura-text); }
+.atelier-choice[aria-pressed="true"] { border-color:var(--aura-red); }
+.atelier-layout {
+  display:grid;
+  grid-template-columns:minmax(260px, .87fr) minmax(0, 1.55fr);
+  border:1px solid var(--aura-hairline);
+  background:var(--aura-base);
+}
+.atelier-layout[hidden] { display:none; }
+.atelier-details { min-width:0; padding:clamp(20px,3vw,36px); }
+.atelier-region {
+  color:var(--aura-text-muted);
+  font:.72rem "JetBrains Mono",monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.atelier-details h3 {
+  margin-top:7px;
+  font:700 clamp(1.85rem,4vw,2.85rem)/.95 Rajdhani,Inter,sans-serif;
+  overflow-wrap:anywhere;
+}
+.atelier-details address {
+  margin-block:12px 20px;
+  color:var(--aura-text-muted);
+  font-size:.9rem;
+  font-style:normal;
+}
+.atelier-details dl {
+  border-top:1px solid var(--aura-hairline);
+  padding-top:16px;
+  display:grid;
+  gap:12px;
+}
+.atelier-details dt {
+  color:var(--aura-text-muted);
+  font-size:.72rem;
+  font-weight:650;
+}
+.atelier-details dd { font-size:.85rem; overflow-wrap:anywhere; }
+.atelier-details dd a { text-decoration:underline; text-underline-offset:3px; }
+.atelier-actions {
+  margin-top:24px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 17px;
+}
+.atelier-actions .btn-rosso {
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:8px 14px;
+  font-size:.8rem;
+}
+.atelier-photo { width:100%; height:auto; max-height:210px; object-fit:cover; margin-top:16px; }
+.atelier-text-action,.atelier-map-links a,.atelier-map-links button {
+  font-size:.78rem;
+  font-weight:650;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.atelier-text-action:hover,.atelier-map-links :is(a,button):hover { text-decoration-thickness:2px; }
+.atelier-position {
+  min-width:0;
+  min-height:450px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  border-inline-start:1px solid var(--aura-hairline);
+  background:var(--aura-base);
+}
+.atelier-map-bar,.atelier-map-frame[hidden] { display:none; }
+.atelier-map-frame.leaflet-container { z-index:0; }
+.atelier-map-frame .leaflet-control-attribution { background:#fff; color:#171717; }
+.atelier-map-frame .leaflet-control-attribution a { color:#034b6a; }
+.atelier-map-footer [data-atelier-map-feedback]:not([hidden]) { color:var(--aura-text); }
+.atelier-map-footer { padding:12px 16px; }
+.atelier-map-bar {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  color:var(--aura-text);
+  font:500 .72rem "JetBrains Mono",monospace;
+}
+.atelier-map-bar::before {
+  width:7px;
+  height:7px;
+  flex:none;
+  background:var(--aura-red);
+  border-radius:50%;
+  content:"";
+}
+.atelier-map-frame {
+  width:100%;
+  height:100%;
+  min-height:300px;
+  display:block;
+  border:0;
+  background:var(--aura-elevated);
+}
+.atelier-map-footer {
+  border-top:1px solid var(--aura-hairline);
+  display:grid;
+  gap:8px;
+}
+.atelier-map-footer p {
+  font-size:.75rem;
+  color:var(--aura-text-muted);
+}
+.atelier-map-links { display:flex; flex-wrap:wrap; gap:9px 16px; align-items:center; }
+.atelier-radio { display:flex; align-items:center; gap:7px; padding:8px; border:1px solid #53535d; border-radius:6px; }
+.atelier-section :focus-visible,.atelier-radio :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.atelier-map-frame:focus-visible { outline-offset:-4px; }
+@media (max-width:740px) {
+  .atelier-layout { grid-template-columns:1fr; }
+  .atelier-position { min-height:0; border-inline-start:0; border-top:1px solid var(--aura-hairline); }
+  .atelier-map-frame { min-height:290px; height:clamp(290px,90vw,380px); }
+}
+@media (prefers-reduced-motion:reduce) { .atelier-choice { transition:none; } }

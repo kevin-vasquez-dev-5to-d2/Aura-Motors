@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador Técnico de Vehículos — Aura Motors</title>
+  <meta name="description" content="Compare vehículos nuevos y usados certificados de Aura Motors lado a lado: precios en RD$, potencia, tracción, consumo y disponibilidad.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              void: '#060607',
+              base: '#111113',
+              elevated: '#1A1A1E',
+              hairline: '#27272D',
+              red: '#DA291C',
+              yellow: '#FFC000'
+            }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
+
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav border-b border-[#27272D]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 border border-white/30 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
+          <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.2em] text-white leading-none whitespace-nowrap">AURA MOTORS</span>
+          <span class="text-[9px] font-mono-tech tracking-[0.25em] text-[#9E9EA7] uppercase whitespace-nowrap">CONCESIONARIO INTEGRAL</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-[11px] font-mono-tech tracking-[0.18em] uppercase whitespace-nowrap">
+        <a href="../index.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Inicio</a>
+        <a href="vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
+        <a href="studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Studio</a>
+        <a href="comparador.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Comparador</a>
+        <a href="nosotros.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Nosotros</a>
+        <a href="contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="auth-user-container"></div>
+
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema (Claro / Oscuro)" class="theme-toggle-btn flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all duration-300 shrink-0">
+          <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="contacto.html" class="hidden sm:inline-flex btn-rosso px-4 py-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase whitespace-nowrap shrink-0">
+          CONSULTAR
+        </a>
+
+        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <a href="../index.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">INICIO</a>
+      <a href="vehiculos.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CATÁLOGO DE VEHÍCULOS</a>
+      <a href="nuevos.html" class="block py-2 text-sm font-mono-tech text-[#DA291C]">VEHÍCULOS NUEVOS (0 KM)</a>
+      <a href="usados.html" class="block py-2 text-sm font-mono-tech text-[#FFC000]">VEHÍCULOS USADOS CERTIFICADOS</a>
+      <a href="studio.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">AURA STUDIO</a>
+      <a href="comparador.html" class="block py-2 text-sm font-mono-tech text-white font-semibold" aria-current="page">COMPARADOR DE VEHÍCULOS</a>
+      <a href="nosotros.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">NOSOTROS &amp; IDENTIDAD</a>
+      <a href="contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7]">CONTACTO &amp; CITAS</a>
+
+      <div class="pt-3 border-t border-[#27272D] flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-[#9E9EA7]">TEMA VISUAL</span>
+        <button id="mobile-theme-toggle" type="button" class="mobile-theme-toggle-btn inline-flex items-center gap-2 px-3.5 py-1.5 border border-white/20 bg-[#111113] text-xs font-mono-tech text-white">
+          <span id="mobile-theme-label">MODO CLARO</span>
+          <svg class="w-3.5 h-3.5 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-3.5 h-3.5 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-12">
+
+    <div class="border-b border-[#27272D] pb-8 space-y-3">
+      <span class="font-mono-tech text-xs tracking-[0.22em] text-[#DA291C] uppercase block">ANÁLISIS TÉCNICO PARALELO</span>
+      <h1 class="font-display font-bold text-4xl sm:text-6xl text-white uppercase tracking-wide">
+        COMPARADOR DE VEHÍCULOS
+      </h1>
+      <p class="text-sm text-[#9E9EA7] max-w-2xl font-light">
+        Seleccione hasta tres unidades del inventario público vigente de Aura Motors para contrastar precios en RD$, motorización, tracción, kilometraje y ubicación lado a lado.
+      </p>
+    </div>
+
+    <!-- Selectores de vehículos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 bg-[#111113] border border-[#27272D] p-6">
+      <div class="space-y-2">
+        <label for="compare-slot-0" class="block text-[11px] font-mono-tech uppercase tracking-wider text-[#DA291C]">Vehículo 01</label>
+        <select id="compare-slot-0" class="w-full bg-[#1A1A1E] border border-[#27272D] px-3.5 py-2.5 text-xs font-mono-tech text-white focus:outline-none focus:border-white"></select>
+      </div>
+      <div class="space-y-2">
+        <label for="compare-slot-1" class="block text-[11px] font-mono-tech uppercase tracking-wider text-[#FFC000]">Vehículo 02</label>
+        <select id="compare-slot-1" class="w-full bg-[#1A1A1E] border border-[#27272D] px-3.5 py-2.5 text-xs font-mono-tech text-white focus:outline-none focus:border-white"></select>
+      </div>
+      <div class="space-y-2">
+        <label for="compare-slot-2" class="block text-[11px] font-mono-tech uppercase tracking-wider text-[#9E9EA7]">Vehículo 03 (Opcional)</label>
+        <select id="compare-slot-2" class="w-full bg-[#1A1A1E] border border-[#27272D] px-3.5 py-2.5 text-xs font-mono-tech text-white focus:outline-none focus:border-white"></select>
+      </div>
+    </div>
+
+    <!-- Tabla / Tarjetas Comparativas -->
+    <div id="compare-board" class="overflow-x-auto border border-[#27272D] bg-[#111113]">
+      <div class="p-10 text-center text-xs font-mono-tech text-[#9E9EA7]">
+        Cargando inventario vivo para comparación...
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-[#27272D] bg-[#060607] py-16 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+
+      <div class="space-y-3">
+        <span class="font-display font-bold text-xl tracking-[0.2em] text-white">AURA MOTORS</span>
+        <p class="text-[11px] text-[#63636E] font-light leading-relaxed">
+          Concesionario oficial y atelier de compra/venta de vehículos nuevos y seminuevos certificados de alta gama en República Dominicana.
+        </p>
+        <p class="text-[10px] text-[#DA291C] font-semibold">
+          SANTO DOMINGO · SANTIAGO · PUNTA CANA
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">NAVEGACIÓN</span>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="../index.html" class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href="vehiculos.html" class="hover:text-white transition-colors">Catálogo de Vehículos</a></li>
+          <li><a href="nuevos.html" class="hover:text-[#DA291C] transition-colors">Vehículos Nuevos (0 Km)</a></li>
+          <li><a href="usados.html" class="hover:text-[#FFC000] transition-colors">Vehículos Usados Certificados</a></li>
+          <li><a href="studio.html" class="hover:text-white transition-colors">Aura Studio</a></li>
+          <li><a href="comparador.html" class="text-white font-semibold transition-colors" aria-current="page">Comparador de Vehículos</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition-colors">Nosotros</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition-colors">Contacto &amp; Citas</a></li>
+          <li><a href="../admin.html" class="hover:text-[#DA291C] transition-colors">Acceso Administrativo</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">ATELIER &amp; CONTACTO</span>
+        <p class="text-[11px] leading-relaxed">
+          Av. Winston Churchill #1099, Piantini<br>
+          Santo Domingo, República Dominicana<br>
+          Teléfono: +1 (809) 555-AURA (2872)<br>
+          Correo: contacto@auramotors.do
+        </p>
+        <p class="text-[10px] text-[#28CD41] font-semibold">Lunes a Sábado: 9:00 AM – 7:00 PM</p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-white font-semibold block uppercase">REDES SOCIALES</span>
+        <div class="flex items-center gap-3">
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="YouTube">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+        <p class="text-[10px] text-[#63636E]">
+          © 2026 Aura Motors Dominicana S.R.L. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const formatRd = (n) => 'RD$ ' + (Number(n) || 0).toLocaleString('en-US');
+
+      async function initComparador() {
+        const selects = [
+          document.getElementById('compare-slot-0'),
+          document.getElementById('compare-slot-1'),
+          document.getElementById('compare-slot-2')
+        ];
+        const board = document.getElementById('compare-board');
+        if (!board || selects.some((s) => !s)) return;
+
+        try {
+          const res = await fetch('/api/public/vehicles', { credentials: 'same-origin' });
+          const data = res.ok ? await res.json() : { vehicles: [] };
+          const vehicles = Array.isArray(data.vehicles) ? data.vehicles : [];
+
+          if (!vehicles.length) {
+            board.innerHTML = '<div class="p-10 text-center text-xs font-mono-tech text-[#9E9EA7]">No hay vehículos disponibles en este momento para comparar.</div>';
+            return;
+          }
+
+          const urlIds = (new URLSearchParams(window.location.search).get('ids') || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          selects.forEach((sel, idx) => {
+            const options = (idx === 2 ? '<option value="">— Sin tercer vehículo —</option>' : '') +
+              vehicles.map((v) => `<option value="${esc(v.id)}">${esc(v.title)} · ${esc(v.year)} (${formatRd(v.priceNumeric)})</option>`).join('');
+            sel.innerHTML = options;
+            const requestedId = urlIds[idx];
+            const matched = requestedId ? vehicles.find((v) => v.id === requestedId || v.sku === requestedId) : null;
+            if (matched) sel.value = matched.id;
+            else if (idx === 0 && vehicles[0]) sel.value = vehicles[0].id;
+            else if (idx === 1 && vehicles[1]) sel.value = vehicles[1].id;
+            else if (idx === 2 && !urlIds.length && vehicles[2]) sel.value = vehicles[2].id;
+            else if (idx === 2) sel.value = '';
+            sel.addEventListener('change', render);
+          });
+
+          function render() {
+            const chosen = selects
+              .map((sel) => vehicles.find((v) => v.id === sel.value))
+              .filter(Boolean);
+
+            if (!chosen.length) {
+              board.innerHTML = '<div class="p-10 text-center text-xs font-mono-tech text-[#9E9EA7]">Seleccione al menos un vehículo para visualizar su comparativa.</div>';
+              return;
+            }
+
+            const lowestPrice = Math.min(...chosen.map((v) => Number(v.priceNumeric) || Infinity));
+
+            const specRows = [
+              { label: 'Precio al contado', render: (v) => `<strong class="font-display text-2xl ${Number(v.priceNumeric) === lowestPrice ? 'text-[#DA291C]' : 'text-white'}">${formatRd(v.priceNumeric)}</strong>${Number(v.priceNumeric) === lowestPrice && chosen.length > 1 ? '<span class="ml-2 text-[10px] uppercase tracking-wider px-2 py-0.5 border border-[#DA291C]/40 text-[#DA291C] rounded">Menor precio</span>' : ''}` },
+              { label: 'Condición', render: (v) => esc(v.category) },
+              { label: 'Año', render: (v) => esc(v.year) },
+              { label: 'Kilometraje', render: (v) => esc(v.mileageText || '0 km') },
+              { label: 'Potencia / Motor', render: (v) => esc(v.power || 'N/D') },
+              { label: 'Transmisión', render: (v) => esc(v.transmission || 'N/D') },
+              { label: 'Tracción', render: (v) => esc(v.traction || 'N/D') },
+              { label: 'Combustible', render: (v) => esc(v.fuel || 'N/D') },
+              { label: 'Capacidad', render: (v) => esc(v.capacity || 'N/D') },
+              { label: 'Ubicación', render: (v) => esc(v.location || 'Santo Domingo') }
+            ];
+
+            board.innerHTML = `
+              <table class="w-full min-w-[680px] text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#27272D]">
+                    <th class="w-48 p-5 text-[11px] font-mono-tech uppercase tracking-wider text-[#9E9EA7] align-bottom">ESPECIFICACIÓN</th>
+                    ${chosen.map((v) => `
+                      <th class="p-5 align-top border-l border-[#27272D]">
+                        <div class="space-y-3">
+                          <div class="aspect-[16/9] overflow-hidden bg-black border border-[#27272D]">
+                            <img src="${esc(v.image)}" alt="${esc(v.title)}" class="w-full h-full object-cover">
+                          </div>
+                          <div>
+                            <span class="text-[10px] font-mono-tech uppercase text-[#DA291C] block">${esc(v.brand)} · ${esc(v.sku)}</span>
+                            <h2 class="font-display font-bold text-xl uppercase text-white">${esc(v.title)}</h2>
+                          </div>
+                          <a href="contacto.html?vehicle=${encodeURIComponent(v.sku)}" class="btn-rosso inline-block px-4 py-2 text-[10px] font-mono-tech uppercase font-semibold">Solicitar cita</a>
+                        </div>
+                      </th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${specRows.map((row) => `
+                    <tr class="border-b border-[#27272D]/70">
+                      <td class="p-4 px-5 text-xs font-mono-tech uppercase text-[#9E9EA7]">${row.label}</td>
+                      ${chosen.map((v) => `<td class="p-4 px-5 text-sm font-light text-[#FBFBFD] border-l border-[#27272D]/70"><span class="text-[#FBFBFD]">${row.render(v)}</span></td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `;
+          }
+
+          render();
+        } catch {
+          board.innerHTML = '<div class="p-10 text-center text-xs font-mono-tech text-[#DA291C]">No se pudo conectar con el inventario público en este momento.</div>';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initComparador);
+    })();
+  </script>
+  <script src="/js/formularios.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

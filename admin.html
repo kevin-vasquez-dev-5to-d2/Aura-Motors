@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrativo — Aura Motors Dominicana</title>
+  <meta name="description" content="Centro de operaciones, inventario, CRM, ventas, reservas y auditoría de Aura Motors República Dominicana.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              void: '#060607',
+              base: '#111113',
+              elevated: '#1A1A1E',
+              hover: '#24242A',
+              hairline: '#27272D',
+              red: '#DA291C',
+              'red-hover': '#EA3A2D',
+              yellow: '#FFC000'
+            }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+  <link rel="stylesheet" href="css/pages/report-center.css">
+  <link rel="stylesheet" href="css/pages/rewards.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/pages/atelier-admin-map.css">
+
+  <!-- Pre-paint theme initialization -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="admin-body antialiased">
+
+  <!-- =========================================================================
+       1. PANTALLA DE AUTENTICACIÓN ADMINISTRATIVA REAL (RBAC)
+       ========================================================================= -->
+  <div id="admin-login-view" class="min-h-screen flex items-center justify-center p-4 sm:p-8 hidden">
+    <div class="admin-card w-full max-w-md p-7 sm:p-9 space-y-6">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded border border-[var(--adm-border)] bg-[var(--adm-surface-2)] flex items-center justify-center">
+            <span class="font-display font-bold text-base text-[var(--adm-accent)]">A</span>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-[0.2em] block leading-none">AURA MOTORS</span>
+            <span class="font-mono-tech text-[9px] tracking-[0.2em] text-[var(--adm-text-muted)] uppercase">ATELIER COMMAND CENTER</span>
+          </div>
+        </a>
+
+        <button id="login-theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" class="adm-btn px-2.5 py-2" title="Cambiar tema">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-1.5 border-t border-[var(--adm-border)] pt-5">
+        <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[var(--adm-accent)] font-semibold">ACCESO PRIVADO · PERSONAL AUTORIZADO</span>
+        <h1 class="font-display font-bold text-3xl tracking-wide uppercase">PANEL DE ADMINISTRACIÓN</h1>
+        <p class="text-xs text-[var(--adm-text-muted)] leading-relaxed">
+          Ingrese sus credenciales de Administrador o Asesor Comercial para gestionar el inventario, reservas, ventas y CRM en tiempo real.
+        </p>
+      </div>
+
+      <div id="admin-login-error" class="hidden p-3 rounded-lg bg-[#DA291C]/10 border border-[#DA291C]/40 text-xs font-mono-tech text-[#DA291C]"></div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="admin-login-email" class="block font-mono-tech text-[11px] uppercase text-[var(--adm-text-muted)]">Correo Corporativo</label>
+          <input id="admin-login-email" name="email" type="email" required placeholder="usuario@auramotors.do" class="adm-input" autocomplete="username" maxlength="180" data-aura-rule="email">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="admin-login-password" class="block font-mono-tech text-[11px] uppercase text-[var(--adm-text-muted)]">Contraseña</label>
+          <div class="relative">
+            <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="adm-input pr-10">
+            <button id="toggle-login-pwd" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--adm-text-muted)] hover:text-[var(--adm-text)] p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <button id="admin-forgot-pwd-btn" type="button" class="font-mono-tech text-[11px] text-[var(--adm-accent)] hover:underline">
+            ¿Olvidaste tu contraseña?
+          </button>
+          <a href="restablecer.html" class="font-mono-tech text-[11px] text-[var(--adm-text-muted)] hover:text-[var(--adm-text)] transition-colors">
+            Abrir página de recuperación →
+          </a>
+        </div>
+
+        <button id="admin-login-submit" type="submit" class="adm-btn adm-btn-primary w-full py-3 uppercase font-mono-tech tracking-wider">
+          INICIAR SESIÓN SEGURA
+        </button>
+      </form>
+
+      <!-- Recuperación y restablecimiento de contraseña administrativo -->
+      <div id="admin-reset-box" class="hidden pt-4 border-t border-[var(--adm-border)] space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--adm-accent)] font-semibold">RECUPERACIÓN DE CREDENCIALES</span>
+            <h2 class="font-display font-bold text-xl uppercase">Restablecer Contraseña</h2>
+          </div>
+          <button id="adm-reset-back-btn" type="button" class="font-mono-tech text-[11px] text-[var(--adm-text-muted)] hover:text-[var(--adm-accent)] shrink-0">
+            ← Volver al inicio de sesión
+          </button>
+        </div>
+
+        <div id="adm-reset-feedback" class="hidden p-3 rounded-lg border text-xs font-mono-tech"></div>
+
+        <!-- Paso 1: Solicitar enlace / código de recuperación -->
+        <form id="adm-reset-req-form" class="space-y-3">
+          <p class="text-[11px] text-[var(--adm-text-muted)] leading-relaxed">
+            Ingrese su correo corporativo para generar un enlace temporal de un solo uso (30 min). Si ya posee un código o enlace, pase directamente al Paso 2.
+          </p>
+          <div class="space-y-1.5">
+            <label for="adm-reset-email" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)]">Correo Corporativo</label>
+            <input id="adm-reset-email" name="email" type="email" autocomplete="email" required placeholder="usuario@auramotors.do" class="adm-input" maxlength="180" data-aura-rule="email">
+          </div>
+          <button id="adm-reset-req-submit" type="submit" class="adm-btn adm-btn-primary w-full py-2.5 uppercase font-mono-tech tracking-wider">
+            ENVIAR ENLACE DE RECUPERACIÓN
+          </button>
+          <div class="text-right">
+            <button id="adm-reset-go-step2" type="button" class="font-mono-tech text-[11px] text-[var(--adm-accent)] hover:underline">
+              Ya tengo un token de recuperación →
+            </button>
+          </div>
+        </form>
+
+        <!-- Paso 2: Confirmar token y nueva contraseña -->
+        <form id="adm-reset-confirm-form" class="hidden space-y-3">
+          <div class="space-y-1.5">
+            <label for="adm-reset-token" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)]">Token de Recuperación *</label>
+            <input id="adm-reset-token" name="token" type="text" required autocomplete="off" class="adm-input font-mono-tech text-xs" maxlength="64" data-aura-rule="token" inputmode="text" data-aura-hint="Pega el código completo de 64 caracteres del correo." placeholder="Pega el código recibido por correo">
+          </div>
+          <div class="space-y-1.5">
+            <label for="adm-reset-new-pwd" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)]">Nueva Contraseña Segura *</label>
+            <div class="relative">
+              <input id="adm-reset-new-pwd" name="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="adm-input pr-10">
+              <button id="toggle-adm-reset-pwd" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--adm-text-muted)] hover:text-[var(--adm-text)] p-1"></button>
+            </div>
+            <div id="adm-reset-pwd-rules" class="grid grid-cols-2 gap-1 text-[10px] font-mono-tech text-[var(--adm-text-muted)] mt-1.5">
+              <span>Mínimo 8 caracteres</span>
+              <span>Máximo 72 bytes</span>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="adm-reset-confirm-pwd" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)]">Confirmar Nueva Contraseña *</label>
+            <div class="relative">
+              <input id="adm-reset-confirm-pwd" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="adm-input pr-10" name="confirmPassword" data-aura-confirm="adm-reset-new-pwd">
+              <button id="toggle-adm-reset-confirm" type="button" aria-label="Mostrar u ocultar confirmación" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--adm-text-muted)] hover:text-[var(--adm-text)] p-1"></button>
+            </div>
+          </div>
+          <button id="adm-reset-confirm-submit" type="submit" class="adm-btn adm-btn-primary w-full py-2.5 uppercase font-mono-tech tracking-wider">
+            GUARDAR NUEVA CONTRASEÑA
+          </button>
+          <div class="text-left">
+            <button id="adm-reset-go-step1" type="button" class="font-mono-tech text-[11px] text-[var(--adm-text-muted)] hover:text-[var(--adm-accent)]">
+              ← Solicitar nuevo enlace
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Configuración inicial única cuando aún no existe Administrador en BD -->
+      <div id="admin-bootstrap-box" class="hidden pt-4 border-t border-[var(--adm-border)] space-y-3">
+        <div class="space-y-1">
+          <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#FFC000] font-semibold">INICIALIZACIÓN DE BASE DE DATOS (SIN USUARIOS)</span>
+          <h2 class="font-display font-bold text-xl uppercase">Crear Administrador General Inicial</h2>
+          <p class="text-[11px] text-[var(--adm-text-muted)] leading-relaxed">
+            No se detectaron cuentas administrativas en la base de datos. Configure el primer Administrador General (Nivel 10). Este asistente se bloqueará automáticamente al completarse.
+          </p>
+        </div>
+        <div id="admin-bootstrap-error" class="hidden p-2.5 rounded-lg bg-[#DA291C]/10 border border-[#DA291C]/40 text-xs font-mono-tech text-[#DA291C]"></div>
+        <form id="admin-bootstrap-form" class="space-y-3">
+          <div>
+            <label for="bootstrap-name" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)] mb-1">Nombre Completo *</label>
+            <input id="bootstrap-name" name="name" type="text" required minlength="3" placeholder="Nombre del Director General" class="adm-input">
+          </div>
+          <div>
+            <label for="bootstrap-email" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)] mb-1">Correo Corporativo *</label>
+            <input id="bootstrap-email" name="email" type="email" required placeholder="director@auramotors.do" class="adm-input">
+          </div>
+          <div>
+            <label for="bootstrap-password" class="block font-mono-tech text-[10px] uppercase text-[var(--adm-text-muted)] mb-1">Contraseña Segura *</label>
+            <div class="relative">
+              <input id="bootstrap-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="adm-input pr-10">
+              <button id="toggle-bootstrap-pwd" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--adm-text-muted)] hover:text-[var(--adm-text)] p-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+            </div>
+            <div id="bootstrap-pwd-rules" class="grid grid-cols-2 gap-1 text-[10px] font-mono-tech text-[var(--adm-text-muted)] mt-1.5">
+              <span>Mínimo 8 caracteres</span>
+              <span>Máximo 72 bytes</span>
+            </div>
+          </div>
+          <button id="admin-bootstrap-submit" type="submit" class="adm-btn adm-btn-primary w-full py-2.5 uppercase font-mono-tech tracking-wider">
+            ACTIVAR ADMINISTRADOR Y ACCEDER
+          </button>
+        </form>
+      </div>
+
+      <div class="pt-4 border-t border-[var(--adm-border)] flex items-center justify-between text-xs font-mono-tech text-[var(--adm-text-muted)]">
+        <a href="index.html" class="hover:text-[var(--adm-accent)] transition-colors flex items-center gap-1.5">
+          <span>← Volver al sitio público</span>
+        </a>
+        <span>SESIÓN HTTPONLY · RBAC 3FN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. WORKSPACE PRINCIPAL DEL PANEL DE ADMINISTRACIÓN
+       ========================================================================= -->
+  <div id="admin-app-view" class="admin-shell hidden">
+
+    <!-- Backdrop móvil -->
+    <div id="admin-mobile-backdrop" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Menú Lateral Izquierdo (2 Niveles: Rail de Iconos + Submenú Colapsable) -->
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navegación administrativa">
+      <!-- Nivel 1: Rail estrecho de iconos -->
+      <div class="admin-rail">
+        <a href="index.html" title="Ir a Aura Motors Público" class="w-10 h-10 rounded-xl border border-[var(--adm-border)] bg-[var(--adm-surface-2)] flex items-center justify-center mb-2 hover:border-[var(--adm-accent)] transition-colors">
+          <span class="font-display font-bold text-lg text-[var(--adm-accent)]">A</span>
+        </a>
+
+        <button type="button" data-rail-group="overview" title="Resumen & Flota" class="admin-rail-btn is-active">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        </button>
+
+        <button type="button" data-rail-group="inventory" title="Inventario & Vehículos" class="admin-rail-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17h8M5 12h14l-1.5-5h-11L5 12zm0 0v5a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-5"/></svg>
+        </button>
+
+        <button type="button" data-rail-group="crm" title="Clientes, Consultas & Citas" class="admin-rail-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+
+        <button type="button" data-rail-group="commercial" title="Reservas, Ventas & Financiamiento" class="admin-rail-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+
+        <button type="button" data-rail-group="governance" title="Reportes, Usuarios, Auditoría & Config" class="admin-rail-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </button>
+
+        <div class="mt-auto flex flex-col items-center gap-2">
+          <button id="sidebar-collapse-btn" type="button" title="Contraer o expandir menú" aria-label="Contraer o expandir menú lateral" class="admin-rail-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+          </button>
+          <a href="index.html" target="_blank" rel="noopener" title="Ver Catálogo Público" class="admin-rail-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nivel 2: Submenú de los 13 módulos obligatorios -->
+      <div class="admin-subnav">
+        <div class="px-2 pb-3 mb-3 border-b border-[var(--adm-border)] flex items-center justify-between">
+          <div>
+            <span class="font-display font-bold text-base tracking-[0.16em] block leading-none">AURA MOTORS</span>
+            <span class="font-mono-tech text-[9px] text-[var(--adm-text-dim)] uppercase tracking-widest">ADMIN CONSOLE RD$</span>
+          </div>
+          <button id="admin-mobile-close" type="button" class="lg:hidden p-1 text-[var(--adm-text-muted)]" aria-label="Cerrar menú">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav id="admin-nav-list" class="space-y-0.5 flex-1">
+          <div class="px-2 pt-1 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">General</div>
+          <button type="button" data-module="dashboard" class="admin-nav-link is-active">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Dashboard</span>
+          </button>
+          <button type="button" data-module="inventario" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Inventario</span>
+          </button>
+          <button type="button" data-module="vehiculos" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Vehículos</span>
+          </button>
+
+          <div class="px-2 pt-3 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">CRM & Agenda</div>
+          <button type="button" data-module="clientes" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Clientes</span>
+          </button>
+          <button type="button" data-module="rewards" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Aura Rewards</span>
+          </button>
+          <button type="button" data-module="consultas" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Consultas</span>
+            <span id="nav-badge-consultas" class="hidden px-1.5 py-0.5 text-[9px] font-mono-tech rounded bg-[#DA291C]/15 text-[#DA291C]">0</span>
+          </button>
+          <button type="button" data-module="citas" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Citas</span>
+          </button>
+
+          <div class="px-2 pt-3 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">Comercial</div>
+          <button type="button" data-module="reservas" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Reservas</span>
+          </button>
+          <button type="button" data-module="ventas" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Ventas</span>
+          </button>
+          <button type="button" data-module="financiamiento" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Financiamiento</span>
+          </button>
+
+          <div class="px-2 pt-3 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">Operaciones ERP</div>
+          <button type="button" data-module="proveedores" data-perm-badge="suppliers:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Proveedores</span>
+          </button>
+          <button type="button" data-module="compras" data-perm-badge="purchases:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Compras</span>
+          </button>
+          <button type="button" data-module="gastos" data-perm-badge="profitability:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Gastos &amp; Margen</span>
+          </button>
+          <button type="button" data-module="traslados" data-perm-badge="transfers:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Traslados</span>
+          </button>
+          <button type="button" data-module="entregas" data-perm-badge="deliveries:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Entregas</span>
+          </button>
+
+          <div class="px-2 pt-3 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">Comercial &amp; Studio</div>
+          <button type="button" data-module="comisiones" data-perm-badge="commissions:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Comisiones &amp; Metas</span>
+          </button>
+          <button type="button" data-module="tradein" data-perm-badge="tradein:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Trade-In</span>
+          </button>
+          <button type="button" data-module="promociones" data-perm-badge="promotions:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Promociones</span>
+          </button>
+          <button type="button" data-module="posventa" data-perm-badge="aftersales:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Posventa</span>
+          </button>
+          <button type="button" data-module="studioAdmin" data-perm-badge="studio:admin" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Aura Studio</span>
+          </button>
+          <button type="button" data-module="supervisionCrm" data-perm-badge="opportunities:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Supervisión CRM</span>
+          </button>
+
+          <div class="px-2 pt-3 pb-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--adm-text-dim)]">Gobernanza</div>
+          <button type="button" data-module="reportes" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Reportes</span>
+          </button>
+          <button type="button" data-module="usuarios" data-perm-badge="users:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Usuarios y roles</span>
+          </button>
+          <button type="button" data-module="auditoria" data-perm-badge="audit:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Auditoría</span>
+          </button>
+          <button type="button" data-module="ateliers" data-perm-badge="settings:read" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Ateliers</span>
+          </button>
+          <button type="button" data-module="configuracion" class="admin-nav-link">
+            <span class="flex items-center gap-2.5"><span class="admin-nav-dot"></span>Configuración</span>
+          </button>
+        </nav>
+
+        <div class="pt-3 mt-3 border-t border-[var(--adm-border)] px-2 flex items-center justify-between text-[10px] font-mono-tech text-[var(--adm-text-dim)]">
+          <span>DOMINICANA · RD$</span>
+          <span class="text-[#28CD41]">● ONLINE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="admin-main-wrap">
+
+      <!-- Barra Superior Compacta -->
+      <header class="admin-topbar">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="admin-mobile-open" type="button" class="lg:hidden adm-btn px-2 py-2" aria-label="Abrir menú lateral">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <div class="flex items-center gap-2 text-xs min-w-0">
+            <span class="hidden sm:inline font-display font-bold tracking-[0.14em] text-[var(--adm-text-muted)]">AURA MOTORS</span>
+            <span class="hidden sm:inline text-[var(--adm-text-dim)]">/</span>
+            <h1 id="topbar-section-title" class="font-display font-bold text-lg sm:text-xl tracking-wide uppercase truncate">Dashboard</h1>
+          </div>
+        </div>
+
+        <!-- Buscador Global + Notificaciones + Tema + Perfil -->
+        <div class="flex items-center gap-2.5 relative">
+          <!-- Buscador global -->
+          <div class="relative hidden md:block w-64 lg:w-80">
+            <svg class="w-3.5 h-3.5 text-[var(--adm-text-dim)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="admin-global-search" type="search" placeholder="Buscar vehículo, VIN, cliente o código (⌘K)..." class="adm-input pl-9 pr-3 py-1.5 text-xs">
+            <div id="admin-search-results" class="hidden absolute left-0 right-0 top-full mt-2 admin-card p-2 z-50 max-h-80 overflow-y-auto space-y-1"></div>
+          </div>
+
+          <!-- Notificaciones -->
+          <div class="relative">
+            <button id="admin-notifications-btn" type="button" aria-label="Notificaciones" class="adm-btn px-2.5 py-2 relative">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="admin-notif-count" class="badge-preserved hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#DA291C] text-white text-[9px] font-mono-tech font-bold flex items-center justify-center">0</span>
+            </button>
+            <div id="admin-notifications-popover" class="hidden absolute right-0 top-full mt-2 w-80 sm:w-96 admin-card p-3.5 z-50 space-y-2.5 shadow-2xl"></div>
+          </div>
+
+          <!-- Selector Claro / Oscuro conectado al tema global (js/theme.js) -->
+          <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema (Claro / Oscuro)" class="theme-toggle-btn adm-btn px-2.5 py-2">
+            <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Perfil Administrador -->
+          <div class="relative">
+            <button id="admin-profile-btn" type="button" class="adm-btn pl-2 pr-3 py-1.5 gap-2">
+              <span id="admin-user-avatar" class="w-6 h-6 rounded-full bg-[#DA291C] text-white font-display font-bold text-xs flex items-center justify-center">A</span>
+              <span class="hidden sm:flex flex-col items-start text-left leading-tight">
+                <span id="admin-user-name" class="text-[11px] font-semibold">Cargando...</span>
+                <span id="admin-user-role" class="text-[9px] font-mono-tech text-[var(--adm-text-muted)] uppercase">Staff</span>
+              </span>
+              <svg class="w-3 h-3 text-[var(--adm-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="admin-profile-menu" class="hidden absolute right-0 top-full mt-2 w-56 admin-card p-2 z-50 space-y-1 text-xs">
+              <div class="px-2.5 py-2 border-b border-[var(--adm-border)]">
+                <p id="admin-profile-email" class="font-mono-tech text-[10px] text-[var(--adm-text-muted)] truncate"></p>
+                <p id="admin-profile-title" class="font-medium mt-0.5"></p>
+              </div>
+              <a href="index.html" target="_blank" rel="noopener" class="block px-2.5 py-2 rounded-lg hover:bg-[var(--adm-surface-2)] transition-colors">Ver Catálogo Público ↗</a>
+              <button id="admin-go-settings" type="button" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--adm-surface-2)] transition-colors">Configuración Atelier</button>
+              <button id="admin-logout-btn" type="button" class="w-full text-left px-2.5 py-2 rounded-lg text-[#DA291C] hover:bg-[#DA291C]/10 font-semibold transition-colors">Cerrar Sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Viewport Dinámico del Módulo Activo -->
+      <main id="admin-viewport" class="flex-1 p-4 sm:p-6 space-y-5 max-w-[1600px] w-full mx-auto"></main>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. MODALES REUTILIZABLES (CRUD + CONFIRMACIÓN DESTRUCTIVA + TOASTS)
+       ========================================================================= -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
+    <div id="admin-modal-card" class="admin-card w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden my-4">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--adm-border)]">
+        <div>
+          <span id="admin-modal-eyebrow" class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--adm-accent)] block"></span>
+          <h2 id="admin-modal-title" class="font-display font-bold text-2xl uppercase tracking-wide"></h2>
+        </div>
+        <button id="admin-modal-close" type="button" aria-label="Cerrar modal" class="adm-btn px-2.5 py-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="admin-modal-body" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación Destructiva -->
+  <div id="admin-confirm-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="alertdialog" aria-modal="true">
+    <div class="admin-card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#DA291C]/15 border border-[#DA291C]/40 flex items-center justify-center text-[#DA291C] flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-modal-title" class="font-display font-bold text-xl uppercase">Confirmar acción</h3>
+          <p id="confirm-modal-message" class="text-xs text-[var(--adm-text-muted)] leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--adm-border)]">
+        <button id="confirm-modal-cancel" type="button" class="adm-btn">Cancelar</button>
+        <button id="confirm-modal-accept" type="button" class="adm-btn adm-btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Error por Falta de Permisos (RBAC) -->
+  <div id="admin-permission-modal" class="hidden fixed inset-0 z-[68] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="perm-modal-title">
+    <div class="admin-card w-full max-w-md p-6 space-y-4 border-[#DA291C]/60 shadow-2xl">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-[#DA291C]/15 border border-[#DA291C]/50 flex items-center justify-center text-[#DA291C] flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div class="space-y-1.5 min-w-0">
+          <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#DA291C] font-semibold block">CONTROL DE ACCESO RBAC · PERMISO INSUFICIENTE</span>
+          <h3 id="perm-modal-title" class="font-display font-bold text-2xl uppercase tracking-wide text-[var(--adm-text)]">No puede realizar esta acción</h3>
+          <p id="perm-modal-message" class="text-xs text-[var(--adm-text-muted)] leading-relaxed">
+            No puede realizar esta acción porque su usuario no posee los permisos necesarios.
+          </p>
+        </div>
+      </div>
+
+      <div class="admin-card-subtle p-3 space-y-1.5 text-[11px] font-mono-tech">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[var(--adm-text-dim)] uppercase">Acción bloqueada:</span>
+          <span id="perm-modal-action" class="font-semibold text-[var(--adm-text)] text-right truncate"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[var(--adm-text-dim)] uppercase">Tu rol / nivel:</span>
+          <span id="perm-modal-role" class="text-[var(--adm-gold)] text-right"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[var(--adm-text-dim)] uppercase">Permiso requerido:</span>
+          <span id="perm-modal-req" class="text-[#DA291C] font-semibold text-right"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--adm-border)]">
+        <button id="perm-modal-close" type="button" class="adm-btn adm-btn-primary px-5">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stack de notificaciones toast -->
+  <div id="admin-toasts" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Área dedicada de impresión para Reporte PDF -->
+  <div id="admin-print-area"></div>
+
+  <!-- Scripts modulares del Panel Administrativo -->
+  <script src="/js/formularios.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/admin/api.js"></script>
+  <script src="js/admin/aura-automations.js"></script>
+  <script src="js/admin/aura-intelligence.js"></script>
+  <script src="js/admin/charts.js"></script>
+  <script src="js/admin/modules-core.js"></script>
+  <script src="js/customer-360-ui.js"></script>
+  <script src="js/admin/modules-crm.js"></script>
+  <script src="js/admin/modules-ops.js"></script>
+  <script src="js/admin/report-center.js"></script>
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script src="js/atelier-map.js"></script>
+  <script src="js/admin/ateliers.js"></script>
+  <script src="js/aura-experience.js"></script>
+  <script src="js/admin/modules-enterprise.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/admin/rewards.js"></script>
+  <script src="js/admin/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   AURA MOTORS — HOME.CSS
+   Rediseño Cinematográfico & Editorial de Portada
+   Minimalismo Automotriz + Scrollytelling + Dual Theme (Dark & Light)
+   ========================================================================== */
+
+:root {
+  --home-bg: #060607;
+  --home-bg-alt: #0B0B0E;
+  --home-surface: #111113;
+  --home-surface-elevated: #17171B;
+  --home-rule: rgba(255, 255, 255, 0.09);
+  --home-rule-strong: rgba(255, 255, 255, 0.2);
+  --home-ink: #FBFBFD;
+  --home-ink-sec: #C7C7D1;
+  --home-ink-muted: #8E8E99;
+  --home-ink-dim: #9696A1;
+  --home-accent-ink: #F5685F;
+  --home-accent: #DA291C;
+  --home-accent-hover: #EA3A2D;
+  --home-input-bg: #16161A;
+  --home-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+html.theme-light {
+  --home-bg: #F5F5F7;
+  --home-bg-alt: #ECECEF;
+  --home-surface: #FFFFFF;
+  --home-surface-elevated: #F8F8FA;
+  --home-rule: rgba(17, 17, 19, 0.1);
+  --home-rule-strong: rgba(17, 17, 19, 0.22);
+  --home-ink: #111113;
+  --home-ink-sec: #32323A;
+  --home-ink-muted: #5A5A64;
+  --home-ink-dim: #63636E;
+  --home-accent-ink: #A32119;
+  --home-input-bg: #F7F7FA;
+  --home-shadow: 0 20px 46px -22px rgba(17, 17, 19, 0.14);
+}
+
+@media (width < 1280px) {
+  #main-header.header-video-top .header-actions-reveal {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  html.theme-light #main-header.header-video-top :is(.auth-open-btn, #mobile-menu-button) {
+    color: #FFFFFF !important;
+  }
+
+  #main-header #mobile-menu {
+    max-height: calc(100dvh - 4.125rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (width < 640px) {
+  #main-header .auth-open-btn,
+  #main-header .auth-user-container > .group > button {
+    min-height: 36px;
+  }
+
+  #main-header .auth-user-container > .group > button {
+    max-width: clamp(3rem, 100vw - 17.25rem, 8.5rem);
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  #main-header .auth-user-container > .group > button > :not(.truncate) {
+    flex-shrink: 0;
+  }
+}
+
+@media (width < 380px) {
+  #main-header .auth-open-btn {
+    justify-content: center;
+    width: 36px;
+    padding-inline: 0;
+  }
+
+  #main-header .auth-open-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ==========================================================================
+   BANDAS ESTRUCTURALES & TIPOGRAFÍA EDITORIAL
+   ========================================================================== */
+.home-band {
+  background-color: var(--home-bg);
+  color: var(--home-ink);
+}
+
+.home-band-alt {
+  background-color: var(--home-bg-alt);
+  color: var(--home-ink);
+}
+
+html.theme-light section.home-band {
+  background-color: #F5F5F7 !important;
+  color: #111113 !important;
+}
+
+html.theme-light section.home-band-alt {
+  background-color: #ECECEF !important;
+  color: #111113 !important;
+}
+
+html.theme-light section.hero-cinematic-scope {
+  background-color: #060607 !important;
+  color: #FBFBFD !important;
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-ink-muted);
+}
+
+.home-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--home-accent);
+  flex-shrink: 0;
+}
+
+.hero-cinematic-scope .home-eyebrow {
+  color: rgba(251, 251, 253, 0.78) !important;
+}
+
+.home-section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--home-ink);
+  margin: 0;
+}
+
+.home-section-lead {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--home-ink-sec);
+  max-width: 58ch;
+}
+
+/* ==========================================================================
+   1. HERO PRINCIPAL DE VIDEO CINEMATOGRÁFICO (ALTURA COMPACTA ORIGINAL)
+   ========================================================================== */
+.hero-video-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1.2s var(--aura-ease);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 7, 0.72) 0%,
+    rgba(6, 6, 7, 0.28) 38%,
+    rgba(6, 6, 7, 0.60) 70%,
+    rgba(6, 6, 7, 0.98) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(6, 6, 7, 0.75) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+#hero-play-pause,
+#hero-mute {
+  transition: background-color 0.25s var(--aura-ease),
+              border-color 0.25s var(--aura-ease),
+              transform 0.25s var(--aura-ease);
+}
+
+#hero-play-pause:hover,
+#hero-mute:hover {
+  transform: scale(1.08);
+  border-color: #FFFFFF;
+}
+
+.home-hero-overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 6.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-overlay {
+    padding: 7rem 3rem 3.5rem;
+  }
+}
+
+.home-hero-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .home-hero-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.home-hero-copy {
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.home-hero-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 5.6vw, 4.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #FBFBFD !important;
+  margin: 0;
+}
+
+.home-hero-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(236, 236, 242, 0.86) !important;
+  max-width: 46ch;
+  margin: 0;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.home-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: 6px;
+  background-color: #DA291C;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.home-cta-primary:hover {
+  background-color: #EA3A2D;
+  transform: translateY(-1px);
+}
+
+.home-cta-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.4rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FBFBFD !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.home-cta-quiet:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.home-hero-hud {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.home-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background: rgba(12, 12, 15, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FBFBFD !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.home-video-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(20, 20, 24, 0.9);
+}
+
+.home-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(251, 251, 253, 0.74) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.home-scroll-cue:hover {
+  color: #FFFFFF !important;
+}
+
+.home-scroll-cue-line {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #DA291C;
+  animation: homeScrollCue 2.2s infinite ease-in-out;
+}
+
+@keyframes homeScrollCue {
+  0% { top: -100%; }
+  50% { top: 0; }
+  100% { top: 100%; }
+}
+
+.home-hero-scroll-tag {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(251, 251, 253, 0.85) !important;
+  background: rgba(10, 10, 12, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 899px) {
+  .home-hero-track {
+    min-height: 100svh;
+  }
+  .home-hero-sticky {
+    position: relative;
+    height: 100svh;
+    min-height: 580px;
+  }
+}
+
+/* ==========================================================================
+   2. BUSCADOR ARQUITECTÓNICO DE VEHÍCULOS (RIBBON INTEGRADA)
+   ========================================================================== */
+.home-finder-section {
+  position: relative;
+  padding: 2.25rem 0 3.5rem;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-finder-ribbon {
+  background-color: var(--home-surface);
+  border: 1px solid var(--home-rule);
+  border-radius: 12px;
+  box-shadow: var(--home-shadow);
+  padding: 1.35rem 1.5rem;
+}
+
+.home-finder-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-finder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .home-finder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-finder-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    gap: 0.9rem;
+  }
+}
+
+.home-finder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.home-finder-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-ink-muted);
+}
+
+.home-finder-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 2.25rem 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--home-rule);
+  background-color: var(--home-input-bg);
+  color: var(--home-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 500;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-finder-select:hover {
+  border-color: var(--home-rule-strong);
+}
+
+.home-finder-select:focus {
+  outline: none;
+  border-color: var(--home-accent);
+}
+
+.home-finder-submit {
+  height: 44px;
+  padding: 0 1.45rem;
+  border-radius: 8px;
+  border: 0;
+  background-color: var(--home-ink);
+  color: var(--home-bg);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.home-finder-submit:hover {
+  background-color: var(--home-accent);
+  color: #FFFFFF;
+}
+
+.home-finder-meta {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--home-ink-muted);
+}
+
+.home-finder-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--home-ink-sec);
+}
+
+.home-finder-reset {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--home-accent);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   3. VEHÍCULOS DESTACADOS (SPOTLIGHT ASIMÉTRICO + CARRIL HORIZONTAL)
+   ========================================================================== */
+.home-featured-flagship {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.home-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.home-rail-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home-rail-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--home-rule-strong);
+  background: var(--home-surface);
+  color: var(--home-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-rail-btn:hover:not(:disabled) {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+
+.home-rail-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.home-rail-track {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--home-rule-strong) transparent;
+}
+
+.home-rail-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.home-rail-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.home-rail-track::-webkit-scrollbar-thumb {
+  background: var(--home-rule-strong);
+  border-radius: 999px;
+}
+
+.home-rail-item {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .home-rail-item {
+    flex: 0 0 calc(50% - 0.7rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-rail-item {
+    flex: 0 0 calc(33.333% - 0.9rem);
+  }
+}
+
+.home-rail-item > .aura-vcard {
+  height: 100%;
+}
+
+/* ==========================================================================
+   4. EXPLORA POR CATEGORÍA (BENTO EDITORIAL ASIMÉTRICO)
+   ========================================================================== */
+.home-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .home-cat-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .home-cat-span-7 { grid-column: span 7; }
+  .home-cat-span-5 { grid-column: span 5; }
+  .home-cat-span-4 { grid-column: span 4; }
+}
+
+.home-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--home-rule);
+  background-color: #09090B;
+  text-decoration: none;
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1024px) {
+  .home-cat-span-7 .home-cat-card,
+  .home-cat-span-5 .home-cat-card,
+  .home-cat-card.is-large {
+    min-height: 360px;
+  }
+  .home-cat-card {
+    min-height: 300px;
+  }
+}
+
+.home-cat-card:hover {
+  border-color: var(--home-accent);
+  transform: translateY(-3px);
+}
+
+.home-cat-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-cat-card:hover .home-cat-media {
+  transform: scale(1.045);
+}
+
+.home-cat-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.12) 0%, rgba(6, 6, 7, 0.38) 48%, rgba(6, 6, 7, 0.92) 100%);
+  pointer-events: none;
+}
+
+.home-cat-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.65rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-cat-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251, 251, 253, 0.72) !important;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.home-cat-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF !important;
+  margin: 0;
+}
+
+.home-cat-desc {
+  font-size: 0.82rem;
+  color: rgba(232, 232, 238, 0.8) !important;
+  margin: 0.35rem 0 0;
+}
+
+.home-cat-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 10, 12, 0.5);
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.home-cat-card:hover .home-cat-arrow {
+  background-color: #DA291C;
+  border-color: #DA291C;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   5. STICKY SCROLLYTELLING (APPLE / PORSCHE)
+   ========================================================================== */
+.home-scrolly-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .home-scrolly-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+}
+
+.home-scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.home-scrolly-step {
+  padding: 1.5rem 1.5rem 1.5rem 1.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--home-rule);
+  background-color: var(--home-surface);
+  cursor: pointer;
+  transition: opacity 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+}
+
+.home-scrolly-step:hover {
+  border-color: var(--home-rule-strong);
+}
+
+.home-scrolly-step.is-active {
+  opacity: 1;
+  border-color: var(--home-accent);
+  background-color: var(--home-surface-elevated);
+  box-shadow: var(--home-shadow);
+}
+
+@media (min-width: 1024px) {
+  .home-scrolly-steps {
+    gap: 1.75rem;
+    padding-bottom: 4rem;
+  }
+  .home-scrolly-step {
+    padding: 2rem 1.85rem;
+  }
+}
+
+.home-scrolly-step-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--home-accent-ink);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.home-scrolly-step-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--home-ink);
+  margin: 0 0 0.5rem;
+}
+
+.home-scrolly-step-copy {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--home-ink-sec);
+  margin: 0;
+}
+
+.home-scrolly-stage-col {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .home-scrolly-stage-col {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.home-scrolly-stage {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--home-rule-strong);
+  background-color: #060607;
+  box-shadow: var(--home-shadow);
+}
+
+@media (min-width: 1024px) {
+  .home-scrolly-stage {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.home-scrolly-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.home-scrolly-frame.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.home-scrolly-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-scrolly-stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.14) 0%, rgba(6, 6, 7, 0.08) 45%, rgba(6, 6, 7, 0.92) 100%);
+  pointer-events: none;
+}
+
+.home-scrolly-caption {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.45rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-scrolly-unit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-scrolly-unit-btn:hover {
+  background: #DA291C;
+  border-color: #DA291C;
+}
+
+/* ==========================================================================
+   6. MARCAS DISPONIBLES (REAL POSTGRESQL BRANDS)
+   ========================================================================== */
+.home-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .home-brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-brands-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.home-brand-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--home-rule);
+  background-color: var(--home-surface);
+  color: var(--home-ink);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.home-brand-card:hover {
+  border-color: var(--home-accent);
+  background-color: var(--home-surface-elevated);
+  transform: translateY(-2px);
+}
+
+.home-brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.home-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--home-rule);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--home-ink);
+  flex-shrink: 0;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.home-brand-card:hover .home-brand-mark {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+
+.home-brand-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--home-ink);
+  display: block;
+  line-height: 1.1;
+}
+
+.home-brand-count {
+  font-size: 0.74rem;
+  color: var(--home-ink-muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   7. FINANCIAMIENTO EDITORIAL + SIMULADOR REFERENCIAL EN VIVO
+   ========================================================================== */
+.home-finance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .home-finance-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+
+.home-finance-media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--home-rule);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #09090B;
+}
+
+.home-finance-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-finance-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.18) 0%, rgba(6, 6, 7, 0.48) 45%, rgba(6, 6, 7, 0.94) 100%);
+}
+
+.home-finance-media-copy {
+  position: relative;
+  z-index: 2;
+  padding: 1.75rem;
+}
+
+.home-finance-panel {
+  border-radius: 12px;
+  border: 1px solid var(--home-rule);
+  background-color: var(--home-surface);
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--home-shadow);
+}
+
+.home-finance-term-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.home-finance-term-btn {
+  padding: 0.55rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--home-rule);
+  background: var(--home-input-bg);
+  color: var(--home-ink-sec);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-finance-term-btn.is-active {
+  background: var(--home-ink);
+  color: var(--home-bg);
+  border-color: var(--home-ink);
+  font-weight: 600;
+}
+
+.home-finance-quote-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--home-rule);
+  background-color: var(--home-bg-alt);
+}
+
+.home-finance-quote-value {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--home-ink);
+}
+
+.home-finance-range {
+  width: 100%;
+  accent-color: #DA291C;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   8. EXPERIENCIA AURA MOTORS BRIDGE & CIERRE CINEMATOGRÁFICO
+   ========================================================================== */
+.home-atelier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .home-atelier-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem;
+  }
+  .home-atelier-media { grid-column: span 6; }
+  .home-atelier-copy { grid-column: span 6; }
+}
+
+.home-atelier-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--home-rule);
+  background-color: #09090B;
+}
+
+.home-atelier-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-closing {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #060607;
+}
+
+.home-closing-bg {
+  position: absolute;
+  inset: -6% 0;
+  will-change: transform;
+}
+
+.home-closing-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.home-closing-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.78) 0%, rgba(6, 6, 7, 0.54) 48%, rgba(6, 6, 7, 0.92) 100%);
+}
+
+/* ==========================================================================
+   REDUCCIÓN DE MOVIMIENTO ACCESIBLE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-track {
+    min-height: 92vh;
+  }
+  .home-hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: 92vh;
+  }
+  .home-scroll-cue-line::after {
+    animation: none;
+  }
+  .home-scrolly-frame {
+    transition: none;
+    transform: none;
+  }
+}

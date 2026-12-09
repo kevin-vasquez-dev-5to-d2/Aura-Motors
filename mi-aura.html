@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Aura — Concierge Digital | Aura Motors</title>
+  <meta name="description" content="Portal privado del cliente Aura Motors: garaje, favoritos, citas, cotizaciones, financiamiento, tasación Trade-In, seguimiento en 10 etapas y mensajería directa.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: { void: '#060607', base: '#111113', elevated: '#1A1A1E', hairline: '#27272D', red: '#DA291C', yellow: '#FFC000' }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/pages/mi-aura.css">
+  <link rel="stylesheet" href="/css/pages/rewards.css">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="miaura-body selection:bg-[#DA291C] selection:text-white min-h-screen">
+
+  <!-- Gate de acceso si no hay sesión -->
+  <div id="miaura-auth-gate" class="hidden min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md miaura-card rounded-2xl p-8 space-y-5 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto border border-[#DA291C]/50 rounded-xl flex items-center justify-center">
+        <span class="font-display font-bold text-xl">A</span>
+      </div>
+      <div class="space-y-2">
+        <span class="text-[10px] font-mono-tech uppercase tracking-[0.22em] text-[#DA291C] block">CONCIERGE PRIVADO DEL CLIENTE</span>
+        <h1 class="font-display font-bold text-3xl uppercase">Accede a Mi Aura</h1>
+        <p class="text-xs leading-relaxed" style="color: var(--ma-ink-sec);">
+          Inicia sesión o crea tu cuenta de cliente para consultar tu garaje, citas privadas, cotizaciones, financiamiento y seguimiento de operaciones.
+        </p>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <button id="miaura-gate-login-btn" type="button" class="w-full btn-rosso py-3 rounded-xl font-mono-tech text-xs font-semibold uppercase tracking-wider">
+          Iniciar Sesión / Crear Cuenta
+        </button>
+        <a href="/index.html" class="block w-full py-2.5 rounded-xl border text-xs font-mono-tech uppercase transition-colors" style="border-color: var(--ma-border);">
+          Volver al Portal Público
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shell autenticado Mi Aura -->
+  <div id="miaura-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar Desktop -->
+    <aside id="miaura-sidebar" class="lg:w-64 xl:w-72 shrink-0 miaura-sidebar border-b lg:border-b-0 lg:border-r flex flex-col">
+      <div class="p-5 border-b flex items-center justify-between gap-3" style="border-color: var(--ma-border);">
+        <a href="/index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 border border-[#DA291C]/60 rounded flex items-center justify-center">
+            <span class="font-display font-bold text-base">A</span>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base tracking-[0.18em] block leading-none">MI AURA</span>
+            <span class="text-[9px] font-mono-tech uppercase tracking-[0.2em]" style="color: var(--ma-ink-muted);">DIGITAL CONCIERGE</span>
+          </div>
+        </a>
+        <button id="miaura-mobile-toggle" type="button" class="lg:hidden p-2 rounded-lg border" style="border-color: var(--ma-border);" aria-label="Abrir navegación Mi Aura">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <nav id="miaura-nav" class="hidden lg:flex flex-col p-3 gap-1 flex-1 overflow-y-auto text-xs font-mono-tech">
+        <button type="button" class="miaura-nav-item is-active" data-tab="overview">Resumen Ejecutivo</button>
+        <button type="button" class="miaura-nav-item" data-tab="garage">Mi Garaje</button>
+        <button type="button" class="miaura-nav-item" data-tab="favoritos">Favoritos &amp; Alertas</button>
+        <button type="button" class="miaura-nav-item" data-tab="rewards">Aura Rewards</button>
+        <button type="button" class="miaura-nav-item" data-tab="studio">Configuraciones Studio</button>
+        <button type="button" class="miaura-nav-item" data-tab="reservas">Mis Reservas</button>
+        <button type="button" class="miaura-nav-item" data-tab="citas">Mis Citas &amp; Agenda</button>
+        <button type="button" class="miaura-nav-item" data-tab="seguimiento">Seguimiento 10 Etapas</button>
+        <button type="button" class="miaura-nav-item" data-tab="cotizaciones">Cotizaciones &amp; Comparaciones</button>
+        <button type="button" class="miaura-nav-item" data-tab="financiamiento">Financiamiento</button>
+        <button type="button" class="miaura-nav-item" data-tab="tradein">Tasación Trade-In</button>
+        <button type="button" class="miaura-nav-item" data-tab="mensajes">Mensajería Concierge</button>
+        <button type="button" class="miaura-nav-item" data-tab="experiencia">Aura Experience</button>
+        <button type="button" class="miaura-nav-item" data-tab="posventa">Posventa &amp; Lista de Espera</button>
+        <button type="button" class="miaura-nav-item" data-tab="perfil">Mi Perfil &amp; Seguridad</button>
+      </nav>
+
+      <div class="hidden lg:block p-4 border-t space-y-2 text-xs font-mono-tech" style="border-color: var(--ma-border);">
+        <a href="/pages/vehiculos.html" class="block w-full text-center py-2 rounded-lg border transition-colors hover:border-[#DA291C]" style="border-color: var(--ma-border);">
+          Explorar Catálogo
+        </a>
+        <a href="/pages/studio.html" class="block w-full text-center py-2 rounded-lg border transition-colors hover:border-[#DA291C]" style="border-color: var(--ma-border);">
+          Abrir Aura Studio
+        </a>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="miaura-topbar border-b px-5 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30" style="border-color: var(--ma-border);">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono-tech uppercase tracking-[0.2em]" style="color: var(--ma-ink-muted);">Portal Privado · Aura Motors Dominicana</div>
+          <h1 id="miaura-page-title" class="font-display font-bold text-2xl uppercase truncate">Resumen Ejecutivo</h1>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="miaura-theme-btn" type="button" class="px-3 py-2 rounded-lg border text-[11px] font-mono-tech uppercase transition-colors" style="border-color: var(--ma-border);" title="Cambiar tema claro/oscuro">
+            Tema: Oscuro
+          </button>
+          <div class="hidden sm:flex flex-col text-right pr-2">
+            <span id="miaura-user-name" class="text-xs font-semibold truncate max-w-[160px]">Cliente</span>
+            <span id="miaura-user-email" class="text-[10px] font-mono-tech truncate max-w-[160px]" style="color: var(--ma-ink-muted);"></span>
+          </div>
+          <button id="miaura-logout-btn" type="button" class="px-3 py-2 rounded-lg border border-[#DA291C]/40 text-[#DA291C] hover:bg-[#DA291C] hover:text-white text-[11px] font-mono-tech uppercase transition-colors whitespace-nowrap">
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <!-- Alerta de verificación pendiente si aplica -->
+      <div id="miaura-verify-banner" class="hidden mx-5 sm:mx-8 mt-5 p-3.5 rounded-xl border border-[#FFC000]/40 bg-[#FFC000]/10 text-xs font-mono-tech flex flex-wrap items-center justify-between gap-3">
+        <span>Tu correo electrónico aún no está verificado. Confírmalo para asegurar tus alertas de precio y citas.</span>
+        <a href="/verificar.html" class="underline font-semibold text-[#FFC000]">Verificar ahora →</a>
+      </div>
+
+      <!-- Toast interno -->
+      <div id="miaura-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl border text-xs font-mono-tech shadow-2xl"></div>
+
+      <!-- Viewport del módulo activo -->
+      <main id="miaura-content" class="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <div class="text-xs font-mono-tech" style="color: var(--ma-ink-muted);">Cargando concierge digital...</div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/formularios.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/mi-aura/api.js"></script>
+  <script src="/js/reservation-advisor.js"></script>
+  <script src="/js/mi-aura/modules-overview.js"></script>
+  <script src="/js/mi-aura/modules-commercial.js"></script>
+  <script src="/js/mi-aura/modules-service.js"></script>
+  <script src="/js/aura-experience.js"></script>
+  <script src="/js/rewards.js"></script>
+  <script src="/js/mi-aura/app.js"></script>
+</body>
+</html>

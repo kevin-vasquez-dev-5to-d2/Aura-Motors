@@ -1,0 +1,163 @@
+/* ==========================================================================
+   AURA MOTORS — NAVBAR.CSS
+   Navegación principal, header flotante, efecto blur al scroll y menú móvil
+   ========================================================================== */
+
+#main-header {
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+/* ==========================================================================
+   ESTADO EN CABECERA DE VIDEO (INDEX.HTML ARRIBA)
+   Oculta los links de navegación laterales y controles, dejando visible
+   únicamente el video cinematográfico y el logotipo central minimalista.
+   ========================================================================== */
+#main-header.header-video-top {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#main-header.header-video-top .header-nav-reveal,
+#main-header.header-video-top .header-actions-reveal {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-10px) scale(0.97) !important;
+}
+
+#main-header.header-video-top .header-logo-center {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
+}
+
+#main-header.header-video-top .header-logo-center a .font-display,
+#main-header.header-video-top .header-logo-center a span {
+  color: #FFFFFF !important;
+}
+
+/* Transición fluida al deslizar: los elementos del menú se despliegan suavemente */
+#main-header .header-nav-reveal,
+#main-header .header-actions-reveal {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Cabecera transparente sobre hero editorial (Nosotros) */
+#main-header.header-editorial-top {
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.72) 0%, rgba(6, 6, 7, 0) 100%) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-light #main-header.header-editorial-top,
+#main-header.header-editorial-top nav a {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+#main-header.header-editorial-top nav a:hover,
+#main-header.header-editorial-top nav a.active,
+html.theme-light #main-header.header-editorial-top nav a:hover,
+html.theme-light #main-header.header-editorial-top nav a.active {
+  color: #FFFFFF !important;
+}
+
+html.theme-light #main-header.header-editorial-top a span {
+  color: #FFFFFF !important;
+}
+
+html.theme-light #main-header.header-editorial-top #mobile-menu-button,
+html.theme-light #main-header.header-editorial-top #theme-toggle {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ==========================================================================
+   ESTILO LIQUID GLASS (CRISTAL LÍQUIDO ULTRA PREMIUM AL DESLIZAR)
+   ========================================================================== */
+.liquid-glass-header,
+.glass-nav {
+  background: rgba(14, 14, 18, 0.68) !important;
+  backdrop-filter: blur(28px) saturate(200%) contrast(102%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(102%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65),
+              inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+              inset 0 -1px 0 0 rgba(0, 0, 0, 0.35) !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+/* Refracción cáustica en el borde superior del cristal */
+.liquid-glass-header::before,
+.glass-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.35) 25%, 
+    rgba(218, 41, 28, 0.65) 50%, 
+    rgba(255, 255, 255, 0.35) 75%, 
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Enlaces de navegación con indicador de estado */
+#main-header nav a {
+  position: relative;
+  transition: color 0.25s var(--aura-ease);
+}
+
+#main-header nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--aura-red);
+  transition: width 0.3s var(--aura-ease);
+}
+
+#main-header nav a:hover::after,
+#main-header nav a.active::after {
+  width: 100%;
+}
+
+/* Menú móvil desplegable */
+#mobile-menu {
+  animation: mobileMenuFade 0.25s var(--aura-ease);
+}
+
+@keyframes mobileMenuFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

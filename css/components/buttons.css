@@ -1,0 +1,66 @@
+/* ==========================================================================
+   AURA MOTORS — BUTTONS.CSS
+   Estilos de botones deportivos, acciones primarias y secundarias
+   ========================================================================== */
+
+/* Botón Primario Deportivo (Rosso Corsa) */
+.btn-rosso {
+  background-color: var(--aura-red);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(218, 41, 28, 0.35);
+  transition: all 0.3s var(--aura-ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-rosso:hover {
+  background-color: var(--aura-red-hover);
+  box-shadow: 0 0 32px rgba(218, 41, 28, 0.65);
+  transform: translateY(-2px);
+}
+
+.btn-rosso svg {
+  transition: transform 0.3s var(--aura-ease);
+}
+
+.btn-rosso:hover svg {
+  transform: translateX(4px);
+}
+
+/* Botón Ocasión Certificada (Giallo Tracing) */
+.btn-giallo {
+  border: 1px solid var(--aura-yellow);
+  color: var(--aura-yellow);
+  background: rgba(255, 192, 0, 0.05);
+  transition: all 0.3s var(--aura-ease);
+}
+
+.btn-giallo:hover {
+  background-color: var(--aura-yellow);
+  color: #060607;
+  box-shadow: 0 0 25px rgba(255, 192, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-giallo svg {
+  transition: transform 0.3s var(--aura-ease);
+}
+
+.btn-giallo:hover svg {
+  transform: translateX(4px);
+}
+
+/* Botón Secundario Hairline */
+.btn-hairline {
+  background-color: var(--aura-elevated);
+  border: 1px solid var(--aura-hairline);
+  color: #FBFBFD;
+  transition: all 0.3s var(--aura-ease);
+}
+
+.btn-hairline:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #060607;
+  transform: translateY(-1px);
+}

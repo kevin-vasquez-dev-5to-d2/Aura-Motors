@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — Identidad, Filosofía y Experiencia | Aura Motors</title>
+  <meta name="description" content="Conozca la identidad, filosofía, propósito y experiencia digital de Aura Motors. Más que vehículos, una forma de vivir el camino.">
+  <meta property="og:title" content="Nosotros — Aura Motors">
+  <meta property="og:description" content="En Aura Motors, cada vehículo representa una experiencia, una aspiración y una nueva forma de descubrir el camino.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/aura-favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              void: '#060607',
+              base: '#111113',
+              elevated: '#1A1A1E',
+              hairline: '#27272D',
+              red: '#DA291C',
+              yellow: '#FFC000'
+            }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/pages/nosotros.css">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
+
+  <div id="nosotros-scroll-progress" class="nosotros-reading-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       A. HEADER GLOBAL (CONSISTENTE CON NAVBAR PRINCIPAL Y LIQUID GLASS)
+       ========================================================================= -->
+  <header id="main-header" class="header-editorial-top fixed top-0 left-0 right-0 z-50 transition-all duration-400 py-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
+
+      <a href="../index.html" data-home-link class="flex items-center gap-2 sm:gap-3 group min-w-0 xl:shrink-0">
+        <div aria-hidden="true" class="w-8 h-8 shrink-0 border border-white/35 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
+          <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-display font-bold text-base sm:text-xl tracking-[0.12em] sm:tracking-[0.22em] text-white leading-none truncate">AURA MOTORS</span>
+          <span class="hidden sm:block text-[9px] font-mono-tech tracking-[0.24em] text-[#9E9EA7] uppercase whitespace-nowrap">CONCESIONARIO PREMIUM</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-6 text-[11px] font-mono-tech tracking-[0.18em] uppercase whitespace-nowrap" aria-label="Navegación principal">
+        <a href="../index.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Inicio</a>
+        <a href="vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
+        <a href="studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Studio</a>
+        <a href="comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
+        <a href="nosotros.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Nosotros</a>
+        <a href="contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+        <div class="auth-user-container"></div>
+
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema (Claro / Oscuro)" class="theme-toggle-btn flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all duration-300 shrink-0">
+          <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="contacto.html" class="hidden sm:inline-flex btn-rosso px-4 py-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase whitespace-nowrap shrink-0">
+          CONSULTAR
+        </a>
+
+        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="xl:hidden p-2 text-white hover:text-[#DA291C]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <a href="../index.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">INICIO</a>
+      <a href="vehiculos.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">CATÁLOGO DE VEHÍCULOS</a>
+      <a href="nuevos.html" class="block py-2 text-sm font-mono-tech text-[#DA291C]">VEHÍCULOS NUEVOS (0 KM)</a>
+      <a href="usados.html" class="block py-2 text-sm font-mono-tech text-[#FFC000]">VEHÍCULOS USADOS CERTIFICADOS</a>
+      <a href="studio.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">AURA STUDIO</a>
+      <a href="comparador.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">COMPARADOR DE VEHÍCULOS</a>
+      <a href="nosotros.html" class="block py-2 text-sm font-mono-tech text-white font-semibold" aria-current="page">NOSOTROS &amp; IDENTIDAD</a>
+      <a href="contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">CONTACTO &amp; CITAS</a>
+
+      <div class="pt-3 border-t border-[#27272D] flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-[#9E9EA7]">TEMA VISUAL</span>
+        <button id="mobile-theme-toggle" type="button" class="mobile-theme-toggle-btn inline-flex items-center gap-2 px-3.5 py-1.5 border border-white/20 bg-[#111113] text-xs font-mono-tech text-white">
+          <span id="mobile-theme-label">MODO CLARO</span>
+          <svg class="w-3.5 h-3.5 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-3.5 h-3.5 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================================
+         1. HERO CINEMATOGRÁFICO (Composición Escultórica Simétrica de Estudio)
+         ========================================================================= -->
+    <section class="nosotros-hero hero-cinematic-scope flex flex-col justify-between pt-24 pb-10 px-6 lg:px-12">
+      <div class="nosotros-hero-media" aria-hidden="true">
+        <img
+          src="/src/assets/images/nosotros_studio_front_1795490464190.jpg"
+          alt="Grand Tourer en estudio arquitectónico de Aura Motors"
+          fetchpriority="high"
+          referrerpolicy="no-referrer"
+        >
+      </div>
+      <div class="nosotros-hero-scrim" aria-hidden="true"></div>
+
+      <!-- Cabecera editorial y Masthead arquitectónico sobre la silueta -->
+      <div class="max-w-7xl w-full mx-auto relative z-10 space-y-6">
+        <div class="flex items-center justify-between border-b border-white/15 pb-4 hero-anim-item">
+          <span class="editorial-kicker">IDENTIDAD Y PROPÓSITO</span>
+          <span class="hidden sm:inline-block font-mono-tech text-[11px] tracking-[0.22em] uppercase text-white/70">
+            REPÚBLICA DOMINICANA
+          </span>
+        </div>
+
+        <p class="nosotros-hero-masthead pt-1 sm:pt-3" aria-hidden="true">AURA MOTORS</p>
+      </div>
+
+      <!-- Declaración central inferior + Anclas laterales simétricas -->
+      <div class="max-w-7xl w-full mx-auto relative z-10 mt-auto pt-36 sm:pt-44 lg:pt-48 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+          <!-- Ancla izquierda (desktop) -->
+          <div class="hidden lg:block lg:col-span-3 space-y-5 border-t border-white/15 pt-4 hero-anim-item">
+            <div>
+              <span class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#DA291C] block">CURADURÍA</span>
+              <p class="text-xs text-white/85 font-light mt-1">Nuevos 0 Km y Seminuevos Certificados</p>
+            </div>
+            <div>
+              <span class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-white/60 block">TRANSPARENCIA</span>
+              <p class="text-xs text-white/85 font-light mt-1">Fichas verificables y precios en RD$</p>
+            </div>
+          </div>
+
+          <!-- Bloque protagonista central -->
+          <div class="lg:col-span-6 text-center space-y-4 hero-anim-item">
+            <h1 class="nosotros-hero-headline mx-auto">
+              Más que vehículos.<br>
+              <span class="text-[#DA291C]">Una forma</span> de vivir el camino.
+            </h1>
+            <p class="text-sm sm:text-base text-[#D1D1D6] font-light leading-relaxed max-w-xl mx-auto">
+              En Aura Motors, cada vehículo representa una experiencia, una aspiración y una nueva forma de descubrir el camino.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+              <a href="vehiculos.html" class="btn-rosso inline-flex items-center gap-3 px-7 py-3.5 text-xs font-mono-tech font-semibold tracking-wider uppercase whitespace-nowrap">
+                <span>Explorar catálogo</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="#quienes-somos" class="btn-hairline inline-flex items-center gap-2 px-6 py-3.5 text-xs font-mono-tech tracking-wider uppercase whitespace-nowrap">
+                <span>Nuestra historia</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ancla derecha (desktop) + indicador de scroll -->
+          <div class="lg:col-span-3 flex flex-row lg:flex-col items-end justify-between lg:justify-end gap-5 border-t border-white/15 pt-4 hero-anim-item">
+            <div class="text-left lg:text-right space-y-3">
+              <div>
+                <span class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#FFC000] block">EXPERIENCIA</span>
+                <p class="text-xs text-white/85 font-light mt-1">Comparador y Simulador RD$</p>
+              </div>
+              <div class="hidden lg:block">
+                <span class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-white/60 block">ATENCIÓN</span>
+                <p class="text-xs text-white/85 font-light mt-1">Citas privadas y pruebas de manejo</p>
+              </div>
+            </div>
+
+            <a href="#quienes-somos" class="inline-flex items-center gap-3 group text-white/80 hover:text-white transition-colors shrink-0" aria-label="Desliza a Quiénes Somos">
+              <span class="font-mono-tech text-[10px] tracking-[0.24em] uppercase">DESLIZA</span>
+              <span class="scroll-cue-line block" aria-hidden="true"></span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. QUIÉNES SOMOS — MONOGRAFÍA EDITORIAL ASIMÉTRICA
+         ========================================================================= -->
+    <section id="quienes-somos" class="editorial-band py-24 sm:py-32 px-6 lg:px-12 border-t editorial-rule">
+      <div class="max-w-7xl mx-auto space-y-20">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 space-y-6 gsap-reveal">
+            <span class="editorial-kicker">01 · QUIÉNES SOMOS</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] editorial-headline-balance">
+              Criterio automotriz sin ruido ni artificios.
+            </h2>
+            <p class="editorial-prose text-base sm:text-lg font-light leading-relaxed opacity-85">
+              Aura Motors es un concesionario automotriz concebido para transformar la elección de un vehículo en un proceso claro, preciso y memorable. Reunimos unidades nuevas 0 km y seminuevos cuidadosamente seleccionados bajo un estándar técnico exigente.
+            </p>
+            <div class="pt-4 border-t editorial-rule flex items-center justify-between text-xs font-mono-tech opacity-75">
+              <span>SELECCIÓN MULTI-GAMA</span>
+              <span>PRECISIÓN EN RD$</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6 gsap-reveal">
+            <figure class="space-y-3">
+              <div class="editorial-frame aspect-[16/10] gsap-media-reveal">
+                <img
+                  src="/src/assets/images/nosotros_hero_coupe_1795489125911.jpg"
+                  alt="Grand Tourer estacionado en arquitectura minimalista de hormigón"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                >
+                <div class="editorial-frame-fallback">Aura Motors — Selección de Diseño</div>
+              </div>
+              <figcaption class="figure-caption flex items-center justify-between">
+                <span>Fig. 01 — Presencia escultórica y arquitectura automotriz</span>
+                <span class="hidden sm:inline">Línea Grand Tourer</span>
+              </figcaption>
+            </figure>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t editorial-rule">
+              <div class="space-y-2.5 pt-2">
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide">Propósito y diversidad de gama</h3>
+                <p class="text-sm font-light leading-relaxed opacity-80">
+                  Acompañamos cada estilo de conducción: desde compactos urbanos eficientes y berlinas ejecutivas hasta SUVs familiares 4x4, pickups de trabajo y deportivos de alto desempeño.
+                </p>
+              </div>
+              <div class="space-y-2.5 pt-2">
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide">Diferenciación y compromiso</h3>
+                <p class="text-sm font-light leading-relaxed opacity-80">
+                  Nos distinguimos por presentar datos verificables, precios transparentes en pesos dominicanos (RD$), herramientas digitales de análisis comparativo y un trato humano respetuoso de su tiempo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-10 border-t editorial-rule gsap-reveal">
+          <div class="lg:col-span-7 order-2 lg:order-1">
+            <figure class="space-y-3">
+              <div class="editorial-frame aspect-[16/9] gsap-media-reveal">
+                <img
+                  src="/src/assets/images/nosotros_interior_craft_1795489127008.jpg"
+                  alt="Acabados interiores, cuero costurado y consola minimalista"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                >
+                <div class="editorial-frame-fallback">Aura Motors — Artesanía de Cabina</div>
+              </div>
+              <figcaption class="figure-caption flex items-center justify-between">
+                <span>Fig. 02 — Materiales interiores, ergonomía y precisión de cabina</span>
+                <span class="hidden sm:inline">Control táctil y acabado</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2 space-y-5">
+            <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ARQUITECTURA DE CONFIANZA</span>
+            <h3 class="font-display font-bold text-3xl sm:text-4xl uppercase leading-tight editorial-headline-balance">
+              Cada detalle comunica antes del primer kilómetro.
+            </h3>
+            <p class="editorial-prose text-sm sm:text-base font-light leading-relaxed opacity-80">
+              Creemos que decidir un vehículo exige claridad visual y técnica. Por eso eliminamos los procesos opacos y estructuramos cada ficha para que conozca con exactitud el carácter, las prestaciones, el kilometraje y las alternativas reales de cada unidad.
+            </p>
+            <a href="vehiculos.html" class="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#DA291C] hover:underline pt-1">
+              <span>Ver inventario disponible</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. NUESTRA FILOSOFÍA — EXHIBICIÓN EDITORIAL INTERACTIVA (SIN TARJETAS)
+         ========================================================================= -->
+    <section id="filosofia" class="hero-cinematic-scope bg-[#09090B] text-[#FBFBFD] py-24 sm:py-32 px-6 lg:px-12 border-t border-[#27272D]">
+      <div class="max-w-7xl mx-auto space-y-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/15 pb-8 gsap-reveal">
+          <div class="space-y-4 max-w-2xl">
+            <span class="editorial-kicker">02 · NUESTRA FILOSOFÍA</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] text-white editorial-headline-balance">
+              Seis principios que guían cada entrega.
+            </h2>
+          </div>
+          <p class="text-sm text-[#9E9EA7] max-w-md font-light leading-relaxed">
+            Más allá de las especificaciones mecánicas, entendemos el automóvil como una extensión de quien lo conduce. Explore cada principio para descubrir nuestro enfoque.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-7 gsap-reveal" role="list">
+
+            <div
+              class="philosophy-item is-active py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="true"
+              data-philosophy-item
+              data-label="PRINCIPIO 01 · INGENIERÍA Y CARÁCTER"
+              data-title="Pasión por los vehículos"
+              data-image="/src/assets/images/nosotros_detail_steering_1795490465525.jpg"
+              data-alt="Volante deportivo de cuero perforado con levas de titanio"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">01</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Pasión por los vehículos</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">CURADURÍA</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Valoramos la ingeniería detrás de cada chasis, tren motriz y cabina. Cada modelo del catálogo es elegido por su equilibrio entre diseño, desempeño y confiabilidad real.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="philosophy-item py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="false"
+              data-philosophy-item
+              data-label="PRINCIPIO 02 · RIGOR EN CADA DETALLE"
+              data-title="Excelencia"
+              data-image="/src/assets/images/nosotros_aero_detail_1795489128159.jpg"
+              data-alt="Detalle aerodinámico de carrocería y freno carbocerámico"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">02</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Excelencia</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">ESTÁNDAR</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Cuidamos la presentación visual, el orden de los datos técnicos y la consistencia del servicio en cada punto de contacto, desde el primer clic hasta la entrega final.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="philosophy-item py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="false"
+              data-philosophy-item
+              data-label="PRINCIPIO 03 · CLARIDAD DIRECTA"
+              data-title="Transparencia"
+              data-image="/src/assets/images/toyota_camry_xse_1794259738036.jpg"
+              data-alt="Sedán ejecutivo presentado en salón con iluminación limpia"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">03</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Transparencia</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">PRECISIÓN</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Precios claros en RD$, condición declarada, kilometraje visible y fichas completas para que cada decisión se tome con serenidad y sin condiciones ocultas.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="philosophy-item py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="false"
+              data-philosophy-item
+              data-label="PRINCIPIO 04 · ACOMPAÑAMIENTO A MEDIDA"
+              data-title="Atención personalizada"
+              data-image="/src/assets/images/nosotros_suv_architecture_1795490464725.jpg"
+              data-alt="SUV de lujo frente a pabellón arquitectónico de hormigón y travertino"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">04</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Atención personalizada</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">ASESORÍA</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Escuchamos el estilo de conducción, las rutas cotidianas y las expectativas de cada cliente antes de recomendar una unidad o programar una prueba de manejo.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="philosophy-item py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="false"
+              data-philosophy-item
+              data-label="PRINCIPIO 05 · PLATAFORMA INTELIGENTE"
+              data-title="Innovación"
+              data-image="/src/assets/images/nosotros_cockpit_wheel_1795489126980.jpg"
+              data-alt="Instrumentación digital de cabina automotriz contemporánea"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">05</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Innovación</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">DIGITAL</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Integramos filtros precisos, comparación técnica lado a lado, simulación financiera en RD$ y gestión directa de citas conectadas al inventario en tiempo real.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="philosophy-item py-5 px-4 sm:px-6"
+              role="listitem"
+              tabindex="0"
+              aria-expanded="false"
+              data-philosophy-item
+              data-label="PRINCIPIO 06 · VÍNCULO DURADERO"
+              data-title="Confianza"
+              data-image="/src/assets/images/mercedes_gle_suv_1794259292066.jpg"
+              data-alt="SUV negra exhibida en showroom contemporáneo"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-4">
+                  <span class="philosophy-index text-xs font-semibold">06</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-white">Confianza</h3>
+                </div>
+                <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50 hidden sm:inline">RESPALDO</span>
+              </div>
+              <div class="philosophy-desc">
+                <div class="philosophy-desc-inner">
+                  <p class="pt-3 pl-8 text-sm text-[#D1D1D6] font-light leading-relaxed">
+                    Construimos relaciones duraderas basadas en la coherencia absoluta entre lo que mostramos en el portal y lo que entregamos al momento de tomar el volante.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Escenario fotográfico sincronizado -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-4 gsap-reveal">
+            <div class="editorial-frame aspect-[4/3] border border-white/15 bg-black">
+              <img
+                id="philosophy-stage-img"
+                src="/src/assets/images/nosotros_detail_steering_1795490465525.jpg"
+                alt="Volante deportivo de cuero perforado con levas de titanio"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover transition-opacity duration-300"
+              >
+              <div class="editorial-frame-fallback">Aura Motors — Principio Editorial</div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute top-4 right-4 font-mono-tech text-[11px] tracking-[0.18em] text-white/80 tabular-nums">
+                <span id="philosophy-stage-counter">01 / 06</span>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5 space-y-1">
+                <span id="philosophy-stage-label" class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">
+                  PRINCIPIO 01 · INGENIERÍA Y CARÁCTER
+                </span>
+                <p id="philosophy-stage-title" class="font-display font-bold text-2xl uppercase text-white">
+                  Pasión por los vehículos
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. MISIÓN, VISIÓN Y VALORES — ESTRUCTURA INSTITUCIONAL EDITORIAL
+         ========================================================================= -->
+    <section id="proposito" class="editorial-band-alt py-24 sm:py-32 px-6 lg:px-12 border-t editorial-rule">
+      <div class="max-w-7xl mx-auto space-y-20">
+
+        <div class="space-y-4 max-w-3xl gsap-reveal">
+          <span class="editorial-kicker">03 · PROPÓSITO INSTITUCIONAL</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] editorial-headline-balance">
+            Dirección clara. Valores verificables.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 border-y editorial-rule gsap-reveal">
+          <div class="py-10 lg:pr-12 lg:border-r editorial-rule space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#DA291C] font-semibold">MISIÓN</span>
+              <span class="font-mono-tech text-[11px] tabular-nums">01</span>
+            </div>
+            <p class="font-display font-semibold text-2xl sm:text-3xl leading-snug tracking-tight">
+              Ofrecer una experiencia automotriz personalizada, facilitando la selección de vehículos mediante información clara, tecnología moderna y atención comercial transparente.
+            </p>
+          </div>
+
+          <div class="py-10 lg:pl-12 border-t lg:border-t-0 editorial-rule space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#FFC000] font-semibold">VISIÓN</span>
+              <span class="font-mono-tech text-[11px] tabular-nums">02</span>
+            </div>
+            <p class="font-display font-semibold text-2xl sm:text-3xl leading-snug tracking-tight">
+              Aspirar a consolidarnos como un referente de innovación, confianza y calidad dentro del sector automotriz, elevando cada interacción digital y presencial.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-8 gsap-reveal">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide">Nuestros seis valores esenciales</h3>
+            <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase opacity-60 hidden sm:inline">CULTURA AURA</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">01</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Integridad</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Actuamos con rectitud en cada evaluación, negociación y acuerdo, respaldando cada compromiso con hechos concretos.
+              </p>
+            </div>
+
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">02</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Excelencia</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Mantenemos un nivel superior en la curaduría técnica del inventario, la presentación visual y el acompañamiento asesor.
+              </p>
+            </div>
+
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">03</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Transparencia</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Información técnica honesta, precios explícitos en RD$ y condiciones claras desde el primer acercamiento.
+              </p>
+            </div>
+
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">04</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Innovación</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Evolucionamos nuestras herramientas digitales para explorar, comparar, simular cuotas y coordinar citas sin fricción.
+              </p>
+            </div>
+
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">05</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Responsabilidad</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Asumimos con rigor el seguimiento de cada consulta, reserva y entrega vehicular que gestionamos.
+              </p>
+            </div>
+
+            <div class="valor-row pt-5 space-y-2">
+              <span class="font-mono-tech text-[11px] text-[#DA291C] tracking-[0.18em] tabular-nums">06</span>
+              <h4 class="font-display font-bold text-2xl uppercase">Compromiso con el cliente</h4>
+              <p class="text-sm font-light leading-relaxed opacity-80">
+                Cada recorrido es único; adaptamos nuestra asesoría a las preferencias reales y al ritmo de decisión de cada persona.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. LA EXPERIENCIA AURA MOTORS — NARRATIVA PROGRESIVA STICKY
+         ========================================================================= -->
+    <section id="experiencia" class="editorial-band py-24 sm:py-32 px-6 lg:px-12 border-t editorial-rule">
+      <div class="max-w-7xl mx-auto space-y-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b editorial-rule pb-8 gsap-reveal">
+          <div class="space-y-4 max-w-2xl">
+            <span class="editorial-kicker">04 · LA EXPERIENCIA AURA MOTORS</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] editorial-headline-balance">
+              Un recorrido pensado para decidir con precisión.
+            </h2>
+          </div>
+          <p class="text-sm font-light opacity-75 max-w-md leading-relaxed">
+            Desde el primer vistazo al catálogo hasta el momento de tomar el volante, cada etapa conecta herramientas digitales reales con asesoría experta.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+          <!-- Sticky Visual Stage -->
+          <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
+            <div class="editorial-frame relative aspect-[4/3] bg-black">
+              <div class="experience-visual-layer is-active" data-exp-visual="01">
+                <img src="/src/assets/images/toyota_prado_txl_1794259287371.jpg" alt="Etapa Descubre — Catálogo diverso de vehículos" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+              <div class="experience-visual-layer" data-exp-visual="02">
+                <img src="/src/assets/images/porsche_911_gt3rs_1794259292474.jpg" alt="Etapa Compara — Especificaciones y rendimiento lado a lado" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+              <div class="experience-visual-layer" data-exp-visual="03">
+                <img src="/src/assets/images/nosotros_detail_steering_1795490465525.jpg" alt="Etapa Personaliza — Simulación financiera y asesoría comercial" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+              <div class="experience-visual-layer" data-exp-visual="04">
+                <img src="/src/assets/images/nosotros_suv_architecture_1795490464725.jpg" alt="Etapa Experimenta — Cita y prueba de manejo" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+              <div class="experience-visual-layer" data-exp-visual="05">
+                <img src="/src/assets/images/nosotros_horizon_road_1795489128321.jpg" alt="Etapa Elige — Entrega con respaldo y transparencia" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+
+              <div class="editorial-frame-fallback">Aura Motors — Experiencia</div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 z-10 text-white hero-cinematic-scope">
+                <div>
+                  <span id="exp-stage-eyebrow" class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#DA291C] block">ETAPA 01 DE 05</span>
+                  <p id="exp-stage-caption" class="font-display font-bold text-2xl uppercase text-white">Descubre la flota disponible</p>
+                </div>
+                <span id="exp-stage-counter" class="font-display font-bold text-4xl text-white/80 tabular-nums leading-none">01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etapas Progresivas con Marcadores Numerados -->
+          <div class="lg:col-span-6 experience-rail">
+
+            <article class="experience-stage is-active py-6 flex items-start gap-5" tabindex="0" aria-current="step" data-exp-stage="01" data-stage-num="01" data-stage-caption="Descubre la flota disponible">
+              <span class="experience-step-marker">01</span>
+              <div class="space-y-2">
+                <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ETAPA 01</span>
+                <h3 class="font-display font-bold text-3xl uppercase">Descubre</h3>
+                <p class="text-sm sm:text-base font-light leading-relaxed opacity-85">
+                  Explora el catálogo y encuentra vehículos que se adapten a tus preferencias mediante filtros por marca, modelo, año, carrocería, condición nuevo o usado y rango de precio en RD$.
+                </p>
+                <a href="vehiculos.html" class="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[#DA291C] hover:underline pt-1">
+                  <span>Ir al catálogo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="experience-stage py-6 flex items-start gap-5" tabindex="0" data-exp-stage="02" data-stage-num="02" data-stage-caption="Compara prestaciones y precios">
+              <span class="experience-step-marker">02</span>
+              <div class="space-y-2">
+                <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ETAPA 02</span>
+                <h3 class="font-display font-bold text-3xl uppercase">Compara</h3>
+                <p class="text-sm sm:text-base font-light leading-relaxed opacity-85">
+                  Analiza características, prestaciones, potencia, transmisión, tracción, kilometraje y precios lado a lado hasta en tres unidades en paralelo.
+                </p>
+                <a href="comparador.html" class="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[#DA291C] hover:underline pt-1">
+                  <span>Abrir comparador</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="experience-stage py-6 flex items-start gap-5" tabindex="0" data-exp-stage="03" data-stage-num="03" data-stage-caption="Personaliza tu esquema comercial">
+              <span class="experience-step-marker">03</span>
+              <div class="space-y-2">
+                <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ETAPA 03</span>
+                <h3 class="font-display font-bold text-3xl uppercase">Personaliza</h3>
+                <p class="text-sm sm:text-base font-light leading-relaxed opacity-85">
+                  Consulta alternativas, simula cuotas en RD$ ajustando entrada inicial y plazo (24, 36, 48 o 60 meses) dentro de cada ficha y recibe asesoramiento comercial.
+                </p>
+              </div>
+            </article>
+
+            <article class="experience-stage py-6 flex items-start gap-5" tabindex="0" data-exp-stage="04" data-stage-num="04" data-stage-caption="Experimenta citas y pruebas">
+              <span class="experience-step-marker">04</span>
+              <div class="space-y-2">
+                <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ETAPA 04</span>
+                <h3 class="font-display font-bold text-3xl uppercase">Experimenta</h3>
+                <p class="text-sm sm:text-base font-light leading-relaxed opacity-85">
+                  Solicita información, agenda una cita o reserva una prueba de manejo desde los canales de contacto autenticados de Aura Motors.
+                </p>
+                <a href="contacto.html" class="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[#DA291C] hover:underline pt-1">
+                  <span>Coordinar cita</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="experience-stage py-6 flex items-start gap-5" tabindex="0" data-exp-stage="05" data-stage-num="05" data-stage-caption="Elige con certeza y respaldo">
+              <span class="experience-step-marker">05</span>
+              <div class="space-y-2">
+                <span class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#DA291C] block">ETAPA 05</span>
+                <h3 class="font-display font-bold text-3xl uppercase">Elige</h3>
+                <p class="text-sm sm:text-base font-light leading-relaxed opacity-85">
+                  Continúa con el proceso comercial disponible en Aura Motors mediante reserva formal, seguimiento transparente y entrega acompañada.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. POR QUÉ ELEGIR AURA MOTORS — VITRINA ASIMÉTRICA INTERACTIVA
+         ========================================================================= -->
+    <section id="capacidades" class="editorial-band-alt py-24 sm:py-32 px-6 lg:px-12 border-t editorial-rule">
+      <div class="max-w-7xl mx-auto space-y-16">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b editorial-rule pb-8 gsap-reveal">
+          <div class="space-y-4 max-w-2xl">
+            <span class="editorial-kicker">05 · CAPACIDADES REALES</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] editorial-headline-balance">
+              Por qué elegir Aura Motors.
+            </h2>
+          </div>
+          <p class="text-sm font-light opacity-75 max-w-md leading-relaxed">
+            Cada recurso presentado forma parte activa de nuestra plataforma web y de nuestra operación comercial diaria.
+          </p>
+        </div>
+
+        <!-- Bloque Asimétrico Interactivo (Selector + Escenario + Panel Activo) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch gsap-reveal">
+
+          <!-- Selector de 4 pilares interactivos -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div role="tablist" aria-label="Capacidades de la plataforma Aura Motors" aria-orientation="vertical">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="platform-tab is-active w-full py-5 px-5 flex items-center justify-between gap-4"
+                id="platform-tab-catalogo" aria-controls="platform-panel-catalogo" tabindex="0" data-platform-tab="catalogo"
+                data-image="/src/assets/images/nosotros_suv_architecture_1795490464725.jpg"
+                data-alt="SUV en arquitectura contemporánea de Aura Motors"
+                data-caption="Catálogo dual conectado al inventario real en RD$"
+              >
+                <div>
+                  <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">01 · INVENTARIO DUAL</span>
+                  <span class="font-display font-bold text-2xl uppercase">Catálogo de nuevos y usados</span>
+                </div>
+                <span class="font-mono-tech text-xs opacity-60">&rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="platform-tab w-full py-5 px-5 flex items-center justify-between gap-4"
+                id="platform-tab-comparador" aria-controls="platform-panel-comparador" tabindex="-1" data-platform-tab="comparador"
+                data-image="/src/assets/images/porsche_911_gt3rs_1794259292474.jpg"
+                data-alt="Deportivo de precisión para análisis comparativo"
+                data-caption="Comparador técnico lado a lado de hasta tres vehículos"
+              >
+                <div>
+                  <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">02 · ANÁLISIS PARALELO</span>
+                  <span class="font-display font-bold text-2xl uppercase">Comparación de vehículos</span>
+                </div>
+                <span class="font-mono-tech text-xs opacity-60">&rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="platform-tab w-full py-5 px-5 flex items-center justify-between gap-4"
+                id="platform-tab-financiamiento" aria-controls="platform-panel-financiamiento" tabindex="-1" data-platform-tab="financiamiento"
+                data-image="/src/assets/images/nosotros_cockpit_wheel_1795489126980.jpg"
+                data-alt="Cabina e instrumentación de precisión"
+                data-caption="Simulación financiera integrada en pesos dominicanos (RD$)"
+              >
+                <div>
+                  <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">03 · PROYECCIÓN EN RD$</span>
+                  <span class="font-display font-bold text-2xl uppercase">Simulación de financiamiento</span>
+                </div>
+                <span class="font-mono-tech text-xs opacity-60">&rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="platform-tab w-full py-5 px-5 flex items-center justify-between gap-4"
+                id="platform-tab-citas" aria-controls="platform-panel-citas" tabindex="-1" data-platform-tab="citas"
+                data-image="/src/assets/images/toyota_fortuner_suv_1794259290778.jpg"
+                data-alt="SUV preparada para entrega y prueba de manejo"
+                data-caption="Gestión de citas, pruebas de manejo y reservas"
+              >
+                <div>
+                  <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">04 · ATENCIÓN PRIVADA</span>
+                  <span class="font-display font-bold text-2xl uppercase">Citas, reservas y asesoría</span>
+                </div>
+                <span class="font-mono-tech text-xs opacity-60">&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Panel descriptivo activo -->
+            <div class="platform-detail-panel p-6 sm:p-7">
+              <div id="platform-panel-catalogo" role="tabpanel" aria-labelledby="platform-tab-catalogo" data-platform-panel="catalogo" class="space-y-4">
+                <p class="text-sm font-light leading-relaxed opacity-85">
+                  Explore vehículos nuevos 0 km y seminuevos certificados con filtros en vivo por marca, modelo, año, carrocería, rango de precio en RD$ y sede.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2 border-t editorial-rule text-[11px] font-mono-tech uppercase">
+                  <a href="vehiculos.html" class="text-[#DA291C] font-semibold hover:underline">Catálogo completo &rarr;</a>
+                  <a href="nuevos.html" class="hover:underline">Nuevos 0 Km</a>
+                  <a href="usados.html" class="hover:underline">Usados Certificados</a>
+                </div>
+              </div>
+
+              <div id="platform-panel-comparador" role="tabpanel" aria-labelledby="platform-tab-comparador" data-platform-panel="comparador" class="hidden space-y-4">
+                <p class="text-sm font-light leading-relaxed opacity-85">
+                  Contraste hasta tres unidades del inventario público en paralelo: motorización, potencia, transmisión, tracción, kilometraje y valor al contado.
+                </p>
+                <div class="pt-2 border-t editorial-rule text-[11px] font-mono-tech uppercase">
+                  <a href="comparador.html" class="text-[#DA291C] font-semibold hover:underline">Abrir comparador ahora &rarr;</a>
+                </div>
+              </div>
+
+              <div id="platform-panel-financiamiento" role="tabpanel" aria-labelledby="platform-tab-financiamiento" data-platform-panel="financiamiento" class="hidden space-y-4">
+                <p class="text-sm font-light leading-relaxed opacity-85">
+                  Desde la ficha interactiva de cada unidad puede proyectar su entrada inicial y plazo en meses en RD$ como referencia estimada antes de solicitar evaluación comercial.
+                </p>
+                <div class="pt-2 border-t editorial-rule text-[11px] font-mono-tech uppercase">
+                  <a href="vehiculos.html" class="text-[#DA291C] font-semibold hover:underline">Simular en una ficha del catálogo &rarr;</a>
+                </div>
+              </div>
+
+              <div id="platform-panel-citas" role="tabpanel" aria-labelledby="platform-tab-citas" data-platform-panel="citas" class="hidden space-y-4">
+                <p class="text-sm font-light leading-relaxed opacity-85">
+                  Envíe consultas directas, coordine citas de prueba de manejo y gestione reservas con seguimiento real en nuestro sistema comercial.
+                </p>
+                <div class="pt-2 border-t editorial-rule text-[11px] font-mono-tech uppercase">
+                  <a href="contacto.html" class="text-[#DA291C] font-semibold hover:underline">Ir a contacto y citas &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fotografía protagonista sincronizada -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="editorial-frame flex-1 min-h-[300px] lg:min-h-[460px] bg-black">
+              <img
+                id="platform-stage-img"
+                src="/src/assets/images/nosotros_suv_architecture_1795490464725.jpg"
+                alt="SUV en arquitectura contemporánea de Aura Motors"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              >
+              <div class="editorial-frame-fallback">Aura Motors — Plataforma</div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-white hero-cinematic-scope">
+                <p id="platform-stage-caption" class="font-display font-semibold text-xl sm:text-2xl uppercase text-white">
+                  Catálogo dual conectado al inventario real en RD$
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Franja arquitectónica complementaria (sin tarjetas repetitivas) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-4 gsap-reveal">
+          <div class="platform-index-cell pt-5 space-y-2">
+            <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">DATOS VERIFICABLES</span>
+            <h3 class="font-display font-bold text-xl uppercase">Información detallada</h3>
+            <p class="text-sm font-light leading-relaxed opacity-80">
+              Potencia, transmisión, tracción, kilometraje, combustible y ubicación expuestos con claridad en cada unidad.
+            </p>
+          </div>
+
+          <div class="platform-index-cell pt-5 space-y-2">
+            <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">GESTIÓN DE RESERVAS</span>
+            <h3 class="font-display font-bold text-xl uppercase">Reservas trazables</h3>
+            <p class="text-sm font-light leading-relaxed opacity-80">
+              Disponibilidad real sincronizada para reservar unidades disponibles sin duplicidades ni ambigüedades.
+            </p>
+          </div>
+
+          <div class="platform-index-cell pt-5 space-y-2">
+            <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">TRATO HUMANO</span>
+            <h3 class="font-display font-bold text-xl uppercase">Atención personalizada</h3>
+            <p class="text-sm font-light leading-relaxed opacity-80">
+              Asesoría comercial enfocada en las necesidades reales de uso, presupuesto y preferencias de conducción.
+            </p>
+          </div>
+
+          <div class="platform-index-cell pt-5 space-y-2">
+            <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#DA291C] block">PORTAL DUAL</span>
+            <h3 class="font-display font-bold text-xl uppercase">Experiencia digital moderna</h3>
+            <p class="text-sm font-light leading-relaxed opacity-80">
+              Navegación fluida en escritorio y móvil, con temas claro y oscuro optimizados para lectura prolongada.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SECCIÓN AUTOMOTRIZ INMERSIVA DE TRANSICIÓN
+         ========================================================================= -->
+    <section class="immersive-statement hero-cinematic-scope flex items-center justify-center px-6 lg:px-12 py-28 border-t border-[#27272D]">
+      <img
+        src="/src/assets/images/nosotros_horizon_road_1795489128321.jpg"
+        alt="Vehículo deportivo recorriendo carretera costera al atardecer"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      >
+      <div class="immersive-statement-scrim" aria-hidden="true"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10 space-y-5 gsap-reveal">
+        <span class="font-mono-tech text-[11px] tracking-[0.28em] uppercase text-[#DA291C] block">
+          AURA MOTORS · HORIZONTE
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] text-white editorial-headline-balance">
+          El camino comienza con una elección.
+        </h2>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. AURA MOTORS EN CIFRAS (SOLO DATOS PÚBLICOS AUTORIZADOS EN VIVO)
+         ========================================================================= -->
+    <section id="cifras-reales" class="editorial-band py-24 sm:py-28 px-6 lg:px-12 border-t editorial-rule">
+      <div class="max-w-7xl mx-auto space-y-12">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 gsap-reveal">
+          <div class="space-y-4">
+            <span class="editorial-kicker">06 · INVENTARIO VERIFICADO EN TIEMPO REAL</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-none">
+              Aura Motors en cifras.
+            </h2>
+          </div>
+          <p id="metric-breakdown" class="font-mono-tech text-xs tracking-wider uppercase opacity-75">
+            Consultando disponibilidad actual del catálogo público...
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 gsap-reveal">
+          <div class="metric-cell space-y-2">
+            <span id="metric-vehicles" class="metric-value text-5xl sm:text-7xl block">—</span>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase opacity-70 block">Vehículos disponibles</span>
+          </div>
+
+          <div class="metric-cell space-y-2">
+            <span id="metric-brands" class="metric-value text-5xl sm:text-7xl block">—</span>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase opacity-70 block">Marcas disponibles</span>
+          </div>
+
+          <div class="metric-cell space-y-2">
+            <span id="metric-models" class="metric-value text-5xl sm:text-7xl block">—</span>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase opacity-70 block">Modelos disponibles</span>
+          </div>
+
+          <div class="metric-cell space-y-2">
+            <span id="metric-locations" class="metric-value text-5xl sm:text-7xl block">—</span>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase opacity-70 block">Sedes activas</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. LLAMADA A LA ACCIÓN FINAL
+         ========================================================================= -->
+    <section class="editorial-band-alt py-28 sm:py-32 px-6 lg:px-12 border-t editorial-rule text-center">
+      <div class="max-w-4xl mx-auto space-y-8 gsap-reveal">
+        <span class="editorial-kicker justify-center">07 · SIGUIENTE PASO</span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] editorial-headline-balance">
+          Tu próximo camino comienza aquí.
+        </h2>
+        <p class="text-base sm:text-lg font-light leading-relaxed opacity-80 max-w-2xl mx-auto">
+          Explore las unidades disponibles en nuestro catálogo, compare especificaciones lado a lado o coordine atención directa con nuestro equipo asesor.
+        </p>
+
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <a href="vehiculos.html" class="btn-rosso inline-flex items-center gap-3 px-8 py-4 text-xs font-mono-tech font-semibold tracking-wider uppercase whitespace-nowrap">
+            <span>Explorar catálogo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <a href="contacto.html" class="btn-hairline inline-flex items-center gap-2 px-7 py-4 text-xs font-mono-tech font-medium tracking-wider uppercase whitespace-nowrap">
+            <span>Contactar con un asesor</span>
+          </a>
+
+          <a href="contacto.html#cita" class="inline-flex items-center gap-2 px-6 py-4 text-xs font-mono-tech font-semibold tracking-wider uppercase text-[#DA291C] hover:underline whitespace-nowrap">
+            <span>Agendar una cita</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER GLOBAL (CONSISTENTE EN TODAS LAS PÁGINAS)
+       ========================================================================= -->
+  <footer class="border-t border-[#27272D] bg-[#060607] py-16 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+
+      <div class="space-y-3">
+        <span class="font-display font-bold text-xl tracking-[0.2em] text-white">AURA MOTORS</span>
+        <p class="text-[11px] text-[#63636E] font-light leading-relaxed">
+          Concesionario oficial y atelier de compra/venta de vehículos nuevos y seminuevos certificados de alta gama en República Dominicana.
+        </p>
+        <p class="text-[10px] text-[#DA291C] font-semibold">
+          SANTO DOMINGO · SANTIAGO · PUNTA CANA
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">NAVEGACIÓN</span>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="../index.html" class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href="vehiculos.html" class="hover:text-white transition-colors">Catálogo de Vehículos</a></li>
+          <li><a href="nuevos.html" class="hover:text-[#DA291C] transition-colors">Vehículos Nuevos (0 Km)</a></li>
+          <li><a href="usados.html" class="hover:text-[#FFC000] transition-colors">Vehículos Usados Certificados</a></li>
+          <li><a href="studio.html" class="hover:text-white transition-colors">Aura Studio</a></li>
+          <li><a href="comparador.html" class="hover:text-white transition-colors">Comparador de Vehículos</a></li>
+          <li><a href="nosotros.html" class="text-white font-semibold transition-colors" aria-current="page">Nosotros</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition-colors">Contacto &amp; Citas</a></li>
+          <li><a href="../admin.html" class="hover:text-[#DA291C] transition-colors">Acceso Administrativo</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">ATELIER &amp; CONTACTO</span>
+        <p class="text-[11px] leading-relaxed">
+          Av. Winston Churchill #1099, Piantini<br>
+          Santo Domingo, República Dominicana<br>
+          Teléfono: +1 (809) 555-AURA (2872)<br>
+          Correo: contacto@auramotors.do
+        </p>
+        <p class="text-[10px] text-[#28CD41] font-semibold">Lunes a Sábado: 9:00 AM – 7:00 PM</p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-white font-semibold block uppercase">REDES SOCIALES</span>
+        <div class="flex items-center gap-3">
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="YouTube">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+        <p class="text-[10px] text-[#63636E]">
+          © 2026 Aura Motors Dominicana S.R.L. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger para animaciones editoriales de scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <script src="/js/formularios.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/nosotros.js" defer></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.aura-form-error,
+.aura-form-hint {
+  display: block;
+  margin-block: .35rem 0;
+  font-size: .75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.aura-form-error {
+  color: #ff938b;
+  grid-column: 1 / -1;
+}
+
+.aura-form-error[hidden], .aura-form-hint[hidden] { display: none; }
+.aura-form-hint { color: #a7a7b0; }
+.aura-form-password-rules { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.aura-form-password-rules [data-complete="true"] { color: #79dba1; }
+.aura-form-dialog { max-block-size: calc(100dvh - 2rem); overflow-y: auto; }
+
+html.theme-light .aura-form-error { color: #a3241c; }
+html.theme-light .aura-form-hint { color: #55555f; }
+html.theme-light .aura-form-password-rules [data-complete="true"] { color: #186341; }
+
+[data-aura-invalid] { border-color: currentColor; }
+[data-aura-invalid]:focus-visible { outline: 2px solid var(--aura-red, #da291c); outline-offset: 2px; }

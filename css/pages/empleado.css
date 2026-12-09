@@ -1,0 +1,641 @@
+/* ==========================================================================
+   AURA MOTORS — EMPLOYEE WORKSPACE (ATTIO CRM + AUTOMOTIVE MINIMALISM)
+   Dual theme tokens: Obsidian Dark Atelier (default) & Attio Crisp Light
+   ========================================================================== */
+
+:root {
+  --emp-bg: #090A0D;
+  --emp-surface: #111216;
+  --emp-sidebar: #0D0E12;
+  --emp-surface-2: #17181E;
+  --emp-surface-3: #1F2129;
+  --emp-border: #24262F;
+  --emp-border-soft: rgba(255, 255, 255, 0.06);
+  --emp-text: #F4F5F7;
+  --emp-text-sec: #B2B7C2;
+  --emp-text-muted: #9A9FAC;
+  --emp-accent: #DA291C;
+  --emp-accent-ink: #F5685F;
+  --emp-accent-hover: #BF1F14;
+  --emp-blue: #60A5FA;
+  --emp-green: #22C55E;
+  --emp-amber: #EAB308;
+  --emp-topbar-bg: rgba(13, 14, 18, 0.88);
+  --emp-chart-grid: rgba(255, 255, 255, 0.06);
+  --emp-radius: 8px;
+}
+
+html.theme-light {
+  --emp-bg: #F9FAFB;
+  --emp-surface: #FFFFFF;
+  --emp-sidebar: #FBFBFC;
+  --emp-surface-2: #F3F4F6;
+  --emp-surface-3: #ECEEF2;
+  --emp-border: #E5E7EB;
+  --emp-border-soft: #F0F1F5;
+  --emp-text: #111827;
+  --emp-text-sec: #374151;
+  --emp-text-muted: #576070;
+  --emp-accent: #DA291C;
+  --emp-accent-ink: #A32119;
+  --emp-accent-hover: #B91C1C;
+  --emp-blue: #1D4ED8;
+  --emp-green: #166534;
+  --emp-amber: #B45309;
+  --emp-topbar-bg: rgba(255, 255, 255, 0.92);
+  --emp-chart-grid: rgba(17, 24, 39, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.emp-body {
+  margin: 0;
+  background-color: var(--emp-bg);
+  color: var(--emp-text);
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display-emp {
+  font-family: 'Plus Jakarta Sans', 'Public Sans', sans-serif;
+}
+
+.font-mono-emp {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SHELL ARCHITECTURE (FIXED ATTIO-STYLE SIDEBAR + STICKY TOPBAR)
+   ========================================================================== */
+.emp-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--emp-bg);
+}
+
+.emp-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 244px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--emp-sidebar);
+  border-right: 1px solid var(--emp-border);
+  transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emp-shell.is-collapsed .emp-sidebar {
+  width: 64px;
+}
+
+.emp-main-wrap {
+  flex: 1;
+  min-width: 0;
+  margin-left: 244px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emp-shell.is-collapsed .emp-main-wrap {
+  margin-left: 64px;
+}
+
+@media (max-width: 1023px) {
+  .emp-sidebar {
+    transform: translateX(-100%);
+    width: 264px;
+  }
+  .emp-sidebar.is-mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .emp-main-wrap,
+  .emp-shell.is-collapsed .emp-main-wrap {
+    margin-left: 0;
+  }
+}
+
+.emp-sidebar-brand {
+  height: 54px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--emp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.emp-shell.is-collapsed .emp-brand-text,
+.emp-shell.is-collapsed .emp-nav-label,
+.emp-shell.is-collapsed .emp-nav-section-title,
+.emp-shell.is-collapsed .emp-nav-count,
+.emp-shell.is-collapsed .emp-cmdk-kbd,
+.emp-shell.is-collapsed .emp-branch-footer-meta {
+  display: none;
+}
+
+.emp-shell.is-collapsed .emp-nav-btn {
+  justify-content: center;
+  padding: 8px;
+}
+
+.emp-nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 14px;
+}
+
+.emp-nav-section-title {
+  padding: 12px 8px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--emp-text-muted);
+  letter-spacing: 0.03em;
+}
+
+.emp-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--emp-text-sec);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.emp-nav-btn:hover {
+  background-color: var(--emp-surface-2);
+  color: var(--emp-text);
+}
+
+.emp-nav-btn.is-active {
+  background-color: var(--emp-surface-3);
+  border-color: var(--emp-border);
+  color: var(--emp-text);
+  font-weight: 600;
+}
+
+.emp-nav-btn.is-active svg {
+  color: var(--emp-accent);
+}
+
+.emp-nav-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--emp-surface-2);
+  border: 1px solid var(--emp-border);
+  color: var(--emp-text-muted);
+}
+
+.emp-nav-btn.is-active .emp-nav-count {
+  color: var(--emp-text);
+}
+
+/* Sticky Topbar */
+.emp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 54px;
+  padding: 0 20px;
+  background-color: var(--emp-topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--emp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SURFACES, BUTTONS, INPUTS (ATTIO HAIRLINE PRECISION)
+   ========================================================================== */
+.emp-card {
+  background-color: var(--emp-surface);
+  border: 1px solid var(--emp-border);
+  border-radius: var(--emp-radius);
+  min-width: 0;
+}
+
+.emp-card-subtle {
+  background-color: var(--emp-surface-2);
+  border: 1px solid var(--emp-border);
+  border-radius: var(--emp-radius);
+  min-width: 0;
+}
+
+.emp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--emp-border);
+  background-color: var(--emp-surface);
+  color: var(--emp-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.emp-btn:hover:not(:disabled) {
+  background-color: var(--emp-surface-2);
+  border-color: var(--emp-text-muted);
+}
+
+.emp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.emp-btn-primary {
+  background-color: var(--emp-accent);
+  border-color: var(--emp-accent);
+  color: #FFFFFF;
+}
+
+.emp-btn-primary:hover:not(:disabled) {
+  background-color: var(--emp-accent-hover);
+  border-color: var(--emp-accent-hover);
+  color: #FFFFFF;
+}
+
+.emp-btn-dark {
+  background-color: var(--emp-text);
+  border-color: var(--emp-text);
+  color: var(--emp-bg);
+}
+
+.emp-btn-dark:hover:not(:disabled) {
+  opacity: 0.9;
+  background-color: var(--emp-text);
+}
+
+.emp-input,
+.emp-select,
+.emp-textarea {
+  width: 100%;
+  background-color: var(--emp-surface);
+  border: 1px solid var(--emp-border);
+  color: var(--emp-text);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.emp-input:focus,
+.emp-select:focus,
+.emp-textarea:focus {
+  outline: none;
+  border-color: var(--emp-blue);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+/* Status Tags (Minimal, crisp rectangular Attio badges — max 1 per cell) */
+.emp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--emp-border);
+  background-color: var(--emp-surface-2);
+  color: var(--emp-text-sec);
+  white-space: nowrap;
+}
+
+.emp-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.emp-tag--green {
+  background-color: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.25);
+  color: var(--emp-green);
+}
+
+.emp-tag--amber {
+  background-color: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.28);
+  color: var(--emp-amber);
+}
+
+.emp-tag--red {
+  background-color: rgba(218, 41, 28, 0.1);
+  border-color: rgba(218, 41, 28, 0.26);
+  color: var(--emp-accent-ink);
+}
+
+.emp-tag--blue {
+  background-color: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.26);
+  color: var(--emp-blue);
+}
+
+/* ==========================================================================
+   ATTIO DENSE DATA TABLE (CELL GRID WITH 1PX HAIRLINES)
+   ========================================================================== */
+.emp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--emp-border);
+  border-radius: var(--emp-radius);
+  background-color: var(--emp-surface);
+}
+
+.emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.75px;
+}
+
+.emp-table th {
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--emp-text-muted);
+  background-color: var(--emp-surface-2);
+  border-bottom: 1px solid var(--emp-border);
+  border-right: 1px solid var(--emp-border-soft);
+  white-space: nowrap;
+}
+
+.emp-table th:last-child,
+.emp-table td:last-child {
+  border-right: 0;
+}
+
+.emp-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--emp-border-soft);
+  border-right: 1px solid var(--emp-border-soft);
+  color: var(--emp-text);
+  vertical-align: middle;
+}
+
+.emp-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.emp-table tbody tr:hover {
+  background-color: var(--emp-surface-2);
+}
+
+.emp-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.emp-table tfoot td {
+  padding: 8px 12px;
+  background-color: var(--emp-surface-2);
+  border-top: 1px solid var(--emp-border);
+  color: var(--emp-text-muted);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   ATTIO RECORD DETAIL DRAWER & ACTIVITY TIMELINE
+   ========================================================================== */
+.emp-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(6, 7, 10, 0.56);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.emp-drawer-backdrop.hidden {
+  display: none;
+}
+
+.emp-drawer-panel {
+  width: min(100vw, 980px);
+  height: 100%;
+  background-color: var(--emp-surface);
+  border-left: 1px solid var(--emp-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.emp-record-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (min-width: 900px) {
+  .emp-record-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+    overflow: hidden;
+  }
+  .emp-record-main {
+    overflow-y: auto;
+    border-right: 1px solid var(--emp-border);
+  }
+  .emp-record-aside {
+    overflow-y: auto;
+  }
+}
+
+.emp-timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+.emp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background-color: var(--emp-border);
+}
+
+.emp-timeline-item {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.emp-timeline-dot {
+  position: absolute;
+  left: -18px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: var(--emp-surface);
+  border: 2px solid var(--emp-blue);
+}
+
+.emp-timeline-dot.is-sale { border-color: var(--emp-green); }
+.emp-timeline-dot.is-res { border-color: var(--emp-amber); }
+.emp-timeline-dot.is-inq { border-color: var(--emp-accent); }
+
+/* Tabs strip */
+.emp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--emp-border);
+  overflow-x: auto;
+}
+
+.emp-tab-btn {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--emp-text-muted);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.emp-tab-btn:hover {
+  color: var(--emp-text);
+}
+
+.emp-tab-btn.is-active {
+  color: var(--emp-text);
+  border-bottom-color: var(--emp-accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   CALENDAR GRID (AGENDA DAY / WEEK / MONTH)
+   ========================================================================== */
+.emp-cal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--emp-border);
+  border-left: 1px solid var(--emp-border);
+  border-radius: var(--emp-radius);
+  overflow: hidden;
+  background-color: var(--emp-surface);
+}
+
+.emp-cal-head-cell {
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--emp-text-muted);
+  background-color: var(--emp-surface-2);
+  border-right: 1px solid var(--emp-border);
+  border-bottom: 1px solid var(--emp-border);
+  text-transform: uppercase;
+}
+
+.emp-cal-day-cell {
+  min-height: 98px;
+  padding: 6px;
+  border-right: 1px solid var(--emp-border);
+  border-bottom: 1px solid var(--emp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.emp-cal-day-cell.is-outside {
+  background-color: var(--emp-surface-2);
+}
+
+.emp-cal-day-cell.is-today {
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.emp-cal-event-chip {
+  width: 100%;
+  text-align: left;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+  border: 1px solid var(--emp-border);
+  background-color: var(--emp-surface-2);
+  color: var(--emp-text);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emp-cal-event-chip:hover {
+  border-color: var(--emp-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+#emp-sidebar-logout,
+#emp-prof-logout {
+  color: #f5685f;
+}
+
+html.theme-light #emp-sidebar-logout,
+html.theme-light #emp-prof-logout {
+  color: #a32119;
+}
+
+#emp-notif-badge.hidden { display: none; }
+
+[class~="text-[var(--emp-accent-ink)]"] { color: var(--emp-accent-ink); }

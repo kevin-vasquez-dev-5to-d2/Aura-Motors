@@ -1,0 +1,22 @@
+/* ==========================================================================
+   AURA MOTORS — NUEVOS.CSS
+   Estilos específicos de la gama de vehículos nuevos de fábrica (0 Km)
+   ========================================================================== */
+
+/* Resaltado de especificaciones en modelos nuevos */
+.new-fleet-card {
+  position: relative;
+  border-left: 2px solid var(--aura-red);
+}
+
+.new-fleet-badge {
+  box-shadow: 0 0 15px rgba(218, 41, 28, 0.25);
+}
+
+/* Indicador de entrega inmediata */
+.delivery-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--aura-red);
+}

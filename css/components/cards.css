@@ -1,0 +1,747 @@
+/* ==========================================================================
+   AURA MOTORS — CARDS.CSS
+   Rediseño Editorial Premium: Tarjetas Reutilizables Multi-Variante
+   Soporta variantes: catalog | featured | horizontal | related
+   Temas duales: Dark Atelier (predeterminado) y Light Showroom (html.theme-light)
+   ========================================================================== */
+
+:root {
+  --am-card-bg: #101013;
+  --am-card-bg-hover: #141418;
+  --am-card-surface-alt: #18181D;
+  --am-card-border: rgba(255, 255, 255, 0.08);
+  --am-card-border-hover: rgba(255, 255, 255, 0.22);
+  --am-card-divider: rgba(255, 255, 255, 0.07);
+  --am-card-ink: #FBFBFD;
+  --am-card-ink-secondary: #B4B4BE;
+  --am-card-ink-muted: #7C7C86;
+  --am-card-media-bg: #08080A;
+  --am-card-pill-bg: rgba(12, 12, 14, 0.78);
+  --am-card-pill-border: rgba(255, 255, 255, 0.14);
+  --am-card-pill-ink: #F4F4F6;
+  --am-card-btn-bg: rgba(255, 255, 255, 0.06);
+  --am-card-btn-border: rgba(255, 255, 255, 0.14);
+  --am-card-btn-ink: #FBFBFD;
+  --am-card-btn-primary-bg: #FBFBFD;
+  --am-card-btn-primary-ink: #0B0B0D;
+  --am-card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  --am-card-shadow-hover: 0 28px 56px -20px rgba(0, 0, 0, 0.92);
+  --am-card-accent: #DA291C;
+  --am-card-gold: #D4A11E;
+}
+
+html.theme-light {
+  --am-card-bg: #FFFFFF;
+  --am-card-bg-hover: #FFFFFF;
+  --am-card-surface-alt: #F5F5F7;
+  --am-card-border: #E5E5EA;
+  --am-card-border-hover: #BDBDC6;
+  --am-card-divider: #ECECF0;
+  --am-card-ink: #111113;
+  --am-card-ink-secondary: #484852;
+  --am-card-ink-muted: #72727D;
+  --am-card-media-bg: #F2F2F5;
+  --am-card-pill-bg: rgba(255, 255, 255, 0.9);
+  --am-card-pill-border: rgba(17, 17, 19, 0.1);
+  --am-card-pill-ink: #111113;
+  --am-card-btn-bg: #F5F5F7;
+  --am-card-btn-border: #D8D8DF;
+  --am-card-btn-ink: #111113;
+  --am-card-btn-primary-bg: #111113;
+  --am-card-btn-primary-ink: #FFFFFF;
+  --am-card-shadow: 0 8px 24px -14px rgba(17, 17, 19, 0.08), 0 1px 3px rgba(17, 17, 19, 0.04);
+  --am-card-shadow-hover: 0 22px 46px -18px rgba(17, 17, 19, 0.16), 0 4px 12px rgba(17, 17, 19, 0.05);
+}
+
+/* ==========================================================================
+   BASE DE TARJETA EDITORIAL
+   ========================================================================== */
+.aura-vcard,
+.vehicle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--am-card-bg);
+  border: 1px solid var(--am-card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--am-card-shadow);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.35s ease;
+}
+
+.aura-vcard:hover,
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--am-card-border-hover);
+  background-color: var(--am-card-bg-hover);
+  box-shadow: var(--am-card-shadow-hover);
+}
+
+.aura-vcard.hidden,
+.vehicle-card.hidden,
+.aura-vcard-fallback.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   ESCENARIO FOTOGRÁFICO Y GALERÍA INLINE
+   ========================================================================== */
+.aura-vcard-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--am-card-media-bg);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.aura-vcard-media.is-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  animation: auraShimmer 1.5s infinite;
+  z-index: 1;
+}
+
+html.theme-light .aura-vcard-media.is-loading::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(17, 17, 19, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes auraShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.aura-vcard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  will-change: transform;
+}
+
+.aura-vcard:hover .aura-vcard-img {
+  transform: scale(1.045);
+}
+
+.aura-vcard-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 7, 0.28) 0%,
+    rgba(6, 6, 7, 0) 36%,
+    rgba(6, 6, 7, 0) 64%,
+    rgba(6, 6, 7, 0.56) 100%
+  );
+}
+
+html.theme-light .aura-vcard-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 19, 0.14) 0%,
+    rgba(17, 17, 19, 0) 34%,
+    rgba(17, 17, 19, 0) 68%,
+    rgba(17, 17, 19, 0.36) 100%
+  );
+}
+
+/* Fallback elegante si una imagen falla */
+.aura-vcard-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, rgba(218, 41, 28, 0.08), transparent 70%), var(--am-card-media-bg);
+  color: var(--am-card-ink-muted);
+}
+
+.aura-vcard-fallback-brand {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--am-card-ink);
+}
+
+/* Overlays superiores discretos */
+.aura-vcard-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.aura-vcard-labels {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.aura-vcard-condition {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: var(--am-card-pill-bg);
+  border: 1px solid var(--am-card-pill-border);
+  color: var(--am-card-pill-ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.aura-vcard-condition-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.aura-vcard-condition-dot.is-new {
+  background-color: var(--am-card-accent);
+}
+
+.aura-vcard-condition-dot.is-certified {
+  background-color: var(--am-card-gold);
+}
+
+.aura-vcard-condition-dot.is-reserved {
+  background-color: #D4A11E;
+}
+
+/* Botones flotantes sobre la foto (Favorito / Comparar) */
+.aura-vcard-media-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.aura-vcard-iconbtn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background-color: var(--am-card-pill-bg);
+  border: 1px solid var(--am-card-pill-border);
+  color: var(--am-card-pill-ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.aura-vcard-iconbtn:hover {
+  border-color: var(--am-card-accent);
+  color: var(--am-card-accent);
+  transform: translateY(-1px);
+}
+
+.aura-vcard-iconbtn.is-active {
+  background-color: var(--am-card-accent);
+  border-color: var(--am-card-accent);
+  color: #FFFFFF;
+}
+
+/* Navegación de galería inline cuando hay > 1 foto */
+.aura-vcard-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  z-index: 4;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.aura-vcard-nav.prev { left: 0.65rem; }
+.aura-vcard-nav.next { right: 0.65rem; }
+
+.aura-vcard-media:hover .aura-vcard-nav,
+.aura-vcard-media:focus-within .aura-vcard-nav {
+  opacity: 1;
+}
+
+.aura-vcard-nav:hover {
+  background: rgba(218, 41, 28, 0.92);
+  border-color: transparent;
+}
+
+@media (hover: none) {
+  .aura-vcard-nav {
+    opacity: 0.88;
+  }
+}
+
+.aura-vcard-dots {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.aura-vcard-dotbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.aura-vcard-dot {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.aura-vcard-dot.is-active {
+  width: 24px;
+  background: #FFFFFF;
+}
+
+.aura-vcard-photo-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(8, 8, 10, 0.65);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   CUERPO DE LA TARJETA Y JERARQUÍA TIPOGRÁFICA
+   ========================================================================== */
+.aura-vcard-body {
+  padding: 1.25rem 1.35rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.aura-vcard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.aura-vcard-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--am-card-ink-muted);
+}
+
+.aura-vcard-brand {
+  color: var(--am-card-ink-secondary);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aura-vcard-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--am-card-ink-secondary);
+}
+
+.aura-vcard-availability.is-reserved {
+  color: var(--am-card-gold);
+}
+
+.aura-vcard-title {
+  margin: 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--am-card-ink);
+  transition: color 0.25s ease;
+}
+
+.aura-vcard:hover .aura-vcard-title {
+  color: var(--am-card-accent);
+}
+
+.aura-vcard-version {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--am-card-ink-muted);
+  min-height: 1.1rem;
+}
+
+/* ==========================================================================
+   PRECIO PROTAGONISTA Y CUOTA REFERENCIAL
+   ========================================================================== */
+.aura-vcard-pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.15rem;
+}
+
+.aura-vcard-price {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--am-card-ink);
+}
+
+.aura-vcard-monthly {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--am-card-ink-muted);
+}
+
+/* ==========================================================================
+   ESPECIFICACIONES CLARAS (SIN TRUNCADO AGRESIVO)
+   ========================================================================== */
+.aura-vcard-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.85rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--am-card-divider);
+  border-bottom: 1px solid var(--am-card-divider);
+}
+
+.aura-vcard-spec {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.aura-vcard-spec-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--am-card-ink-muted);
+}
+
+.aura-vcard-spec-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.aura-vcard-spec-label {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--am-card-ink-muted);
+  line-height: 1.15;
+}
+
+.aura-vcard-spec-val {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--am-card-ink-secondary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Meta pie (Sede) */
+.aura-vcard-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--am-card-ink-muted);
+}
+
+.aura-vcard-sede {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--am-card-ink-secondary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   ACCIONES COMERCIALES
+   ========================================================================== */
+.aura-vcard-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+  align-items: center;
+  padding-top: 0.1rem;
+}
+
+.aura-vcard-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.68rem 1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: var(--am-card-btn-primary-bg);
+  color: var(--am-card-btn-primary-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.aura-vcard-cta-primary:hover {
+  background-color: var(--am-card-accent);
+  color: #FFFFFF;
+}
+
+.aura-vcard-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.68rem 0.9rem;
+  border-radius: 6px;
+  background-color: var(--am-card-btn-bg);
+  border: 1px solid var(--am-card-btn-border);
+  color: var(--am-card-btn-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.aura-vcard-cta-secondary:hover {
+  border-color: var(--am-card-ink);
+}
+
+/* ==========================================================================
+   VARIANTE HORIZONTAL (LISTA EN CATÁLOGO)
+   ========================================================================== */
+.aura-vcard--horizontal {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .aura-vcard--horizontal {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .aura-vcard--horizontal .aura-vcard-media {
+    width: 40%;
+    max-width: 410px;
+    min-height: 250px;
+    aspect-ratio: auto;
+    flex-shrink: 0;
+  }
+
+  .aura-vcard--horizontal .aura-vcard-body {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .aura-vcard--horizontal .aura-vcard-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .aura-vcard--horizontal .aura-vcard-actions {
+    grid-template-columns: auto auto;
+    justify-content: flex-end;
+  }
+
+  .aura-vcard--horizontal .aura-vcard-cta-primary {
+    width: auto;
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   VARIANTE RELACIONADA (COMPACTA DENTRO DEL DETALLE)
+   ========================================================================== */
+.aura-vcard--related .aura-vcard-media {
+  aspect-ratio: 16 / 9;
+}
+
+.aura-vcard--related .aura-vcard-body {
+  padding: 1rem 1.1rem 1.1rem;
+  gap: 0.7rem;
+}
+
+.aura-vcard--related .aura-vcard-title {
+  font-size: 1.2rem;
+}
+
+.aura-vcard--related .aura-vcard-price {
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   VARIANTE FEATURED (DESTACADA)
+   ========================================================================== */
+.aura-vcard--featured {
+  border-color: rgba(218, 41, 28, 0.28);
+}
+
+/* ==========================================================================
+   BANDEJA FLOTANTE DE COMPARACIÓN (COMPARE TRAY)
+   ========================================================================== */
+.aura-compare-tray {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%) translateY(120%);
+  z-index: 45;
+  width: min(94vw, 680px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: var(--am-card-bg);
+  border: 1px solid var(--am-card-border-hover);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.aura-compare-tray.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aura-compare-tray-items {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.aura-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  background: var(--am-card-surface-alt);
+  border: 1px solid var(--am-card-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--am-card-ink);
+}
+
+.aura-compare-chip button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--am-card-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.aura-compare-chip button:hover {
+  color: var(--am-card-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-vcard,
+  .aura-vcard-img,
+  .aura-vcard-nav,
+  .aura-compare-tray {
+    transition: none !important;
+  }
+  .aura-vcard:hover {
+    transform: none;
+  }
+  .aura-vcard:hover .aura-vcard-img {
+    transform: none;
+  }
+}
+
+html.theme-light .aura-vcard-pricing {
+  --aura-promotion-ink: #166534;
+}

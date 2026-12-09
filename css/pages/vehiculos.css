@@ -1,0 +1,60 @@
+/* ==========================================================================
+   AURA MOTORS — VEHICULOS.CSS
+   Estilos específicos del catálogo completo y modal de ficha técnica
+   ========================================================================== */
+
+/* Modal interactivo de ficha técnica */
+#vehicle-modal {
+  animation: modalBackdropFade 0.3s var(--aura-ease);
+}
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#vehicle-modal > div {
+  animation: modalScaleUp 0.35s var(--aura-ease);
+}
+
+@keyframes modalScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Control deslizante del simulador financiero en RD$ */
+#calc-downpayment-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--aura-hairline);
+  border-radius: 3px;
+  outline: none;
+}
+
+#calc-downpayment-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--aura-red);
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(218, 41, 28, 0.5);
+  transition: transform 0.2s var(--aura-ease);
+}
+
+#calc-downpayment-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Motors — Concesionario de Alto Rendimiento en República Dominicana</title>
+  <meta name="description" content="Concesionario integral en República Dominicana. Especialistas en SUVs 4x4, pickups, berlinas ejecutivas, deportivos e inventario certificado en RD$.">
+  <meta property="og:title" content="Aura Motors — Concesionario de Alto Rendimiento">
+  <meta property="og:description" content="Descubre una nueva forma de elegir tu próximo vehículo en República Dominicana: inventario nuevo 0 km y certificado con financiamiento claro en RD$.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              void: '#060607',
+              base: '#111113',
+              elevated: '#1A1A1E',
+              hover: '#24242A',
+              hairline: '#27272D',
+              focus: '#404048',
+              red: '#DA291C',
+              'red-hover': '#EA3A2D',
+              yellow: '#FFC000',
+              'yellow-hover': '#FFD033'
+            }
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/vehicle-detail.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+
+  <!-- Inicialización inmediata del tema visual (Claro / Oscuro) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('aura_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('theme-light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('theme-light');
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/components/formularios.css">
+</head>
+<body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
+
+  <!-- =========================================================================
+       1. NAVBAR (Centrado elegante con logo minimalista arriba y reveal al scroll)
+       ========================================================================= -->
+  <header id="main-header" class="header-video-top fixed top-0 left-0 right-0 z-50 transition-all duration-400 py-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 xl:px-12 flex items-center justify-between gap-2 xl:gap-4 relative">
+
+      <!-- Navegación izquierda de escritorio (desaparece arriba sobre el video, aparece al deslizar) -->
+      <div class="hidden xl:flex flex-1 items-center justify-start min-w-0">
+        <nav class="header-nav-reveal flex items-center gap-4 text-[11px] font-mono-tech tracking-wider uppercase whitespace-nowrap" aria-label="Navegación principal">
+          <a href="index.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Inicio</a>
+          <a href="pages/vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
+          <a href="pages/studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Studio</a>
+          <a href="pages/comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
+          <a href="pages/nosotros.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Nosotros</a>
+          <a href="pages/contacto.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
+        </nav>
+      </div>
+
+      <div class="min-w-0 xl:shrink-0 flex items-center justify-center header-logo-center">
+        <a href="index.html" data-home-link class="flex min-w-0 items-center gap-2 sm:gap-2.5 group whitespace-nowrap">
+          <div aria-hidden="true" class="w-7 h-7 shrink-0 border border-white/40 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors rounded">
+            <span class="font-display font-bold text-white text-xs tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
+          </div>
+          <span class="font-display font-bold text-base sm:text-lg tracking-[0.12em] sm:tracking-[0.25em] text-white truncate">AURA MOTORS</span>
+        </a>
+      </div>
+
+      <!-- En escritorio se revelan al deslizar; en pantallas pequeñas están siempre accesibles. -->
+      <div class="flex items-center justify-end shrink-0 xl:flex-1 xl:shrink xl:min-w-0">
+        <div class="header-actions-reveal flex items-center gap-1 sm:gap-3 shrink-0">
+          <div class="auth-user-container"></div>
+
+          <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema" class="theme-toggle-btn flex items-center justify-center w-9 h-9 xl:w-8 xl:h-8 rounded-full border border-white/20 bg-black/40 hover:border-[#DA291C] text-white hover:text-[#DA291C] transition-all shrink-0">
+            <svg class="w-4 h-4 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <svg class="w-4 h-4 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </button>
+
+          <a href="pages/contacto.html" class="hidden sm:inline-flex btn-rosso items-center gap-2 px-4 py-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase rounded-lg whitespace-nowrap shrink-0">
+            <span>CONSULTAR</span>
+          </a>
+
+          <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="xl:hidden p-2 text-white hover:text-[#DA291C]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0B0B0D] border-b border-[#27272D] px-6 py-6 space-y-3" aria-hidden="true">
+      <div class="flex justify-between items-center border-b border-[#27272D] pb-3">
+        <span class="font-display font-bold text-white tracking-widest text-sm">MENÚ PRINCIPAL</span>
+        <button id="mobile-menu-close" aria-label="Cerrar menú" class="text-[#9E9EA7] hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <a href="index.html" class="block py-2 text-sm font-mono-tech text-white font-semibold" aria-current="page">INICIO</a>
+      <a href="pages/vehiculos.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">CATÁLOGO DE VEHÍCULOS</a>
+      <a href="pages/nuevos.html" class="block py-2 text-sm font-mono-tech text-[#DA291C]">VEHÍCULOS NUEVOS (0 KM)</a>
+      <a href="pages/usados.html" class="block py-2 text-sm font-mono-tech text-[#FFC000]">VEHÍCULOS USADOS CERTIFICADOS</a>
+      <a href="pages/studio.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">AURA STUDIO (CONFIGURADOR)</a>
+      <a href="pages/comparador.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">COMPARADOR DE VEHÍCULOS</a>
+      <a href="pages/nosotros.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">NOSOTROS &amp; IDENTIDAD</a>
+      <a href="pages/contacto.html" class="block py-2 text-sm font-mono-tech text-[#9E9EA7] hover:text-white">CONTACTO &amp; CITAS</a>
+
+      <div class="pt-3 border-t border-[#27272D] flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-[#9E9EA7]">TEMA VISUAL</span>
+        <button id="mobile-theme-toggle" type="button" class="mobile-theme-toggle-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-[#111113] text-xs font-mono-tech text-white">
+          <span id="mobile-theme-label">MODO CLARO</span>
+          <svg class="w-3.5 h-3.5 sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-3.5 h-3.5 moon-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="pt-2">
+        <a href="pages/contacto.html" class="btn-rosso block w-full text-center py-3 text-xs font-mono-tech font-semibold tracking-wider uppercase">
+          SOLICITAR ASESORÍA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================================
+         B. HERO PRINCIPAL — VIDEO CINEMATOGRÁFICO EN MOVIMIENTO (ALTURA COMPACTA)
+         El video de la Toyota Land Cruiser Prado en tercera persona en movimiento
+         se despliega con altura controlada para brindar protagonismo visual sin saturar.
+         ========================================================================= -->
+    <section id="hero-section" class="relative w-full h-[48vh] min-h-[350px] max-h-[480px] overflow-hidden flex flex-col justify-between hero-cinematic-scope">
+      <h1 class="sr-only">Aura Motors — Concesionario de Alto Rendimiento en República Dominicana</h1>
+
+      <!-- Contenedor del Video Cinemático -->
+      <div class="hero-video-container">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/images/hero-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/videos/hero-atelier-1080.mp4" type="video/mp4">
+          <source src="assets/videos/hero-concesionario.mp4" type="video/mp4">
+        </video>
+
+        <!-- Scrim refinado para máxima pureza visual -->
+        <div class="hero-scrim opacity-60"></div>
+        <div class="hero-vignette opacity-50"></div>
+      </div>
+
+      <!-- Espacio superior para el Navbar -->
+      <div class="w-full h-16 sm:h-20 relative z-10 pointer-events-none"></div>
+
+      <!-- Espacio central diáfano -->
+      <div class="my-auto"></div>
+
+      <!-- Indicador de desplazamiento sutil y controles discretos de video -->
+      <div class="relative z-10 w-full pb-4 px-6 lg:px-12 flex items-end justify-between">
+
+        <!-- Botones discretos de audio y reproducción -->
+        <div class="flex items-center gap-2">
+          <button id="hero-play-pause" aria-label="Pausar video" class="p-2 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 transition-colors shadow-lg" title="Pausar o reproducir video">
+            <svg id="icon-pause" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg id="icon-play" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+
+          <button id="hero-mute" aria-label="Activar sonido" class="p-2 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 transition-colors shadow-lg" title="Silenciar o activar sonido">
+            <svg id="icon-sound-off" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+            <svg id="icon-sound-on" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+        </div>
+
+        <!-- Indicador central de scroll -->
+        <a href="#home-finder" class="flex flex-col items-center gap-1 text-white/80 hover:text-white transition-colors group">
+          <span class="text-[9px] font-mono-tech tracking-[0.25em] uppercase">BUSCADOR &amp; CATÁLOGO</span>
+          <svg class="w-4 h-4 animate-bounce text-white/80 group-hover:text-[#DA291C] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+
+        <!-- Espacio equilibrador -->
+        <div class="w-20 hidden sm:block"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. BUSCADOR ARQUITECTÓNICO DE VEHÍCULOS (DATOS REALES POSTGRESQL)
+         ========================================================================= -->
+    <section id="home-finder" class="home-band home-finder-section" aria-label="Buscador inteligente de vehículos">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="home-finder-ribbon">
+          <div class="home-finder-header">
+            <div>
+              <span class="home-eyebrow">Configurador de Búsqueda</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight mt-1" style="color:var(--home-ink);">
+                Encuentra la configuración exacta para tu ruta
+              </h2>
+            </div>
+            <a href="pages/vehiculos.html" class="text-xs font-mono-tech uppercase tracking-wider hover:text-[#DA291C] transition-colors" style="color:var(--home-ink-muted);">
+              Ver catálogo completo →
+            </a>
+          </div>
+
+          <form id="home-finder-form" class="home-finder-grid" novalidate>
+            <div class="home-finder-field">
+              <label for="finder-brand" class="home-finder-label">Marca</label>
+              <select id="finder-brand" class="home-finder-select">
+                <option value="all">Todas las marcas</option>
+              </select>
+            </div>
+
+            <div class="home-finder-field">
+              <label for="finder-model" class="home-finder-label">Modelo</label>
+              <select id="finder-model" class="home-finder-select">
+                <option value="all">Todos los modelos</option>
+              </select>
+            </div>
+
+            <div class="home-finder-field">
+              <label for="finder-type" class="home-finder-label">Categoría</label>
+              <select id="finder-type" class="home-finder-select">
+                <option value="all">Todas las categorías</option>
+                <option value="suv">SUV &amp; Jeepetas 4x4</option>
+                <option value="sedan">Sedanes</option>
+                <option value="pickup">Pickups &amp; Camionetas</option>
+                <option value="compacto">Compactos Urbanos</option>
+                <option value="deportivo">Deportivos</option>
+              </select>
+            </div>
+
+            <div class="home-finder-field">
+              <label for="finder-condition" class="home-finder-label">Condición</label>
+              <select id="finder-condition" class="home-finder-select">
+                <option value="all">Nuevo y Usado</option>
+                <option value="Nuevo">Nuevo (0 km)</option>
+                <option value="Usado">Usado Certificado</option>
+              </select>
+            </div>
+
+            <div class="home-finder-field">
+              <label for="finder-price" class="home-finder-label">Rango de precio</label>
+              <select id="finder-price" class="home-finder-select">
+                <option value="all">Cualquier presupuesto</option>
+                <option value="0-1000000">Hasta RD$ 1,000,000</option>
+                <option value="1000000-3500000">RD$ 1.0M – RD$ 3.5M</option>
+                <option value="3500000-6000000">RD$ 3.5M – RD$ 6.0M</option>
+                <option value="6000000-999999999">Más de RD$ 6.0M</option>
+              </select>
+            </div>
+
+            <button type="submit" class="home-finder-submit">
+              <span>Explorar vehículos</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="home-finder-meta">
+            <span id="finder-live-count" class="home-finder-count">Cargando disponibilidad en tiempo real...</span>
+            <button id="finder-reset-btn" type="button" class="home-finder-reset hidden">Limpiar selección</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. VEHÍCULOS DESTACADOS (SPOTLIGHT + SHOWCASE HORIZONTAL AURAVEHICLEUI)
+         ========================================================================= -->
+    <section id="home-destacados" class="home-band-alt py-20 lg:py-24 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-3">
+            <span class="home-eyebrow">Selección Curada</span>
+            <h2 class="home-section-title">Vehículos destacados</h2>
+            <p class="home-section-lead">
+              Unidades insignia inspeccionadas bajo protocolo técnico integral, con ficha detallada, galería interactiva y disponibilidad verificada en RD$.
+            </p>
+          </div>
+          <a href="pages/vehiculos.html" class="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest hover:text-[#DA291C] transition-colors shrink-0" style="color:var(--home-ink);">
+            <span>Ver todo el inventario</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Unidad insignia protagonista (variante horizontal de AuraVehicleUI) -->
+        <div id="home-featured-flagship" class="home-featured-flagship"></div>
+
+        <!-- Controles y carril horizontal interactivo -->
+        <div class="home-rail-header">
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em]" style="color:var(--home-ink-muted);">
+            Vitrina en movimiento · Desliza horizontalmente
+          </span>
+          <div class="flex items-center gap-3">
+            <span id="rail-counter" class="font-mono-tech text-xs tabular-nums" style="color:var(--home-ink-muted);">01 / 06</span>
+            <div class="home-rail-controls">
+              <button id="rail-prev-btn" type="button" class="home-rail-btn" aria-label="Vehículo anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="rail-next-btn" type="button" class="home-rail-btn" aria-label="Siguiente vehículo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-featured-rail" class="home-rail-track"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. EXPLORA POR CATEGORÍA (COMPOSICIÓN ASIMÉTRICA FOTOGRÁFICA)
+         ========================================================================= -->
+    <section id="home-categorias" class="home-band py-20 lg:py-24 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-3">
+            <span class="home-eyebrow">Arquitecturas y Carrocerías</span>
+            <h2 class="home-section-title">Explora por categoría</h2>
+          </div>
+          <p class="home-section-lead">
+            Cada formato responde a una necesidad real de conducción: desde la versatilidad 4x4 para todo el país hasta la agilidad urbana y el gran turismo.
+          </p>
+        </div>
+
+        <div class="home-cat-grid">
+          <!-- SUV & Jeepetas 4x4 (7 columnas) -->
+          <div class="home-cat-span-7">
+            <a href="pages/vehiculos.html?type=suv" class="home-cat-card is-large hero-cinematic-scope">
+              <img src="src/assets/images/nosotros_suv_architecture_1795490464725.jpg" alt="SUVs y Jeepetas 4x4 en estudio Aura Motors" loading="lazy" class="home-cat-media">
+              <div class="home-cat-scrim"></div>
+              <div class="home-cat-content">
+                <div>
+                  <span class="home-cat-kicker" data-cat-count="suv">SUV &amp; 4x4</span>
+                  <h3 class="home-cat-title">SUV &amp; Jeepetas 4x4</h3>
+                  <p class="home-cat-desc">Presencia ejecutiva, tres filas de asientos y tracción integral para autopista o montaña.</p>
+                </div>
+                <span class="home-cat-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Deportivos & Gran Turismo (5 columnas) -->
+          <div class="home-cat-span-5">
+            <a href="pages/vehiculos.html?type=deportivo" class="home-cat-card is-large hero-cinematic-scope">
+              <img src="src/assets/images/nosotros_hero_coupe_1795489125911.jpg" alt="Deportivos y Gran Turismo Aura Motors" loading="lazy" class="home-cat-media">
+              <div class="home-cat-scrim"></div>
+              <div class="home-cat-content">
+                <div>
+                  <span class="home-cat-kicker" data-cat-count="deportivo">Alto Rendimiento</span>
+                  <h3 class="home-cat-title">Deportivos</h3>
+                  <p class="home-cat-desc">Ingeniería atmosférica, aerodinámica activa y respuesta inmediata al volante.</p>
+                </div>
+                <span class="home-cat-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sedanes (4 columnas) -->
+          <div class="home-cat-span-4">
+            <a href="pages/vehiculos.html?type=sedan" class="home-cat-card hero-cinematic-scope">
+              <img src="src/assets/images/kia_k5_sedan_1794259289397.jpg" alt="Sedanes y LPi en Aura Motors" loading="lazy" class="home-cat-media">
+              <div class="home-cat-scrim"></div>
+              <div class="home-cat-content">
+                <div>
+                  <span class="home-cat-kicker" data-cat-count="sedan">Eficiencia y Cabina</span>
+                  <h3 class="home-cat-title">Sedanes</h3>
+                  <p class="home-cat-desc">Balance ejecutivo en ciudad, opciones turbo y versiones LPi de fábrica.</p>
+                </div>
+                <span class="home-cat-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Pickups 4x4 (4 columnas) -->
+          <div class="home-cat-span-4">
+            <a href="pages/vehiculos.html?type=pickup" class="home-cat-card hero-cinematic-scope">
+              <img src="src/assets/images/toyota_hilux_truck_1794259286378.jpg" alt="Pickups y Camionetas 4x4" loading="lazy" class="home-cat-media">
+              <div class="home-cat-scrim"></div>
+              <div class="home-cat-content">
+                <div>
+                  <span class="home-cat-kicker" data-cat-count="pickup">Trabajo y Aventura</span>
+                  <h3 class="home-cat-title">Pickups &amp; Camionetas</h3>
+                  <p class="home-cat-desc">Chasis reforzado, caja reductora 4x4 y capacidad real de carga en todo terreno.</p>
+                </div>
+                <span class="home-cat-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Compactos Urbanos (4 columnas) -->
+          <div class="home-cat-span-4">
+            <a href="pages/vehiculos.html?type=compacto" class="home-cat-card hero-cinematic-scope">
+              <img src="src/assets/images/toyota_vitz_hatch_1794259286877.jpg" alt="Compactos Urbanos en Santo Domingo" loading="lazy" class="home-cat-media">
+              <div class="home-cat-scrim"></div>
+              <div class="home-cat-content">
+                <div>
+                  <span class="home-cat-kicker" data-cat-count="compacto">Movilidad Ágil</span>
+                  <h3 class="home-cat-title">Compactos Urbanos</h3>
+                  <p class="home-cat-desc">Consumo optimizado, maniobrabilidad total y confiabilidad mecánica comprobada.</p>
+                </div>
+                <span class="home-cat-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. EXPERIENCIA INMERSIVA STICKY SCROLLYTELLING (5 CAPÍTULOS)
+         ========================================================================= -->
+    <section id="home-scrolly" class="home-band-alt py-20 lg:py-28 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="max-w-2xl space-y-3 mb-12 lg:mb-16">
+          <span class="home-eyebrow">Ingeniería en Detalle</span>
+          <h2 class="home-section-title">Cinco dimensiones de cada unidad Aura</h2>
+          <p class="home-section-lead">
+            Desplázate o selecciona cada capítulo para recorrer los criterios bajo los cuales curamos y certificamos nuestro inventario.
+          </p>
+        </div>
+
+        <div class="home-scrolly-grid">
+          <!-- Columna narrativa progresiva -->
+          <div class="home-scrolly-steps" role="tablist" aria-label="Dimensiones del vehículo">
+            <article class="home-scrolly-step is-active" data-scrolly-step="0" tabindex="0" role="tab" aria-selected="true">
+              <span class="home-scrolly-step-idx">01 / Diseño</span>
+              <h3 class="home-scrolly-step-title">Proporciones que imponen presencia.</h3>
+              <p class="home-scrolly-step-copy">
+                Superficies limpias, caídas de techo definidas y postura atlética sobre el asfalto. Evaluamos carrocería, simetría de paneles y acabados originales antes de exhibir cada unidad.
+              </p>
+            </article>
+
+            <article class="home-scrolly-step" data-scrolly-step="1" tabindex="0" role="tab" aria-selected="false">
+              <span class="home-scrolly-step-idx">02 / Rendimiento</span>
+              <h3 class="home-scrolly-step-title">Entrega lineal y tracción precisa.</h3>
+              <p class="home-scrolly-step-copy">
+                Desde bloques diésel D-4D de alto torque hasta sistemas biturbo y propulsores atmosféricos de 9,000 RPM, verificamos compresión, transmisión y respuesta dinámica real.
+              </p>
+            </article>
+
+            <article class="home-scrolly-step" data-scrolly-step="2" tabindex="0" role="tab" aria-selected="false">
+              <span class="home-scrolly-step-idx">03 / Tecnología</span>
+              <h3 class="home-scrolly-step-title">Telemetría e intuición al alcance.</h3>
+              <p class="home-scrolly-step-copy">
+                Pantallas panorámicas, integración inalámbrica, asistencias activas de seguridad y diagnóstico electrónico completo con escáner oficial sin códigos pendientes.
+              </p>
+            </article>
+
+            <article class="home-scrolly-step" data-scrolly-step="3" tabindex="0" role="tab" aria-selected="false">
+              <span class="home-scrolly-step-idx">04 / Confort</span>
+              <h3 class="home-scrolly-step-title">Silencio de cabina en largos recorridos.</h3>
+              <p class="home-scrolly-step-copy">
+                Tapicería en piel seleccionada, climatización multizona y aislamiento acústico pensado para disfrutar tanto el tránsito urbano como las rutas hacia el norte o el este.
+              </p>
+            </article>
+
+            <article class="home-scrolly-step" data-scrolly-step="4" tabindex="0" role="tab" aria-selected="false">
+              <span class="home-scrolly-step-idx">05 / Experiencia de conducción</span>
+              <h3 class="home-scrolly-step-title">Control absoluto en cada kilómetro.</h3>
+              <p class="home-scrolly-step-copy">
+                Dirección calibrada, frenado progresivo y coordinación de prueba privada en nuestras sedes para que decidas desde el asiento del conductor.
+              </p>
+            </article>
+          </div>
+
+          <!-- Escenario visual pegajoso -->
+          <div class="home-scrolly-stage-col">
+            <div class="home-scrolly-stage hero-cinematic-scope">
+              <div class="home-scrolly-frame is-active" data-scrolly-frame="0">
+                <img src="src/assets/images/nosotros_studio_front_1795490464190.jpg" alt="Diseño escultórico frontal en estudio" loading="lazy">
+              </div>
+              <div class="home-scrolly-frame" data-scrolly-frame="1">
+                <img src="src/assets/images/nosotros_aero_detail_1795489128159.jpg" alt="Detalle aerodinámico y rendimiento" loading="lazy">
+              </div>
+              <div class="home-scrolly-frame" data-scrolly-frame="2">
+                <img src="src/assets/images/nosotros_cockpit_wheel_1795489126980.jpg" alt="Cabina digital y volante de precisión" loading="lazy">
+              </div>
+              <div class="home-scrolly-frame" data-scrolly-frame="3">
+                <img src="src/assets/images/nosotros_interior_craft_1795489127008.jpg" alt="Artesanía interior en piel y aluminio" loading="lazy">
+              </div>
+              <div class="home-scrolly-frame" data-scrolly-frame="4">
+                <img src="src/assets/images/nosotros_detail_steering_1795490465525.jpg" alt="Experiencia al volante en carretera" loading="lazy">
+              </div>
+
+              <div class="home-scrolly-stage-scrim"></div>
+
+              <div class="home-scrolly-caption">
+                <div>
+                  <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] block" style="color:rgba(255,255,255,0.68);">
+                    Referencia en inventario actual
+                  </span>
+                  <h4 id="scrolly-caption-title" class="font-display font-bold text-2xl text-white mt-0.5">
+                    Porsche 911 GT3 RS Weissach
+                  </h4>
+                  <p id="scrolly-caption-spec" class="text-xs text-[#D1D1D6] mt-0.5">
+                    Aerodinámica activa · Chasis calibrado
+                  </p>
+                </div>
+
+                <button id="scrolly-caption-btn" type="button" class="home-scrolly-unit-btn hidden">
+                  <span>Ver ficha técnica</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. MARCAS DISPONIBLES (SOLO MARCAS REALES EN POSTGRESQL)
+         ========================================================================= -->
+    <section id="home-marcas" class="home-band py-20 lg:py-24 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-3">
+            <span class="home-eyebrow">Fabricantes en Inventario</span>
+            <h2 class="home-section-title">Marcas disponibles hoy</h2>
+          </div>
+          <p class="home-section-lead">
+            Selecciona una firma para filtrar directamente las unidades verificadas actualmente disponibles en nuestras sedes.
+          </p>
+        </div>
+
+        <div id="home-brands-grid" class="home-brands-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. FINANCIAMIENTO REFERENCIAL TRANSPARENTE (DATOS REALES DE CONFIGURACIÓN)
+         ========================================================================= -->
+    <section id="home-financiamiento" class="home-band-alt py-20 lg:py-24 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="home-finance-grid">
+          <!-- Fotografía y condiciones base reales -->
+          <div class="home-finance-media hero-cinematic-scope">
+            <img src="src/assets/images/mercedes_gle_suv_1794259292066.jpg" alt="Mercedes-Benz GLE 450 AMG Line disponible para financiamiento" loading="lazy">
+            <div class="home-finance-media-scrim"></div>
+            <div class="home-finance-media-copy space-y-4">
+              <span class="home-eyebrow">Estructuración Financiera</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+                Financiamiento claro, sin letras pequeñas.
+              </h2>
+              <p class="text-sm text-[#D1D1D6] leading-relaxed">
+                Calcula una cuota estimada en Pesos Dominicanos tomando como referencia nuestra tasa vigente del sistema y coordina la precalificación bancaria con nuestro equipo.
+              </p>
+              <div class="pt-3 border-t border-white/15 flex flex-wrap gap-6 text-xs font-mono-tech text-[#E2E2E7]">
+                <div>
+                  <span class="block text-[10px] text-white/60 uppercase">Tasa Referencial</span>
+                  <strong id="home-finance-rate-label" class="text-white">8.9% anual referencial</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-white/60 uppercase">Moneda</span>
+                  <strong class="text-white">Pesos Dominicanos (RD$)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador referencial conectado al inventario vivo -->
+          <div class="home-finance-panel">
+            <div class="space-y-5">
+              <div>
+                <span class="home-eyebrow">Simulador Referencial</span>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl mt-1" style="color:var(--home-ink);">
+                  Estima tu cuota mensual en segundos
+                </h3>
+              </div>
+
+              <div class="home-finder-field">
+                <label for="home-finance-vehicle" class="home-finder-label">Unidad de referencia</label>
+                <select id="home-finance-vehicle" class="home-finder-select"></select>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono-tech">
+                  <span style="color:var(--home-ink-muted);">Inicial estimado (<strong id="home-finance-down-pct" style="color:var(--home-ink);">20%</strong>)</span>
+                  <strong id="home-finance-down-val" class="tabular-nums" style="color:var(--home-ink);">RD$ 0</strong>
+                </div>
+                <input id="home-finance-range" type="range" min="15" max="60" step="5" value="20" class="home-finance-range" aria-label="Porcentaje de inicial referencial">
+                <div class="flex justify-between text-[11px]" style="color:var(--home-ink-dim);">
+                  <span>15% mínimo</span>
+                  <span>60% máximo</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="home-finder-label">Plazo en meses</span>
+                <div class="home-finance-term-group">
+                  <button type="button" class="home-finance-term-btn" data-home-term="24">24 meses</button>
+                  <button type="button" class="home-finance-term-btn" data-home-term="36">36 meses</button>
+                  <button type="button" class="home-finance-term-btn is-active" data-home-term="48">48 meses</button>
+                  <button type="button" class="home-finance-term-btn" data-home-term="60">60 meses</button>
+                </div>
+              </div>
+
+              <div class="home-finance-quote-box">
+                <div>
+                  <span class="block text-[11px] font-mono-tech uppercase tracking-wider" style="color:var(--home-ink-muted);">Cuota mensual referencial</span>
+                  <span id="home-finance-monthly" class="home-finance-quote-value">RD$ 0 / mes</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[11px] font-mono-tech uppercase tracking-wider" style="color:var(--home-ink-muted);">Monto a financiar</span>
+                  <strong id="home-finance-loan" class="text-sm font-semibold tabular-nums" style="color:var(--home-ink);">RD$ 0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t" style="border-color:var(--home-rule);">
+              <p class="text-[11px]" style="color:var(--home-ink-muted);">
+                Simulación referencial en RD$. Las condiciones finales dependen de evaluación crediticia y entidad financiera seleccionada.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button id="home-finance-open-detail" type="button" class="btn-rosso px-5 py-3 text-xs font-mono-tech uppercase tracking-wider font-semibold rounded-md cursor-pointer">
+                  Abrir ficha del vehículo
+                </button>
+                <a id="home-finance-contact" href="pages/contacto.html" class="px-5 py-3 text-xs font-mono-tech uppercase tracking-wider font-semibold rounded-md border transition-colors" style="border-color:var(--home-rule-strong);color:var(--home-ink);">
+                  Solicitar evaluación
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. EXPERIENCIA AURA MOTORS (PUENTE EDITORIAL HACIA NOSOTROS)
+         ========================================================================= -->
+    <section id="home-atelier" class="home-band py-20 lg:py-24 border-b" style="border-color:var(--home-rule);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="home-atelier-grid">
+          <div class="home-atelier-media">
+            <div class="home-atelier-frame">
+              <img src="src/assets/images/toyota_camry_xse_1794259738036.jpg" alt="Exhibición privada en Aura Motors" loading="lazy">
+            </div>
+          </div>
+
+          <div class="home-atelier-copy space-y-6">
+            <span class="home-eyebrow">El Estándar Aura</span>
+            <h2 class="home-section-title">Un concesionario concebido con rigor de atelier.</h2>
+            <p class="home-section-lead">
+              Cada vehículo que ingresa a nuestras instalaciones en Santo Domingo, Santiago o Punta Cana atraviesa verificación documental, diagnóstico mecánico de 150 puntos y preparación estética de estudio antes de su entrega.
+            </p>
+            <p class="text-sm leading-relaxed" style="color:var(--home-ink-muted);">
+              Atención privada con cita previa, historial abierto al comprador y acompañamiento postventa diseñado para relaciones de largo plazo.
+            </p>
+            <div class="pt-2">
+              <a href="pages/nosotros.html" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-md border text-xs font-mono-tech uppercase tracking-wider font-semibold hover:border-[#DA291C] hover:text-[#DA291C] transition-colors" style="border-color:var(--home-rule-strong);color:var(--home-ink);">
+                <span>Descubrir nuestra filosofía</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. CIERRE CINEMATOGRÁFICO CON ACCIONES DIRECTAS
+         ========================================================================= -->
+    <section class="home-closing hero-cinematic-scope" aria-label="Cierre e invitación a Aura Motors">
+      <div class="home-closing-bg">
+        <img src="src/assets/images/nosotros_horizon_road_1795489128321.jpg" alt="Horizonte costero al atardecer" loading="lazy">
+      </div>
+      <div class="home-closing-scrim"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 py-24 text-center space-y-6">
+        <span class="home-eyebrow justify-center">Próximo Paso</span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl text-white leading-[0.98] tracking-tight">
+          Tu próximo camino comienza aquí.
+        </h2>
+        <p class="text-base text-[#D1D1D6] font-light max-w-2xl mx-auto leading-relaxed">
+          Explora las unidades disponibles hoy, conversa con un especialista de producto o programa una visita privada en nuestro showroom.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-4">
+          <a href="pages/vehiculos.html" class="home-cta-primary">
+            <span>Explorar catálogo</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="pages/contacto.html" class="home-cta-quiet">
+            <span>Contactar con un asesor</span>
+          </a>
+          <a href="pages/contacto.html?intent=prueba" class="home-cta-quiet">
+            <span>Agendar una cita</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER GLOBAL CONSISTENTE
+       ========================================================================= -->
+  <footer class="border-t border-[#27272D] bg-[#060607] py-16 px-6 lg:px-12 text-xs font-mono-tech text-[#9E9EA7]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+
+      <div class="space-y-3">
+        <span class="font-display font-bold text-xl tracking-[0.2em] text-white">AURA MOTORS</span>
+        <p class="text-[11px] text-[#63636E] font-light leading-relaxed">
+          Concesionario oficial y atelier de compra/venta de vehículos nuevos y seminuevos certificados de alta gama en República Dominicana.
+        </p>
+        <p class="text-[10px] text-[#DA291C] font-semibold">
+          SANTO DOMINGO · SANTIAGO · PUNTA CANA
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">NAVEGACIÓN</span>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="index.html" class="text-white font-semibold transition-colors" aria-current="page">Inicio</a></li>
+          <li><a href="pages/vehiculos.html" class="hover:text-white transition-colors">Catálogo de Vehículos</a></li>
+          <li><a href="pages/nuevos.html" class="hover:text-[#DA291C] transition-colors">Vehículos Nuevos (0 Km)</a></li>
+          <li><a href="pages/usados.html" class="hover:text-[#FFC000] transition-colors">Vehículos Usados Certificados</a></li>
+          <li><a href="pages/studio.html" class="hover:text-white transition-colors">Aura Studio</a></li>
+          <li><a href="pages/comparador.html" class="hover:text-white transition-colors">Comparador de Vehículos</a></li>
+          <li><a href="pages/nosotros.html" class="hover:text-white transition-colors">Nosotros</a></li>
+          <li><a href="pages/contacto.html" class="hover:text-white transition-colors">Contacto &amp; Citas</a></li>
+          <li><a href="admin.html" class="hover:text-[#DA291C] transition-colors">Acceso Administrativo</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-white font-semibold block uppercase">ATELIER &amp; CONTACTO</span>
+        <p class="text-[11px] leading-relaxed">
+          Av. Winston Churchill #1099, Piantini<br>
+          Santo Domingo, República Dominicana<br>
+          Teléfono: +1 (809) 555-AURA (2872)<br>
+          Correo: contacto@auramotors.do
+        </p>
+        <p class="text-[10px] text-[#9E9EA7] font-semibold">Lunes a Sábado: 9:00 AM – 7:00 PM</p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-white font-semibold block uppercase">REDES SOCIALES</span>
+        <div class="flex items-center gap-3">
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="YouTube">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" class="social-icon-btn w-8 h-8 rounded bg-[#111113] border border-[#27272D] hover:border-white flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+        <p class="text-[10px] text-[#63636E]">
+          © 2026 Aura Motors Dominicana S.R.L. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger para coreografía editorial fluida -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Scripts Vanilla JavaScript -->
+  <script src="/js/formularios.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="/js/reservation-advisor.js"></script>
+  <script src="js/vehicle-components.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/public-sync.js"></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

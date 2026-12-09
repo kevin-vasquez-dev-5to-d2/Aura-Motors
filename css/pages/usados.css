@@ -1,0 +1,20 @@
+/* ==========================================================================
+   AURA MOTORS — USADOS.CSS
+   Estilos específicos del programa Aura Certified Pre-Owned (150 Puntos)
+   ========================================================================== */
+
+/* Bloque de auditoría de 150 puntos */
+.audit-point-item {
+  position: relative;
+  transition: transform 0.25s var(--aura-ease), border-color 0.25s var(--aura-ease);
+}
+
+.audit-point-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--aura-yellow);
+}
+
+/* Sello de garantía Aura Certified */
+.certified-seal {
+  box-shadow: 0 0 20px rgba(255, 192, 0, 0.2);
+}

@@ -1,0 +1,774 @@
+/* ==========================================================================
+   AURA MOTORS — GLOBAL.CSS
+   Variables maestras, configuración de temas (Claro / Oscuro) y reglas generales
+   ========================================================================== */
+
+:root {
+  /* Modo Oscuro Predeterminado (Inspiración Ferrari / Lamborghini / Apple Dark) */
+  --aura-void: #060607;
+  --aura-base: #111113;
+  --aura-elevated: #1A1A1E;
+  --aura-hover: #24242A;
+  --aura-hairline: #27272D;
+  --aura-focus: #404048;
+  --aura-red: #DA291C;
+  --aura-red-hover: #EA3A2D;
+  --aura-yellow: #FFC000;
+  --aura-yellow-hover: #FFD033;
+  --aura-text: #FBFBFD;
+  --aura-text-muted: #9E9EA7;
+  --aura-text-dim: #6E6E73;
+  --aura-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --aura-nav-glass: rgba(17, 17, 19, 0.85);
+  --aura-nav-border: #27272D;
+  --aura-card-bg: #111113;
+  --aura-card-border: #27272D;
+  --aura-card-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.9);
+  --aura-input-bg: #1A1A1E;
+  --aura-input-border: #27272D;
+  --aura-input-text: #FFFFFF;
+  --aura-modal-bg: #111113;
+}
+
+/* Modo Claro de Alto Nivel (Inspiración Apple Showroom / Porsche Exclusive) */
+html.theme-light {
+  color-scheme: light;
+  --aura-void: #F5F5F7;
+  --aura-base: #FFFFFF;
+  --aura-elevated: #F0F0F4;
+  --aura-hover: #E5E5EA;
+  --aura-hairline: #DCDCE2;
+  --aura-focus: #8E8E93;
+  --aura-red: #DA291C;
+  --aura-red-hover: #BF1E12;
+  --aura-yellow: #D99B00;
+  --aura-yellow-hover: #B88300;
+  --aura-text: #111113;
+  --aura-text-muted: #4B4B54;
+  --aura-text-dim: #71717A;
+  --aura-nav-glass: rgba(245, 245, 247, 0.92);
+  --aura-nav-border: #E2E2E7;
+  --aura-card-bg: #FFFFFF;
+  --aura-card-border: #E2E2E7;
+  --aura-card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --aura-input-bg: #FFFFFF;
+  --aura-input-border: #D1D1D6;
+  --aura-input-text: #111113;
+  --aura-modal-bg: #FFFFFF;
+}
+
+/* Base resets */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html.theme-light {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--aura-void);
+  color: var(--aura-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--aura-ease), color 0.3s var(--aura-ease);
+}
+
+/* Tipografía de Alto Rendimiento */
+.font-display {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Barra de desplazamiento refinada según tema */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--aura-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--aura-hairline);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aura-focus);
+}
+
+/* Superficie Glassmorphism */
+.glass-card {
+  background: var(--aura-nav-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Animaciones y transiciones de entrada nativas */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--aura-ease), transform 0.8s var(--aura-ease);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* ==========================================================================
+   TRANSICIÓN NATURAL ENTRE TEMAS (SMOOTH THEME MORPH)
+   ========================================================================== */
+body, header, footer, main, section, nav, article,
+h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea {
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   ADAPTACIONES DE TEMA CLARO (LIGHT THEME OVERRIDES)
+   Garantiza contraste óptico AAA, letras oscuras en modo claro, fondos níveos,
+   preserva acentos Rosso/Giallo, y permite revertir al estado oscuro original.
+   ========================================================================== */
+
+/* 1. Fondo general y contenedor raíz en modo claro */
+html.theme-light,
+html.theme-light body {
+  background-color: #F5F5F7 !important;
+  color: #111113 !important;
+}
+
+/* 2. TIPOGRAFÍA Y LETRAS EN MODO CLARO (CAMBIO COMPLETO A TONOS OSCUROS LEGIBLES) */
+html.theme-light h1:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *),
+html.theme-light h2:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *),
+html.theme-light h3:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *),
+html.theme-light h4:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *),
+html.theme-light h5:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *),
+html.theme-light h6:not(.hero-cinematic-scope *):not(#aura-detail-overlay *):not(.aura-vcard *) {
+  color: #111113 !important;
+}
+
+/* Textos blancos o claros -> Negro / Carbón profundo (#111113) */
+html.theme-light .text-white:not(.hero-cinematic-scope *):not(.btn-rosso):not(.btn-rosso *):not(.btn-giallo):not(.btn-giallo *):not(.badge-solid):not(.badge-solid *):not(.badge-preserved):not(.badge-preserved *),
+html.theme-light [class*="text-white"]:not(.hero-cinematic-scope *):not(.btn-rosso):not(.btn-rosso *):not(.btn-giallo):not(.btn-giallo *):not(.badge-solid):not(.badge-solid *):not(.badge-preserved):not(.badge-preserved *),
+html.theme-light [class*="text-[#FBFBFD]"]:not(.hero-cinematic-scope *):not(.btn-rosso *):not(.btn-rosso),
+html.theme-light [class*="text-[#F5F5F7]"]:not(.hero-cinematic-scope *):not(.btn-rosso *) {
+  color: #111113 !important;
+}
+
+/* Textos plateados o subtítulos secundarios -> Grafito de alto contraste (#27272D) */
+html.theme-light [class*="text-[#D1D1D6]"]:not(.hero-cinematic-scope *),
+html.theme-light [class*="text-[#E2E2E7]"]:not(.hero-cinematic-scope *) {
+  color: #27272D !important;
+}
+
+/* Textos tenues y etiquetas de telemetría -> Gris pizarra legible (#4A4A54) */
+html.theme-light [class*="text-[#9E9EA7]"]:not(.hero-cinematic-scope *),
+html.theme-light [class*="text-[#86868B]"]:not(.hero-cinematic-scope *) {
+  color: #4A4A54 !important;
+}
+
+/* Textos muted y placeholders de especificaciones -> Gris oscuro (#63636E) */
+html.theme-light [class*="text-[#63636E]"]:not(.hero-cinematic-scope *),
+html.theme-light [class*="text-[#6E6E73]"]:not(.hero-cinematic-scope *),
+html.theme-light [class*="text-[#71717A]"]:not(.hero-cinematic-scope *) {
+  color: #63636E !important;
+}
+
+/* Etiquetas, párrafos y elementos resaltados */
+html.theme-light strong:not(.hero-cinematic-scope *):not(.btn-rosso *):not(.btn-giallo *):not(#aura-detail-overlay *):not(.aura-vcard *):not([class*="text-[#DA291C]"]) {
+  color: #111113 !important;
+}
+
+html.theme-light p:not(.hero-cinematic-scope *):not(.btn-rosso *):not(.btn-giallo *):not(#aura-detail-overlay *):not(.aura-vcard *) {
+  color: #333338 !important;
+}
+
+html.theme-light label:not(.hero-cinematic-scope *) {
+  color: #27272D !important;
+}
+
+html.theme-light [class*="text-gray-"]:not(.hero-cinematic-scope *) {
+  color: #374151 !important;
+}
+
+/* Hover de texto a blanco -> En modo claro pasa a negro o Rosso Corsa */
+html.theme-light [class*="hover:text-white"]:hover:not(.hero-cinematic-scope *):not(.btn-rosso):not(.btn-rosso *):not(.btn-giallo):not(.btn-giallo *):not([data-open-modal]) {
+  color: #111113 !important;
+}
+
+/* 3. FONDOS Y SUPERFICIES EN MODO CLARO (COBERTURA TOTAL DE PÁGINA) */
+html.theme-light,
+html.theme-light body,
+html.theme-light main,
+html.theme-light section:not(.hero-cinematic-scope *):not(#aura-detail-overlay *),
+html.theme-light [class*="bg-[#060607]"]:not(.hero-cinematic-scope *):not(#aura-detail-overlay *),
+html.theme-light [class*="bg-[#0B0B0D]"]:not(.hero-cinematic-scope *):not(#aura-detail-overlay *) {
+  background-color: #F5F5F7 !important;
+}
+
+/* Gradientes oscuros convertidos a gradientes luminosos */
+html.theme-light [class*="from-[#060607]"],
+html.theme-light [class*="via-[#111113]"],
+html.theme-light [class*="to-[#060607]"] {
+  background-image: linear-gradient(to bottom, #F5F5F7 0%, #FFFFFF 50%, #F5F5F7 100%) !important;
+}
+
+html.theme-light [class*="bg-[#111113]"]:not(.hero-cinematic-scope *):not(.btn-rosso):not(.btn-rosso *):not(.btn-giallo):not(.btn-giallo *):not(.badge-solid) {
+  background-color: #FFFFFF !important;
+}
+
+html.theme-light [class*="bg-[#1A1A1E]"]:not(.hero-cinematic-scope *):not(.btn-rosso):not(.btn-rosso *):not(.btn-giallo):not(.btn-giallo *):not([data-open-modal]) {
+  background-color: #F0F0F4 !important;
+}
+
+html.theme-light [class*="bg-[#24242A]"]:not(.hero-cinematic-scope *) {
+  background-color: #E5E5EA !important;
+}
+
+html.theme-light [class*="bg-black"]:not(.hero-cinematic-scope *):not(video) {
+  background-color: rgba(240, 240, 245, 0.88) !important;
+}
+
+/* 4. BORDES Y SEPARADORES EN MODO CLARO */
+html.theme-light [class*="border-[#27272D]"]:not(.hero-cinematic-scope *) {
+  border-color: #E2E2E7 !important;
+}
+
+html.theme-light [class*="border-[#333339]"]:not(.hero-cinematic-scope *) {
+  border-color: #D1D1D6 !important;
+}
+
+html.theme-light [class*="border-white/"]:not(.hero-cinematic-scope *):not(.btn-rosso *) {
+  border-color: #E2E2E7 !important;
+}
+
+html.theme-light [class*="hover:border-white"]:hover:not(.hero-cinematic-scope *):not(.btn-rosso) {
+  border-color: #111113 !important;
+}
+
+/* 5. TARJETAS DE VEHÍCULOS: gestionadas por css/components/cards.css mediante variables CSS */
+html.theme-light .vehicle-card-image {
+  filter: contrast(1.02) brightness(1.01);
+}
+
+/* 6. NAVBAR Y MENÚ EN MODO CLARO — LIQUID GLASS LUMINOSO */
+html.theme-light #main-header.liquid-glass-header,
+html.theme-light #main-header.glass-nav {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(28px) saturate(200%) contrast(102%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(102%) !important;
+  border-bottom: 1px solid rgba(220, 220, 230, 0.75) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.08),
+              inset 0 1px 2px 0 rgba(255, 255, 255, 0.95),
+              inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03) !important;
+}
+
+html.theme-light #main-header.liquid-glass-header::before,
+html.theme-light #main-header.glass-nav::before {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.95) 25%, 
+    rgba(218, 41, 28, 0.55) 50%, 
+    rgba(255, 255, 255, 0.95) 75%, 
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}
+
+/* En modo claro arriba sobre el video se mantiene transparente y el logo blanco puro */
+html.theme-light #main-header.header-video-top {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-light #main-header.header-video-top .header-logo-center a .font-display,
+html.theme-light #main-header.header-video-top .header-logo-center a span {
+  color: #FFFFFF !important;
+}
+
+html.theme-light #main-header.header-video-top .header-logo-center a > div:first-child {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+html.theme-light #main-header:not(.header-video-top) nav a {
+  color: #4B4B54 !important;
+}
+
+html.theme-light #main-header:not(.header-video-top) nav a:hover,
+html.theme-light #main-header:not(.header-video-top) nav a.font-semibold,
+html.theme-light #main-header:not(.header-video-top) nav a.active {
+  color: #111113 !important;
+}
+
+html.theme-light #main-header:not(.header-video-top) a:is([aria-label*="Inicio"], [data-home-link]) .font-display {
+  color: #111113 !important;
+}
+
+html.theme-light #main-header:not(.header-video-top) a:is([aria-label*="Inicio"], [data-home-link]) > div:first-child {
+  border-color: #D1D1D6 !important;
+  background-color: #FFFFFF !important;
+}
+
+html.theme-light #main-header:not(.header-video-top) a:is([aria-label*="Inicio"], [data-home-link]) > div:first-child span {
+  color: #111113 !important;
+}
+
+html.theme-light #mobile-menu {
+  background-color: #FFFFFF !important;
+  border-bottom-color: #E2E2E7 !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+html.theme-light #mobile-menu a {
+  color: #27272D !important;
+}
+
+html.theme-light #mobile-menu a:hover {
+  color: #DA291C !important;
+}
+
+html.theme-light #mobile-menu span {
+  color: #111113 !important;
+}
+
+html.theme-light #mobile-menu-close {
+  color: #55555F !important;
+}
+
+/* 7. BOTONES DE FILTROS, VISTAS Y BÚSQUEDA */
+html.theme-light [data-category-filter]:not(.active):not([class*="bg-white"]):not([class*="bg-[#111113]"]),
+html.theme-light [data-condition-filter]:not(.active):not([class*="bg-white"]):not([class*="bg-[#111113]"]),
+html.theme-light [data-filter-btn]:not(.active):not([class*="bg-white"]):not([class*="bg-[#111113]"]),
+html.theme-light [data-catalog-view]:not([class*="bg-white"]) {
+  color: #4B4B54 !important;
+  background-color: transparent !important;
+}
+
+html.theme-light [data-category-filter]:not(.active):hover,
+html.theme-light [data-condition-filter]:not(.active):hover,
+html.theme-light [data-filter-btn]:not(.active):hover,
+html.theme-light [data-catalog-view]:not([class*="bg-white"]):hover {
+  color: #111113 !important;
+  background-color: #E5E5EA !important;
+}
+
+html.theme-light [data-category-filter].active,
+html.theme-light [data-condition-filter].active,
+html.theme-light [data-category-filter][class*="bg-white"],
+html.theme-light [data-condition-filter][class*="bg-white"],
+html.theme-light [data-catalog-view][class*="bg-white"],
+html.theme-light [data-filter-btn].active,
+html.theme-light button[data-calc-months].bg-white {
+  background-color: #111113 !important;
+  color: #FFFFFF !important;
+  border-color: #111113 !important;
+}
+
+/* 8. ENTRADAS DE FORMULARIO, TEXTAREAS Y SELECTS */
+html.theme-light input,
+html.theme-light select,
+html.theme-light textarea {
+  background-color: #FFFFFF !important;
+  color: #111113 !important;
+  border-color: #D1D1D6 !important;
+}
+
+html.theme-light input::placeholder,
+html.theme-light textarea::placeholder {
+  color: #8E8E93 !important;
+}
+
+html.theme-light input:focus,
+html.theme-light select:focus,
+html.theme-light textarea:focus {
+  border-color: #DA291C !important;
+  box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.15) !important;
+}
+
+/* 9. MODALES INTERACTIVOS (ACCESO VIP; FICHA DE VEHÍCULO EN vehicle-detail.css) */
+html.theme-light #auth-modal > div {
+  background-color: #FFFFFF !important;
+  border-color: #E2E2E7 !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25) !important;
+  color: #111113 !important;
+}
+
+html.theme-light #auth-modal h3 {
+  color: #111113 !important;
+}
+
+html.theme-light #auth-modal p,
+html.theme-light #auth-modal label {
+  color: #3C3C43 !important;
+}
+
+html.theme-light #auth-modal [class*="bg-[#1A1A1E]"] {
+  background-color: #F5F5F7 !important;
+  border-color: #E2E2E7 !important;
+}
+
+html.theme-light #auth-modal-close {
+  color: #4B4B54 !important;
+  background-color: #EFEFF4 !important;
+  border-color: #D1D1D6 !important;
+}
+
+html.theme-light #auth-modal-close:hover {
+  color: #FFFFFF !important;
+  background-color: #DA291C !important;
+  border-color: #DA291C !important;
+}
+
+/* 10. BOTONES DE CAMBIO DE TEMA CLARO / OSCURO */
+.theme-toggle-btn,
+.mobile-theme-toggle-btn {
+  cursor: pointer;
+  user-select: none;
+}
+
+.theme-toggle-btn:active,
+.mobile-theme-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+html.theme-light #theme-toggle,
+html.theme-light .theme-toggle-btn {
+  background-color: #FFFFFF !important;
+  color: #111113 !important;
+  border-color: #D1D1D6 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.theme-light #theme-toggle:hover,
+html.theme-light .theme-toggle-btn:hover {
+  border-color: #DA291C !important;
+  color: #DA291C !important;
+}
+
+html.theme-light #mobile-theme-toggle,
+html.theme-light .mobile-theme-toggle-btn {
+  background-color: #F5F5F7 !important;
+  border-color: #D1D1D6 !important;
+  color: #111113 !important;
+}
+
+/* 11. PIE DE PÁGINA (FOOTER) EN MODO CLARO */
+html.theme-light footer {
+  background-color: #EBEBEF !important;
+  border-top-color: #DCDCE0 !important;
+  color: #4B4B54 !important;
+}
+
+html.theme-light footer p,
+html.theme-light footer span:not([class*="text-[#DA291C]"]):not([class*="text-[#FFC000]"]) {
+  color: #4B4B54 !important;
+}
+
+html.theme-light footer a {
+  color: #4B4B54 !important;
+}
+
+html.theme-light footer a:hover {
+  color: #111113 !important;
+}
+
+html.theme-light footer .social-icon-btn {
+  background-color: #FFFFFF !important;
+  border-color: #D1D1D6 !important;
+  color: #111113 !important;
+}
+
+html.theme-light footer .social-icon-btn:hover {
+  border-color: #DA291C !important;
+  color: #DA291C !important;
+}
+
+html.theme-light footer .font-display {
+  color: #111113 !important;
+}
+
+/* 12. PRESERVAR CONTRASTE EN BOTONES DESTACADOS */
+.btn-rosso,
+.btn-rosso *,
+.btn-rosso span,
+.btn-rosso svg {
+  color: #FFFFFF !important;
+}
+
+html.theme-light .btn-giallo {
+  border-color: #D99B00 !important;
+  color: #946800 !important;
+  background-color: rgba(217, 155, 0, 0.08) !important;
+}
+
+html.theme-light .btn-giallo:hover {
+  background-color: #D99B00 !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-light .btn-hairline {
+  background-color: #FFFFFF !important;
+  border-color: #D1D1D6 !important;
+  color: #111113 !important;
+}
+
+html.theme-light .btn-hairline:hover {
+  background-color: #111113 !important;
+  border-color: #111113 !important;
+  color: #FFFFFF !important;
+}
+
+/* 13. HERO CINEMÁTICO CON VIDEO EN MOVIMIENTO:
+   El video de SUV en movimiento cuenta con scrim oscuro; sus textos permanecen nítidos y luminosos */
+.hero-cinematic-scope,
+.hero-cinematic-scope h1,
+.hero-cinematic-scope p,
+.hero-cinematic-scope span:not(.text-transparent),
+.hero-cinematic-scope strong {
+  color: #FBFBFD !important;
+}
+
+html.theme-light .hero-cinematic-scope [class*="bg-[#111113]"] {
+  background-color: rgba(17, 17, 19, 0.85) !important;
+  color: #FBFBFD !important;
+  border-color: #27272D !important;
+}
+
+html.theme-light .hero-cinematic-scope [class*="bg-[#060607]"] {
+  background-color: rgba(6, 6, 7, 0.82) !important;
+  color: #FBFBFD !important;
+  border-color: rgba(39, 39, 45, 0.6) !important;
+}
+
+html.theme-light .hero-cinematic-scope [class*="text-[#D1D1D6]"],
+html.theme-light .hero-cinematic-scope [class*="text-[#9E9EA7]"] {
+  color: #D1D1D6 !important;
+}
+
+html.theme-light .hero-cinematic-scope button {
+  background-color: #111113 !important;
+  color: #FFFFFF !important;
+  border-color: #27272D !important;
+}
+
+/* 14. PUERTA DE ACCESO A CONTACTO & ANIMACIONES */
+.fade-in {
+  animation: auraFadeIn 0.4s var(--aura-ease) forwards;
+}
+
+@keyframes auraFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.theme-light #contacto-auth-gate {
+  background-color: #FFFFFF !important;
+  border-color: #E2E2E7 !important;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.12) !important;
+}
+
+html.theme-light #contacto-auth-gate h2 {
+  color: #111113 !important;
+}
+
+html.theme-light #contacto-auth-gate p {
+  color: #3C3C43 !important;
+}
+
+html.theme-light #gate-random-access-btn {
+  background-color: #F5F5F7 !important;
+  color: #111113 !important;
+  border-color: #E2E2E7 !important;
+}
+
+html.theme-light #gate-random-access-btn:hover {
+  background-color: #111113 !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   14. MÓDULO DE BÚSQUEDA AUTOMOTRIZ & TIPOS (ESTILO DOMINICANO)
+   Inspirado en portales líderes (SuperCarros / Corotos)
+   ========================================================================== */
+.search-widget-panel {
+  background-color: #111113;
+  border-color: #27272D;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-widget-panel h3 {
+  color: #FFFFFF;
+}
+
+.search-widget-panel label {
+  color: #FBFBFD;
+}
+
+.auto-filter-select {
+  background-color: #1A1A1E;
+  color: #FFFFFF;
+  border-color: #27272D;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239E9EA7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1em;
+  padding-right: 2.2rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auto-filter-select:hover {
+  border-color: #404048;
+}
+
+.auto-filter-select:focus {
+  border-color: #DA291C;
+  outline: none;
+}
+
+.auto-filter-select option {
+  background-color: #1A1A1E;
+  color: #FFFFFF;
+}
+
+.type-filter-btn {
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.type-filter-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(218, 41, 28, 0.3);
+}
+
+.type-filter-btn.is-active {
+  background-color: rgba(218, 41, 28, 0.12);
+  border-color: #DA291C;
+}
+
+.type-filter-btn svg {
+  color: #8E8E93;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.type-filter-btn:hover svg,
+.type-filter-btn.is-active svg {
+  color: #DA291C;
+  transform: scale(1.05);
+}
+
+/* Adaptación para MODO CLARO */
+html.theme-light .search-widget-panel {
+  background-color: #FFFFFF !important;
+  border-color: #E2E2E7 !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.theme-light .search-widget-panel h3 {
+  color: #111113 !important;
+}
+
+html.theme-light .search-widget-panel label {
+  color: #111113 !important;
+}
+
+html.theme-light .search-widget-panel .border-b,
+html.theme-light .search-widget-panel .border-r {
+  border-color: #E2E2E7 !important;
+}
+
+html.theme-light .auto-filter-select {
+  background-color: #FFFFFF !important;
+  color: #111113 !important;
+  border-color: #D1D1D6 !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+html.theme-light .auto-filter-select:hover {
+  border-color: #8E8E93 !important;
+}
+
+html.theme-light .auto-filter-select:focus {
+  border-color: #DA291C !important;
+}
+
+html.theme-light .auto-filter-select option {
+  background-color: #FFFFFF !important;
+  color: #111113 !important;
+}
+
+html.theme-light .type-filter-btn:hover {
+  background-color: #F5F5F7 !important;
+  border-color: rgba(218, 41, 28, 0.4) !important;
+}
+
+html.theme-light .type-filter-btn.is-active {
+  background-color: rgba(218, 41, 28, 0.08) !important;
+  border-color: #DA291C !important;
+}
+
+
+/* 15. ACCESIBILIDAD Y REDUCCIÓN DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+html:where(:not(.theme-light)) [class~="text-[#63636E]"] {
+  color: #9696a1;
+}
+
+html:where(:not(.theme-light)) [class~="text-[#DA291C]"] {
+  color: #f5685f;
+}
+
+html.theme-light [class~="text-[#DA291C]"]:not(.hero-cinematic-scope *) {
+  color: #a32119;
+}
+
+html.theme-light [class~="text-[#FFC000]"]:not(.hero-cinematic-scope *) {
+  color: #795500;
+}
+
+html.theme-light :is([class~="text-[#28CD41]"], .text-green-500):not(.hero-cinematic-scope *) {
+  color: #166534;
+}
+
+html.theme-light .btn-hairline > span {
+  color: inherit !important;
+}

@@ -1,0 +1,11 @@
+.admin-atelier-map {
+  height:clamp(250px,44vw,360px);
+  margin-block:10px;
+  border:1px solid var(--adm-border);
+  border-radius:8px;
+  background:var(--adm-surface-3);
+  z-index:0;
+}
+.admin-atelier-map:focus-visible { outline-offset:-4px; }
+.admin-atelier-map .leaflet-control-attribution { background:#fff; color:#171717; }
+.admin-atelier-map .leaflet-control-attribution a { color:#034b6a; }

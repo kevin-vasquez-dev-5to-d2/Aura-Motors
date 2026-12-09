@@ -1,0 +1,8 @@
+{
+  "name": "Remix Aura Motors — Concesionario de Alto Rendimiento",
+  "description": "Sistema de diseño y especificaciones visuales de alta gama para concesionario de vehículos nuevos y seminuevos certificados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
