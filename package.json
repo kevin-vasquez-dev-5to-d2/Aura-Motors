@@ -18,7 +18,9 @@
     "test:ampliacion": "node scripts/ampliacion-qa.js",
     "test:ateliers": "node scripts/atelier-map-qa.js",
     "build": "npm run lint",
-    "lint": "node scripts/lint-js.mjs"
+    "lint": "node scripts/lint-js.mjs",
+    "build:workers": "node scripts/build-workers-assets.mjs",
+    "dev:workers": "npm run build:workers && node --env-file=workers/local.env node_modules/wrangler/bin/wrangler.js dev --local --ip 127.0.0.1 --port 8787"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
@@ -36,5 +38,8 @@
     "exceljs": {
       "uuid": "11.1.1"
     }
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
   }
 }

@@ -90,3 +90,6 @@ backups/
 !/uploads/vehicles/c2c32610-3922-4824-8c8e-50c9b5151085.jpg
 !/uploads/vehicles/d2fa45f0-5159-47c3-ade3-77a4f5dc7a15.jpg
 !/uploads/vehicles/d8ffe372-9c10-4fc7-85be-bb06309c9196.jpg
+
+# Distribución compilada de Workers
+/.worker-assets/
