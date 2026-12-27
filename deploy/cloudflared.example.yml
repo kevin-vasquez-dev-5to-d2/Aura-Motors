@@ -1,0 +1,7 @@
+# Ejemplo en un servidor con un túnel administrado localmente.
+tunnel: REEMPLAZAR_POR_ID_REAL
+credentials-file: /etc/cloudflared/REEMPLAZAR_POR_ID_REAL.json
+ingress:
+  - hostname: origen-aura.example.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404

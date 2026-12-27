@@ -4,14 +4,17 @@
   "main": "workers/index.mjs",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "send_metrics": false,
+  "vpc_services": [
+    { "binding": "AURA_ORIGIN", "service_id": "01a260bf-db9e-7712-ab73-bc2f47b4c459" }
+  ],
   "assets": {
     "directory": "./.worker-assets",
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": ["/", "/api", "/api/*", "/__worker/health"]
+    "run_worker_first": ["/", "/api", "/api/*", "/uploads/vehicles", "/uploads/vehicles/*", "/__worker/health"]
   }
 }

@@ -11,8 +11,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.join(__dirname, '..', '..');
 
-export const PUBLIC_UPLOADS_DIR = path.join(ROOT_DIR, 'uploads', 'vehicles');
-export const PRIVATE_UPLOADS_DIR = path.join(ROOT_DIR, 'private_uploads');
+export const DATA_ROOT = path.resolve(process.env.AURA_DATA_DIR || ROOT_DIR);
+export const PUBLIC_UPLOADS_DIR = path.join(DATA_ROOT, 'uploads', 'vehicles');
+export const PRIVATE_UPLOADS_DIR = path.join(DATA_ROOT, 'private_uploads');
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MiB decodificado
 
 function detectBinaryImageType(buffer) {

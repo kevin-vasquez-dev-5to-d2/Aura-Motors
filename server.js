@@ -14,20 +14,22 @@ try {
   const server = createApp().listen(port, host, () => {
     console.log('Aura Motors Web Studio · ' + nombre + ' · http://localhost:' + port);
   });
-  const expire = () => void expireDueReservations().catch(error => console.error('Expiración de reservas:', error.code || error.name));
-  const reservationTimer = setInterval(expire, 60000).unref();
-  expire();
-  const inquiryTimer = setInterval(() => {
-    void deliverInquiries();
-    void deliverCustomerMessages();
-  }, 15000).unref();
-  const rewards=()=>void processRewards().catch(error=>console.error('Aura Rewards:',error.code||error.name));
-  const rewardsTimer=setInterval(rewards,60000).unref();
-  rewards();
-  const automate=()=>void processAutomations().catch(error=>console.error('Aura Automations:',error.code||error.name));
-  const automationTimer=setInterval(automate,60000).unref();
-  automate();
-  server.once('close', () => { clearInterval(inquiryTimer); clearInterval(reservationTimer); clearInterval(rewardsTimer); clearInterval(automationTimer); });
+  if (process.env.AURA_BACKGROUND_JOBS !== 'false') {
+    const expire = () => void expireDueReservations().catch(error => console.error('Expiración de reservas:', error.code || error.name));
+    const reservationTimer = setInterval(expire, 60000).unref();
+    expire();
+    const inquiryTimer = setInterval(() => {
+      void deliverInquiries();
+      void deliverCustomerMessages();
+    }, 15000).unref();
+    const rewards=()=>void processRewards().catch(error=>console.error('Aura Rewards:',error.code||error.name));
+    const rewardsTimer=setInterval(rewards,60000).unref();
+    rewards();
+    const automate=()=>void processAutomations().catch(error=>console.error('Aura Automations:',error.code||error.name));
+    const automationTimer=setInterval(automate,60000).unref();
+    automate();
+    server.once('close', () => { clearInterval(inquiryTimer); clearInterval(reservationTimer); clearInterval(rewardsTimer); clearInterval(automationTimer); });
+  }
   server.on('error', async error => {
     console.error('No se pudo iniciar el servidor:', error.code || error.message);
     await closeDbPool();

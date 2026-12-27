@@ -7,8 +7,9 @@ const root = await realpath(fileURLToPath(new URL('..', import.meta.url)));
 const output = path.join(root, '.worker-assets');
 const tracked = execFileSync('git', ['-c', `safe.directory=${root.replaceAll(path.sep, '/')}`, 'ls-files', '-z', '--',
   'index.html', 'admin.html', 'empleado.html', 'mi-aura.html', 'recuperar.html', 'verificar.html',
-  'assets', 'css', 'js', 'pages', 'src/assets', 'public/assets', 'uploads/vehicles'
+  'assets', 'css', 'js', 'pages', 'src/assets', 'public/assets'
 ], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+if (!tracked.includes('css/utilidades.css')) tracked.push('css/utilidades.css');
 
 const publicType = /\.(?:html|css|js|mjs|png|jpe?g|webp|avif|svg|ico|woff2?|mp4|webm|ogg|mp3)$/i;
 const files = tracked

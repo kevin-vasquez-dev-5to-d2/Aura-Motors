@@ -1,5 +1,9 @@
 import express from 'express';
 import path from 'path';
+import { accessSync, constants } from 'node:fs';
+import { configureWorkerOrigin } from './middleware/worker-origin.js';
+import { DATA_ROOT } from './services/uploads.js';
+import { getDbPool } from './db.js';
 import { fileURLToPath } from 'url';
 import { createPostgresRouter } from './postgres/router.js';
 
@@ -10,6 +14,29 @@ const ROOT_DIR = path.join(__dirname, '..');
 export function createApp(api = createPostgresRouter()) {
   const app = express();
   app.disable('x-powered-by');
+
+  const workerOrigin = process.env.AURA_WORKER_ORIGIN === 'true';
+  if (workerOrigin) {
+    if (process.env.NODE_ENV === 'production') {
+      if (!path.isAbsolute(process.env.AURA_DATA_DIR || '')) {
+        throw new Error('Configura un AURA_DATA_DIR persistente y absoluto para el origen Workers.');
+      }
+      accessSync(DATA_ROOT, constants.R_OK | constants.W_OK);
+    }
+    configureWorkerOrigin(app);
+  }
+
+  if (process.env.AURA_TUNNEL === 'true') {
+    const origin = new URL(process.env.APP_URL);
+    if (origin.protocol !== 'https:' || !['127.0.0.1', '::1'].includes(process.env.HOST || '127.0.0.1')) {
+      throw new Error('El túnel requiere APP_URL HTTPS y que Express escuche en loopback.');
+    }
+    app.set('trust proxy', 'loopback');
+    app.use((req, res, next) => {
+      if (req.get('host') !== origin.host || !req.secure) return res.sendStatus(421);
+      next();
+    });
+  }
 
   // Cabeceras de seguridad base para Portal, Employee Workspace, Mi Aura y Admin
   app.use((req, res, next) => {
@@ -76,11 +103,23 @@ export function createApp(api = createPostgresRouter()) {
     next();
   });
 
+  if (workerOrigin) {
+    app.get('/api/_aura/origin-health', async (_req, res) => {
+      try {
+        await getDbPool().query('SELECT 1');
+        res.json({ ok: true });
+      } catch (error) {
+        console.warn('Aura PostgreSQL no disponible:', error.code || error.name);
+        res.status(503).json({ error: 'Base de datos no disponible.' });
+      }
+    });
+  }
+
   // Rutas API reales (Auth RBAC, Inventario, Mi Aura, Aura Studio, Enterprise, CRM, Auditoría)
   app.use('/api', api);
 
   // Archivos públicos subidos desde el panel administrativo (nunca private_uploads)
-  app.use('/uploads', express.static(path.join(ROOT_DIR, 'uploads')));
+  app.use('/uploads', express.static(path.join(DATA_ROOT, 'uploads'), { index: false, dotfiles: 'deny' }));
   app.use('/assets/vendor/leaflet', express.static(path.join(ROOT_DIR, 'node_modules', 'leaflet', 'dist'), { index: false }));
 
   // Servir archivos estáticos públicos (HTML, CSS, JS, imágenes, videos)

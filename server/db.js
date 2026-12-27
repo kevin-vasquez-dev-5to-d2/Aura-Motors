@@ -4,6 +4,7 @@
  */
 import 'dotenv/config';
 import pg from 'pg';
+import { readFileSync } from 'node:fs';
 
 const { Pool } = pg;
 
@@ -18,10 +19,7 @@ function resolvePgParams() {
   const port = Number(process.env.DB_PORT || process.env.PGPORT) || 5432;
   const dbSsl = String(process.env.DB_SSL || '').trim().toLowerCase();
   const pgSslMode = String(process.env.PGSSLMODE || '').trim().toLowerCase();
-  const useSsl = dbSsl === 'true' || pgSslMode === 'require' || pgSslMode === 'verify-full' || pgSslMode === 'no-verify';
-  const rejectUnauthorized = pgSslMode === 'verify-full';
-
-  return { host, port, database, user, password, useSsl, rejectUnauthorized };
+  return { host, port, database, user, password, dbSsl, pgSslMode };
 }
 
 export function isPostgresConfigured() {
@@ -34,28 +32,64 @@ export function getDbPool() {
   if (!isPostgresConfigured()) return null;
   if (pool) return pool;
 
-  const p = resolvePgParams();
-  const config =
-    process.env.DATABASE_URL && process.env.DATABASE_URL.trim()
-      ? {
-          connectionString: process.env.DATABASE_URL.trim(),
-          max: Number(process.env.PGPOOL_MAX) || 10,
-          idleTimeoutMillis: 30000,
-          connectionTimeoutMillis: 8000,
-          ssl: p.useSsl ? { rejectUnauthorized: p.rejectUnauthorized } : false
-        }
-      : {
-          host: p.host,
-          port: p.port,
-          database: p.database,
-          user: p.user,
-          password: p.password, // siempre string, nunca undefined
-          max: Number(process.env.PGPOOL_MAX) || 10,
-          idleTimeoutMillis: 30000,
-          connectionTimeoutMillis: 8000,
-          ssl: p.useSsl ? { rejectUnauthorized: p.rejectUnauthorized } : false
-        };
-
+  const { dbSsl, pgSslMode, ...params } = resolvePgParams();
+  const url = process.env.DATABASE_URL?.trim() ? new URL(process.env.DATABASE_URL.trim()) : null;
+  if (url && !['postgres:', 'postgresql:'].includes(url.protocol)) {
+    throw new Error('DATABASE_URL debe usar el protocolo PostgreSQL.');
+  }
+  const host = (url?.hostname || params.host).toLowerCase();
+  const port = url ? Number(url.port || 5432) : params.port;
+  const sharedPooler = host.endsWith('.pooler.supabase.com');
+  const transactionPooler = sharedPooler && port === 6543;
+  const supabase = sharedPooler || (host.startsWith('db.') && host.endsWith('.supabase.co'));
+  const urlSslMode = url?.searchParams.get('sslmode');
+  if (process.env.AURA_WORKER_ORIGIN === 'true' && process.env.NODE_ENV !== 'test') {
+    const project = process.env.AURA_SUPABASE_PROJECT_REF?.trim() || '';
+    const role = process.env.AURA_SUPABASE_DB_ROLE?.trim() || 'aura_app';
+    const database = url ? decodeURIComponent(url.pathname.slice(1)) : params.database;
+    const user = url ? decodeURIComponent(url.username) : params.user;
+    const direct = host === `db.${project}.supabase.co` && user === role && port === 5432;
+    const pooled = sharedPooler && user === role + '.' + project && (port === 5432 || transactionPooler);
+    if (!/^[a-z0-9]{20}$/.test(project) || !/^[a-z][a-z0-9_]{2,40}$/.test(role) || role === 'postgres'
+        || (!direct && !pooled) || database !== 'postgres'
+        || process.env.AURA_DB_EXPECTED_NAME?.trim() !== 'postgres'
+        || (urlSslMode || pgSslMode) !== 'verify-full'
+        || (url && [...url.searchParams.keys()].some(key => key !== 'sslmode' && key !== 'application_name'))) {
+      throw new Error('El origen Workers exige la base postgres del proyecto Supabase esperado, el rol de aplicación y TLS verificado.');
+    }
+  }
+  if (pgSslMode === 'no-verify' || urlSslMode === 'no-verify' || (supabase && urlSslMode === 'disable')) {
+    throw new Error('Aura Motors requiere validar el certificado TLS de PostgreSQL.');
+  }
+  if (url && [...url.searchParams.keys()].some(key => /^(?:ssl(?!mode$)|host(?:addr)?)$/i.test(key) ||
+      /^ssl(?:cert|key|rootcert|negotiation)$/i.test(key))) {
+    throw new Error('Configura TLS con PGSSLMODE y el nombre de servidor en DATABASE_URL.');
+  }
+  const sslMode = urlSslMode || pgSslMode;
+  url?.searchParams.delete('sslmode');
+  const useSsl = supabase || (sslMode !== 'disable' &&
+    (dbSsl === 'true' || ['require', 'verify-ca', 'verify-full'].includes(sslMode)));
+  const maximum = Number(process.env.PGPOOL_MAX || (supabase ? 3 : 10));
+  if (!Number.isInteger(maximum) || maximum < 1 || maximum > 30) throw new Error('PGPOOL_MAX debe estar entre 1 y 30.');
+  const caFile = process.env.PGSSLROOTCERT?.trim();
+  const config = {
+    ...(url ? { connectionString: url.href } : params),
+    max: maximum,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 8000,
+    ssl: useSsl ? { rejectUnauthorized: true, ...(caFile ? { ca: readFileSync(caFile, 'utf8') } : {}) } : false,
+    ...(supabase ? { onConnect: async client => {
+      if (!transactionPooler) {
+        await client.query('SET search_path TO public, extensions');
+        return;
+      }
+      // Supavisor puede cambiar la conexión física entre transacciones.
+      const { rows: [row] } = await client.query("SELECT current_schemas(false) = ARRAY['public', 'extensions']::name[] AS ready");
+      if (!row.ready) {
+        throw new Error('El rol de Supabase debe usar public, extensions como search_path por defecto.');
+      }
+    } } : {})
+  };
   pool = new Pool(config);
   pool.on('error', (err) => {
     console.error('Error inesperado en el pool PostgreSQL:', err.message);

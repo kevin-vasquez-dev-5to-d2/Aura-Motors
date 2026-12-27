@@ -9,7 +9,8 @@ export async function inspectExistingSchema({ current = false } = {}) {
     const { rows: [identity] } = await db.query(
       "SELECT current_database() AS nombre, current_setting('server_version') AS version"
     );
-    if (identity.nombre !== 'AuraMotorsDB') throw new Error('Se esperaba la base AuraMotorsDB.');
+    const expected = process.env.AURA_DB_EXPECTED_NAME?.trim() || 'AuraMotorsDB';
+    if (identity.nombre !== expected) throw new Error('La base PostgreSQL no coincide con AURA_DB_EXPECTED_NAME.');
     const { rows: migrations } = await db.query('SELECT version FROM aura_migraciones ORDER BY version');
     const applied = new Set(migrations.map(({ version }) => version.split('-')[0]));
     for (let number = 2; number <= (current ? 42 : 30); number++) {

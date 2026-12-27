@@ -1,13 +1,4 @@
-import express from 'express';
-import { httpServerHandler } from 'cloudflare:node';
-
-const probe = express();
-probe.disable('x-powered-by');
-probe.get('/__worker/health', (_req, res) => {
-  res.set('Cache-Control', 'no-store').json({ ok: true, express: true, profile: 'workers-pilot' });
-});
-probe.listen(8080);
-const expressHandler = httpServerHandler({ port: 8080 });
+import { forwardOrigin, healthPath } from './origin.mjs';
 
 const aliases = new Map([
   ['/admin', '/admin.html'],
@@ -26,18 +17,17 @@ const aliases = new Map([
 ]);
 
 export default {
-  fetch(request, env, ctx) {
+  fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/__worker/health') {
-      return expressHandler.fetch(request, env, ctx);
+    const pathname = url.pathname.toLowerCase();
+    if (pathname === '/__worker/health') {
+      if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+      return forwardOrigin(request, env, url, { health: true });
     }
-
-    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
-      return Response.json({ error: 'El backend de Aura Motors no está conectado a este piloto de Workers.' }, {
-        status: 503,
-        headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
-      });
+    if (pathname === healthPath || pathname.startsWith(healthPath + '/')) return new Response(null, { status: 404 });
+    if (/^\/(?:api|uploads\/vehicles)(?:\/|$)/.test(pathname)) {
+      return forwardOrigin(request, env, url);
     }
 
     const alias = aliases.get(url.pathname.toLowerCase().replace(/\/$/, ''));

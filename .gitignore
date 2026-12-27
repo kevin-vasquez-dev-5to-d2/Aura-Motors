@@ -93,3 +93,7 @@ backups/
 
 # Distribución compilada de Workers
 /.worker-assets/
+
+# Secretos generados para el servidor Express
+origin.env
+worker-secrets-pc.json
