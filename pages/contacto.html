@@ -2,40 +2,15 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>Contacto & Citas Privadas — Aura Motors</title>
   <meta name="description" content="Póngase en contacto con un asesor privado de Aura Motors o reserve un test drive en Santo Domingo.">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            aura: {
-              void: '#060607',
-              base: '#111113',
-              elevated: '#1A1A1E',
-              hairline: '#27272D',
-              red: '#DA291C',
-              'red-hover': '#EA3A2D',
-              yellow: '#FFC000'
-            }
-          },
-          fontFamily: {
-            display: ['Rajdhani', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
   <!-- Estilos modulares organizados por responsabilidad -->
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/components/navbar.css">
@@ -62,13 +37,14 @@
     })();
   </script>
   <link rel="stylesheet" href="/css/components/formularios.css">
+  <link rel="stylesheet" href="/css/utilidades.css">
 </head>
 <body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
 
   <!-- Header -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav border-b border-[#27272D]">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+      <a data-aura-brand href="../index.html" class="flex items-center gap-3 group shrink-0">
         <div class="w-8 h-8 border border-white/30 flex items-center justify-center bg-black/60 group-hover:border-[#DA291C] transition-colors">
           <span class="font-display font-bold text-white text-base tracking-wider group-hover:text-[#DA291C] transition-colors">A</span>
         </div>
@@ -103,7 +79,7 @@
           <span>+1 (809) 555-2872</span>
         </a>
 
-        <button id="mobile-menu-button" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
+        <button id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden p-2 text-white">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
         </button>
       </div>

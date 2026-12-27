@@ -8,7 +8,6 @@
   const STATE = {
     vehicles: [],
     settings: { referenceInterestRate: 8.9, defaultDownPaymentPct: 20 },
-    userPausedVideo: false,
     activeScrollyIndex: 0,
     hydrated: false
   };
@@ -40,79 +39,87 @@
 
     if (!video) return;
 
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const lowBandwidth = Boolean(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
-    const useMobileStream = window.innerWidth < 768 || lowBandwidth;
-    const preferredSrc = useMobileStream ? 'assets/videos/hero-atelier-720.mp4' : 'assets/videos/hero-atelier-1080.mp4';
-
-    const sourceEl = video.querySelector('source');
-    if (sourceEl && !sourceEl.getAttribute('src')?.includes(preferredSrc)) {
-      sourceEl.setAttribute('src', preferredSrc);
-      video.load();
-      if (!prefersReducedMotion()) {
-        video.play().catch(() => {});
-      }
-    }
+    const connection = navigator.connection;
+    const useMobileStream = matchMedia('(max-width: 767px)').matches || connection?.saveData ||
+      ['2g', 'slow-2g'].includes(connection?.effectiveType);
+    const preferredSrc = useMobileStream ? video.dataset.srcMobile : video.dataset.srcDesktop;
+    let userWantsPlayback;
+    let visible = true;
+    let dialogOpen = document.body.classList.contains('aura-dialog-open');
 
     const iconPlay = document.getElementById('icon-play');
     const iconPause = document.getElementById('icon-pause');
     const syncVideoIcons = () => {
       if (iconPlay) iconPlay.classList.toggle('hidden', !video.paused);
       if (iconPause) iconPause.classList.toggle('hidden', video.paused);
+      playPauseBtn?.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
+    };
+    const syncPlayback = () => {
+      const play = userWantsPlayback ?? (!prefersReducedMotion() && !connection?.saveData);
+      if (!play || !visible || dialogOpen || document.hidden) {
+        if (!video.paused) video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = preferredSrc;
+      if (video.paused) video.play().catch(() => {});
     };
     video.addEventListener('play', syncVideoIcons);
     video.addEventListener('pause', syncVideoIcons);
-
-    if (playPauseBtn) {
-      playPauseBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          STATE.userPausedVideo = video.paused;
-          syncVideoIcons();
-        }, 0);
-      });
-    }
+    syncVideoIcons();
+    playPauseBtn?.addEventListener('click', () => {
+      userWantsPlayback = video.paused;
+      syncPlayback();
+    });
+    document.getElementById('hero-mute')?.addEventListener('click', event => {
+      video.muted = !video.muted;
+      document.getElementById('icon-sound-on')?.classList.toggle('hidden', video.muted);
+      document.getElementById('icon-sound-off')?.classList.toggle('hidden', !video.muted);
+      event.currentTarget.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar video');
+    });
+    document.addEventListener('aura:dialog-opening', () => { dialogOpen = true; syncPlayback(); });
+    document.addEventListener('aura:dialog-closed', () => { dialogOpen = false; syncPlayback(); });
+    document.addEventListener('visibilitychange', syncPlayback);
 
     if ('IntersectionObserver' in window && heroSection) {
-      const visObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (prefersReducedMotion() || STATE.userPausedVideo) return;
-          if (entry.isIntersecting) {
-            if (video.paused) video.play().catch(() => {});
-          } else if (!video.paused) {
-            video.pause();
-          }
-        });
+      const visObserver = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncPlayback();
       }, { threshold: 0.05 });
       visObserver.observe(heroSection);
-    }
+    } else syncPlayback();
   }
 
   /* ========================================================================
      2. COREOGRAFÍA SCROLLTRIGGER (GSAP 3 + FALLBACK LIMPIO)
      ======================================================================== */
   function initHomepageChoreography() {
-    if (prefersReducedMotion()) return;
-    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
-
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Parallax sutil del cierre cinematográfico
     const closingBg = document.querySelector('.home-closing-bg');
     const closingSection = document.querySelector('.home-closing');
-    if (closingBg && closingSection) {
-      gsap.fromTo(closingBg, { yPercent: -5 }, {
-        yPercent: 5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: closingSection,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true
+    if (!closingBg || !closingSection || prefersReducedMotion() ||
+        !matchMedia('(hover: hover) and (pointer: fine)').matches || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      try {
+        for (const file of ['gsap.min.js', 'ScrollTrigger.min.js']) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/' + file;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
         }
-      });
-    }
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        window.gsap.fromTo(closingBg, { yPercent: -5 }, {
+          yPercent: 5,
+          ease: 'none',
+          scrollTrigger: { trigger: closingSection, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      } catch {}
+    }, { rootMargin: '400px' });
+    observer.observe(closingSection);
   }
 
   /* ========================================================================
@@ -613,25 +620,6 @@
     activateScrollyStep(STATE.activeScrollyIndex);
   }
 
-  async function ensureHydration() {
-    if (window.AURA_PUBLIC_DATA?.vehicles?.length) {
-      applyLivePayload(window.AURA_PUBLIC_DATA);
-      return;
-    }
-
-    try {
-      const res = await fetch('/api/public/vehicles', { credentials: 'same-origin' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data?.vehicles?.length) {
-        if (window.AuraVehicleUI?.setVehicles && !window.AURA_PUBLIC_VEHICLES?.length) {
-          window.AuraVehicleUI.setVehicles(data.vehicles);
-        }
-        applyLivePayload(data);
-      }
-    } catch {}
-  }
-
   window.addEventListener('aura:public-vehicles-loaded', (e) => {
     if (e.detail) applyLivePayload(e.detail);
   });
@@ -640,6 +628,6 @@
     initHeroVideoController();
     initScrollytelling();
     initHomepageChoreography();
-    ensureHydration();
+    if (window.AURA_PUBLIC_DATA) applyLivePayload(window.AURA_PUBLIC_DATA);
   });
 })();

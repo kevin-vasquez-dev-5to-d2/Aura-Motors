@@ -16,7 +16,34 @@
 .aura-form-hint { color: #a7a7b0; }
 .aura-form-password-rules { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 .aura-form-password-rules [data-complete="true"] { color: #79dba1; }
-.aura-form-dialog { max-block-size: calc(100dvh - 2rem); overflow-y: auto; }
+.aura-form-dialog {
+  max-block-size: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#auth-modal, #auth-change-pwd-modal {
+  inline-size: 100dvw;
+  block-size: 100dvh;
+}
+
+@media (max-width: 639px) {
+  #auth-modal, #auth-change-pwd-modal {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #auth-modal .aura-form-dialog { padding: 1rem; }
+  #auth-modal .aura-form-dialog > * + * { margin-top: .75rem; }
+  #auth-modal #auth-modal-close {
+    inset: .75rem .75rem auto auto;
+    min-inline-size: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .aura-form-dialog :is(input, select, textarea), [data-aura-rule] { font-size: 16px; }
+  .aura-form-dialog :is(button, input:not([type="checkbox"])) { min-height: 44px; }
+  .aura-form-dialog button { touch-action: manipulation; }
+}
 
 html.theme-light .aura-form-error { color: #a3241c; }
 html.theme-light .aura-form-hint { color: #55555f; }

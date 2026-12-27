@@ -263,6 +263,9 @@ window.AuraEmployee = window.AuraEmployee || {};
     }
     ns.state.pollTimer = setInterval(() => {
       refreshSidebarCounters();
+      if (!ns.state.sse || ns.state.sse.readyState !== EventSource.OPEN) {
+        api('/api/empleado/notifications', { silent403: true }).then(applyNotificationSnapshot).catch(() => {});
+      }
     }, 45000);
   }
 

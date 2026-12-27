@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>Aura Motors — Concesionario de Alto Rendimiento en República Dominicana</title>
   <meta name="description" content="Concesionario integral en República Dominicana. Especialistas en SUVs 4x4, pickups, berlinas ejecutivas, deportivos e inventario certificado en RD$.">
   <meta property="og:title" content="Aura Motors — Concesionario de Alto Rendimiento">
@@ -11,37 +11,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            aura: {
-              void: '#060607',
-              base: '#111113',
-              elevated: '#1A1A1E',
-              hover: '#24242A',
-              hairline: '#27272D',
-              focus: '#404048',
-              red: '#DA291C',
-              'red-hover': '#EA3A2D',
-              yellow: '#FFC000',
-              'yellow-hover': '#FFD033'
-            }
-          },
-          fontFamily: {
-            display: ['Rajdhani', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
 
   <!-- Estilos modulares -->
   <link rel="stylesheet" href="css/global.css">
@@ -70,6 +42,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/css/components/formularios.css">
+  <link rel="stylesheet" href="/css/utilidades.css">
 </head>
 <body class="bg-[#060607] text-[#FBFBFD] selection:bg-[#DA291C] selection:text-white">
 
@@ -82,7 +55,7 @@
       <!-- Navegación izquierda de escritorio (desaparece arriba sobre el video, aparece al deslizar) -->
       <div class="hidden xl:flex flex-1 items-center justify-start min-w-0">
         <nav class="header-nav-reveal flex items-center gap-4 text-[11px] font-mono-tech tracking-wider uppercase whitespace-nowrap" aria-label="Navegación principal">
-          <a href="index.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Inicio</a>
+          <a data-aura-brand href="index.html" class="active text-white font-semibold transition-colors whitespace-nowrap shrink-0" aria-current="page">Inicio</a>
           <a href="pages/vehiculos.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Catálogo</a>
           <a href="pages/studio.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Studio</a>
           <a href="pages/comparador.html" class="text-[#9E9EA7] hover:text-white transition-colors whitespace-nowrap shrink-0">Comparador</a>
@@ -167,7 +140,7 @@
          El video de la Toyota Land Cruiser Prado en tercera persona en movimiento
          se despliega con altura controlada para brindar protagonismo visual sin saturar.
          ========================================================================= -->
-    <section id="hero-section" class="relative w-full h-[48vh] min-h-[350px] max-h-[480px] overflow-hidden flex flex-col justify-between hero-cinematic-scope">
+    <section id="hero-section" class="relative w-full h-[48svh] min-h-[350px] max-h-[480px] overflow-hidden flex flex-col justify-between hero-cinematic-scope">
       <h1 class="sr-only">Aura Motors — Concesionario de Alto Rendimiento en República Dominicana</h1>
 
       <!-- Contenedor del Video Cinemático -->
@@ -175,17 +148,15 @@
         <video
           id="hero-video"
           class="hero-video"
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
+          data-src-mobile="/assets/videos/hero-atelier-720.mp4"
+          data-src-desktop="/assets/videos/hero-atelier-1080.mp4"
           poster="assets/images/hero-poster.jpg"
           aria-hidden="true"
-        >
-          <source src="assets/videos/hero-atelier-1080.mp4" type="video/mp4">
-          <source src="assets/videos/hero-concesionario.mp4" type="video/mp4">
-        </video>
+        ></video>
 
         <!-- Scrim refinado para máxima pureza visual -->
         <div class="hero-scrim opacity-60"></div>
@@ -203,9 +174,9 @@
 
         <!-- Botones discretos de audio y reproducción -->
         <div class="flex items-center gap-2">
-          <button id="hero-play-pause" aria-label="Pausar video" class="p-2 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 transition-colors shadow-lg" title="Pausar o reproducir video">
+          <button id="hero-play-pause" aria-label="Reproducir video" class="p-2 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 transition-colors shadow-lg" title="Pausar o reproducir video">
             <svg id="icon-pause" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <svg id="icon-play" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg id="icon-play" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </button>
 
           <button id="hero-mute" aria-label="Activar sonido" class="p-2 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 transition-colors shadow-lg" title="Silenciar o activar sonido">
@@ -818,8 +789,6 @@
   </footer>
 
   <!-- GSAP & ScrollTrigger para coreografía editorial fluida -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
   <!-- Scripts Vanilla JavaScript -->
   <script src="/js/formularios.js"></script>

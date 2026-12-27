@@ -17,9 +17,10 @@
     "test:reservation-advisors": "node scripts/reservation-advisors-qa.js",
     "test:ampliacion": "node scripts/ampliacion-qa.js",
     "test:ateliers": "node scripts/atelier-map-qa.js",
-    "build": "npm run lint",
+    "build": "npm run css:build && npm run lint",
+    "css:build": "tailwindcss -i scripts/tailwind.css -o css/utilidades.css --minify",
     "lint": "node scripts/lint-js.mjs",
-    "build:workers": "node scripts/build-workers-assets.mjs",
+    "build:workers": "npm run css:build && node scripts/build-workers-assets.mjs",
     "dev:workers": "npm run build:workers && node --env-file=workers/local.env node_modules/wrangler/bin/wrangler.js dev --local --ip 127.0.0.1 --port 8787"
   },
   "dependencies": {
@@ -36,10 +37,12 @@
   },
   "overrides": {
     "exceljs": {
-      "uuid": "11.1.1"
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5"
     }
   },
   "devDependencies": {
+    "tailwindcss": "3.4.17",
     "wrangler": "4.172.1"
   }
 }

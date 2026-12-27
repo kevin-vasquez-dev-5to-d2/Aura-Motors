@@ -2,32 +2,15 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>Mi Aura — Concierge Digital | Aura Motors</title>
   <meta name="description" content="Portal privado del cliente Aura Motors: garaje, favoritos, citas, cotizaciones, financiamiento, tasación Trade-In, seguimiento en 10 etapas y mensajería directa.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            aura: { void: '#060607', base: '#111113', elevated: '#1A1A1E', hairline: '#27272D', red: '#DA291C', yellow: '#FFC000' }
-          },
-          fontFamily: {
-            display: ['Rajdhani', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
 
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -51,6 +34,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/css/components/formularios.css">
+  <link rel="stylesheet" href="/css/utilidades.css">
 </head>
 <body class="miaura-body selection:bg-[#DA291C] selection:text-white min-h-screen">
 

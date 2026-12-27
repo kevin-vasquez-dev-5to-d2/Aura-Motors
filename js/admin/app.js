@@ -12,7 +12,6 @@ window.AuraAdmin = window.AuraAdmin || {};
     formatDateTime,
     renderLoadingSkeleton,
     saveSessionToken,
-    getSessionToken,
     clearSessionToken
   } = ns.utils;
 
@@ -392,13 +391,8 @@ window.AuraAdmin = window.AuraAdmin || {};
     stopNotificationStream();
     if (!ns.state.user) return;
 
-    const token = typeof getSessionToken === 'function' ? getSessionToken() : '';
-    const streamUrl = token
-      ? `/api/admin/notifications/stream?token=${encodeURIComponent(token)}`
-      : '/api/admin/notifications/stream';
-
     if (typeof EventSource === 'function') {
-      const es = new EventSource(streamUrl, { withCredentials: true });
+      const es = new EventSource('/api/admin/notifications/stream', { withCredentials: true });
       notifState.eventSource = es;
 
       es.onopen = () => {

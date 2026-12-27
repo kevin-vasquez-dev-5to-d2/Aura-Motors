@@ -3,49 +3,26 @@
  * Controla el navbar dinámico con efecto blur al scroll y el drawer móvil accesible.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  initNavbarScroll();
-  initMobileMenu();
-});
-
 function initNavbarScroll() {
   const header = document.getElementById('main-header');
   if (!header) return;
 
-  const hasHeroVideo = !!document.getElementById('hero-video');
-  const hasEditorialHero = !!document.querySelector('.nosotros-hero');
-
-  const handleScroll = () => {
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const threshold = 40;
-
-    if (hasHeroVideo) {
-      if (scrollY > threshold) {
-        header.classList.remove('header-video-top');
-        header.classList.add('liquid-glass-header', 'glass-nav');
-      } else {
-        header.classList.add('header-video-top');
-        header.classList.remove('liquid-glass-header', 'glass-nav');
-      }
-    } else if (hasEditorialHero) {
-      if (scrollY > threshold) {
-        header.classList.remove('header-editorial-top');
-        header.classList.add('liquid-glass-header', 'glass-nav');
-      } else {
-        header.classList.add('header-editorial-top');
-        header.classList.remove('liquid-glass-header', 'glass-nav');
-      }
-    } else {
-      header.classList.remove('header-video-top', 'header-editorial-top');
-      header.classList.add('liquid-glass-header', 'glass-nav');
-    }
+  const heroClass = document.getElementById('hero-video') ? 'header-video-top' :
+    document.querySelector('.nosotros-hero') ? 'header-editorial-top' : null;
+  const button = document.getElementById('mobile-menu-button');
+  const updateHeader = () => {
+    const glass = !heroClass || window.scrollY > 40 || button?.getAttribute('aria-expanded') === 'true';
+    if (heroClass) header.classList.toggle(heroClass, !glass);
+    header.classList.toggle('liquid-glass-header', glass);
+    header.classList.toggle('glass-nav', glass);
   };
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll(); // Check initial scroll position
+  if (heroClass) window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+  return updateHeader;
 }
 
-function initMobileMenu() {
+function initMobileMenu(updateHeader) {
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
   const closeButton = document.getElementById('mobile-menu-close');
@@ -57,29 +34,19 @@ function initMobileMenu() {
     document.body.classList.add('overflow-hidden');
     menuButton.setAttribute('aria-expanded', 'true');
     mobileMenu.setAttribute('aria-hidden', 'false');
-    const header = document.getElementById('main-header');
-    if (header) {
-      header.classList.remove('header-video-top', 'header-editorial-top');
-      header.classList.add('liquid-glass-header', 'glass-nav');
-    }
+    updateHeader?.();
+    closeButton?.focus({ preventScroll: true });
   };
 
   const closeMenu = () => {
+    if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+    const returnFocus = mobileMenu.contains(document.activeElement);
     mobileMenu.classList.add('hidden');
     document.body.classList.remove('overflow-hidden');
     menuButton.setAttribute('aria-expanded', 'false');
     mobileMenu.setAttribute('aria-hidden', 'true');
-    const header = document.getElementById('main-header');
-    const hasHeroVideo = !!document.getElementById('hero-video');
-    const hasEditorialHero = !!document.querySelector('.nosotros-hero');
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    if (header && hasHeroVideo && scrollY <= 40) {
-      header.classList.add('header-video-top');
-      header.classList.remove('liquid-glass-header', 'glass-nav');
-    } else if (header && hasEditorialHero && scrollY <= 40) {
-      header.classList.add('header-editorial-top');
-      header.classList.remove('liquid-glass-header', 'glass-nav');
-    }
+    updateHeader?.();
+    if (returnFocus) menuButton.focus({ preventScroll: true });
   };
 
   menuButton.addEventListener('click', () => {
@@ -95,11 +62,10 @@ function initMobileMenu() {
     closeButton.addEventListener('click', closeMenu);
   }
 
-  if (document.getElementById('hero-video')) {
-    window.matchMedia('(min-width: 1280px)').addEventListener('change', ({ matches }) => {
-      if (matches && menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
-    });
-  }
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', ({ matches }) => {
+    if (matches) closeMenu();
+  });
+  document.addEventListener('aura:dialog-opening', closeMenu);
 
   // Close when clicking any nav link in mobile menu
   const menuLinks = mobileMenu.querySelectorAll('a');
@@ -114,3 +80,5 @@ function initMobileMenu() {
     }
   });
 }
+
+initMobileMenu(initNavbarScroll());

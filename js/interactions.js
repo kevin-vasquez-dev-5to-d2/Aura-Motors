@@ -1,72 +1,14 @@
 /**
- * AURA MOTORS — INTERACCIONES VANILLA, CONTROL DE VIDEO Y MODALES
- * Maneja la reproducción del video Hero, modales de vehículos con registro real de vistas,
+ * AURA MOTORS — INTERACCIONES VANILLA Y MODALES
+ * Maneja modales de vehículos con registro real de vistas,
  * simulador de cuotas en RD$ conectado al backend y formulario de contacto real.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initHeroVideo();
   initVehicleModal();
   initCatalogFilters();
   initContactForm();
 });
-
-/* ==========================================================================
-   1. CONTROL DEL VIDEO HERO CINEMATOGRÁFICO DE SUV / 4X4 EN MOVIMIENTO
-   ========================================================================== */
-function initHeroVideo() {
-  if (document.getElementById('home-video-toggle')) return;
-  const video = document.getElementById('hero-video');
-  const playPauseBtn = document.getElementById('hero-play-pause');
-  const muteBtn = document.getElementById('hero-mute');
-  const playIcon = document.getElementById('icon-play');
-  const pauseIcon = document.getElementById('icon-pause');
-  const soundOnIcon = document.getElementById('icon-sound-on');
-  const soundOffIcon = document.getElementById('icon-sound-off');
-
-  if (!video) return;
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    video.pause();
-    if (playIcon && pauseIcon) {
-      playIcon.classList.remove('hidden');
-      pauseIcon.classList.add('hidden');
-    }
-  }
-
-  if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', () => {
-      if (video.paused) {
-        video.play().then(() => {
-          if (playIcon) playIcon.classList.add('hidden');
-          if (pauseIcon) pauseIcon.classList.remove('hidden');
-          playPauseBtn.setAttribute('aria-label', 'Pausar video');
-        }).catch(() => {});
-      } else {
-        video.pause();
-        if (playIcon) playIcon.classList.remove('hidden');
-        if (pauseIcon) pauseIcon.classList.add('hidden');
-        playPauseBtn.setAttribute('aria-label', 'Reproducir video');
-      }
-    });
-  }
-
-  if (muteBtn) {
-    muteBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      if (video.muted) {
-        if (soundOnIcon) soundOnIcon.classList.add('hidden');
-        if (soundOffIcon) soundOffIcon.classList.remove('hidden');
-        muteBtn.setAttribute('aria-label', 'Activar sonido');
-      } else {
-        if (soundOnIcon) soundOnIcon.classList.remove('hidden');
-        if (soundOffIcon) soundOffIcon.classList.add('hidden');
-        muteBtn.setAttribute('aria-label', 'Silenciar video');
-      }
-    });
-  }
-}
 
 /* ==========================================================================
    2. MODAL INTERACTIVO DE FICHA TÉCNICA Y CALCULADORA EN RD$

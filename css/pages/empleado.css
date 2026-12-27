@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  --aura-display-font: 'Plus Jakarta Sans', 'Public Sans', sans-serif;
+  --aura-body-font: 'Public Sans', sans-serif;
   --emp-bg: #090A0D;
   --emp-surface: #111216;
   --emp-sidebar: #0D0E12;

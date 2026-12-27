@@ -16,6 +16,84 @@
   z-index: 50;
 }
 
+.aura-account > summary { list-style: none; cursor: pointer; }
+.aura-account > summary::-webkit-details-marker { display: none; }
+
+@media (max-width: 1279px) {
+  #main-header > :first-child {
+    padding-inline: clamp(.75rem, 3vw, 1.5rem);
+    gap: .5rem;
+  }
+
+  #main-header > :first-child > nav { display: none; }
+  #main-header [data-aura-brand] { min-width: 0; flex-shrink: 1; }
+  #main-header [data-aura-brand] > :first-child { flex-shrink: 0; }
+  #main-header [data-aura-brand] > div:last-child { min-width: 0; }
+  #main-header [data-aura-brand] > div:last-child > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #main-header #mobile-menu-button { display: grid; place-items: center; }
+  #main-header #mobile-menu:not(.hidden) { display: block; }
+  #main-header #mobile-menu {
+    max-height: calc(100dvh - 4.75rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #main-header #mobile-menu :is(a, button) { min-height: 44px; }
+  #main-header #mobile-menu a { display: flex; align-items: center; }
+  #main-header.header-video-top > :first-child .header-actions-reveal {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+  html.theme-light #main-header.header-video-top :is(.auth-open-btn, #mobile-menu-button) {
+    color: #fff !important;
+  }
+}
+
+@media (max-width: 639px) {
+  #main-header .auth-user-container { flex-shrink: 0; }
+  #main-header :is(.auth-open-btn, .aura-account > summary, #theme-toggle, #mobile-menu-button) {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  #main-header :is(.auth-open-btn, .aura-account > summary) { justify-content: center; }
+  #main-header .aura-account > summary { width: 44px; padding: 0; }
+  #main-header .aura-account > summary > :not(.aura-account-initial) { display: none; }
+  #main-header .aura-account-panel {
+    inset-inline-end: -5.5rem;
+    width: min(16rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+  }
+  #main-header .aura-account-panel :is(a, button) { min-height: 44px; }
+  #main-header [data-aura-brand] { gap: .375rem; }
+  #main-header [data-aura-brand] > div:last-child > span:first-child {
+    font-size: clamp(.875rem, 4vw, 1.125rem);
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 419px) {
+  #main-header .auth-open-btn { width: 44px; padding: 0; }
+  #main-header .auth-open-btn > span { display: none; }
+  #main-header [data-aura-brand] > div:last-child > span:nth-child(2) { display: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #main-header.liquid-glass-header:not(.header-video-top):not(.header-editorial-top) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #111113 !important;
+  }
+  html.theme-light #main-header.liquid-glass-header:not(.header-video-top):not(.header-editorial-top) {
+    background: #fff !important;
+  }
+}
+
 /* ==========================================================================
    ESTADO EN CABECERA DE VIDEO (INDEX.HTML ARRIBA)
    Oculta los links de navegación laterales y controles, dejando visible
