@@ -5,6 +5,7 @@
   let cachedUser = null;
   let memToken = '';
   let pendingActionCallback = null;
+  let sessionRevision = 0;
 
   function getAdminPanelUrl() {
     return window.location.pathname.includes('/pages/') ? '../admin.html' : 'admin.html';
@@ -16,10 +17,6 @@
 
   function getMiAuraPortalUrl() {
     return window.location.pathname.includes('/pages/') ? '../mi-aura.html' : 'mi-aura.html';
-  }
-
-  function getVerifyPageUrl() {
-    return window.location.pathname.includes('/pages/') ? '../verificar.html' : 'verificar.html';
   }
 
   function getResetPageUrl() {
@@ -54,6 +51,8 @@
   const dialogState = new WeakMap();
   function showDialog(modal) {
     if (!modal.classList.contains('hidden')) return;
+    document.body.classList.add('aura-dialog-open');
+    document.dispatchEvent(new Event('aura:dialog-opening'));
     dialogState.set(modal, { trigger: document.activeElement, overflow: document.body.style.overflow });
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -63,10 +62,12 @@
   function hideDialog(modal) {
     if (modal.classList.contains('hidden')) return;
     modal.classList.add('hidden');
+    document.body.classList.remove('aura-dialog-open');
     const state = dialogState.get(modal);
     document.body.style.overflow = state?.overflow || '';
     if (state?.trigger?.isConnected) state.trigger.focus({ preventScroll: true });
     dialogState.delete(modal);
+    document.dispatchEvent(new Event('aura:dialog-closed'));
   }
 
   function bindDialogKeyboard(modal, close) {
@@ -113,8 +114,10 @@
   }
 
   function setCurrentUser(user) {
+    sessionRevision++;
+    const render = Boolean(cachedUser || user);
     cachedUser = user || null;
-    updateAuthUI();
+    if (render) updateAuthUI();
     try {
       window.dispatchEvent(new CustomEvent('aura:auth-changed', { detail: { user: cachedUser } }));
     } catch {}
@@ -141,17 +144,15 @@
   }
 
   async function refreshSession() {
+    const revision = sessionRevision;
     try {
       const res = await fetch('/api/auth/me', {
         credentials: 'same-origin',
         headers: getAuthHeaders()
       });
-      if (!res.ok) {
-        setCurrentUser(null);
-        return null;
-      }
-      const data = await res.json();
-      if (!data.authenticated) {
+      const data = res.ok ? await res.json() : null;
+      if (revision !== sessionRevision) return cachedUser;
+      if (!data?.authenticated) {
         clearSessionToken();
         setCurrentUser(null);
         return null;
@@ -159,8 +160,8 @@
       setCurrentUser(data.user);
       return cachedUser;
     } catch {
-      setCurrentUser(null);
-      return null;
+      if (revision === sessionRevision) setCurrentUser(null);
+      return cachedUser;
     }
   }
 
@@ -194,19 +195,13 @@
       body: JSON.stringify({ name, email, phone, password, referral })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'No se pudo crear la cuenta.');
-    try { sessionStorage.removeItem('aura_referral'); referral=null; } catch {}
-    if (data.pendingVerification && !data.authenticated) {
-      const err = new Error(data.message || 'Esta cuenta ya tiene un registro pendiente de verificación.');
-      err.isPendingVerification = true;
-      throw err;
+    if (!res.ok || !data.authenticated || !data.user) {
+      throw new Error(data.error || data.message || 'No se pudo crear la cuenta.');
     }
+    try { sessionStorage.removeItem('aura_referral'); referral=null; } catch {}
     if (data.token) saveSessionToken(data.token);
     setCurrentUser(data.user);
     await syncGuestFavoritesToServer();
-    if (data.user && data.verificationPending) {
-      data.user._verificationPending = true;
-    }
     return data.user;
   }
 
@@ -326,7 +321,8 @@
 
   function handlePostLoginRedirect(user) {
     if (!user) return false;
-    if (user.role === 'ASESOR_CONCIERGE') {
+    const role = user.roleCode || user.role;
+    if (role === 'ASESOR_CONCIERGE') {
       pendingActionCallback = null;
       showAuthNotification(`Acceso de ${user.roleName || 'Asesor Comercial'} verificado. Abriendo Employee Workspace...`);
       setTimeout(() => {
@@ -334,7 +330,7 @@
       }, 220);
       return true;
     }
-    if (user.role === 'ADMIN' || user.role === 'INSPECTOR_TECNICO') {
+    if (role === 'ADMIN' || role === 'INSPECTOR_TECNICO') {
       pendingActionCallback = null;
       showAuthNotification(`Acceso de ${user.roleName || 'Administración'} verificado. Redirigiendo al panel...`);
       setTimeout(() => {
@@ -351,7 +347,7 @@
 
     modal = document.createElement('div');
     modal.id = 'auth-modal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden';
+    modal.className = 'fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'auth-modal-title');
@@ -615,18 +611,10 @@
       try {
         const user = await registerRequest(name, email, phone, password);
         closeAuthModal();
-        showAuthNotification(
-          user?._verificationPending
-            ? `¡Cuenta creada! Bienvenido, ${user.name}. Revisa tu correo para verificar tu email.`
-            : `¡Cuenta activada! Bienvenido, ${user.name}.`
-        );
+        showAuthNotification(`¡Cuenta creada! Bienvenido, ${user.name}.`);
         executePendingAction();
       } catch (err) {
-        if (err?.isPendingVerification) {
-          showOk(err.message);
-        } else {
-          showErr(AuraForms.errorText(err));
-        }
+        showErr(AuraForms.errorText(err));
       } finally {
         finish();
       }
@@ -808,7 +796,8 @@
 
   function openAuthModal(onSuccessCallback, contextSubtitle) {
     const modal = ensureAuthModal();
-    if (onSuccessCallback) pendingActionCallback = onSuccessCallback;
+    pendingActionCallback = onSuccessCallback || null;
+    modal._showAuthMode('login');
     const sub = modal.querySelector('#auth-modal-subtitle');
     if (sub && contextSubtitle) sub.textContent = contextSubtitle;
     modal.querySelector('#auth-modal-error')?.classList.add('hidden');
@@ -826,23 +815,24 @@
     const adminHref = getAdminPanelUrl();
     const empleadoHref = getEmployeeWorkspaceUrl();
     const miAuraHref = getMiAuraPortalUrl();
-    const verifyHref = getVerifyPageUrl();
 
     containers.forEach((container) => {
       if (user) {
-        const isAdminOrInspector = user.role === 'ADMIN' || user.role === 'INSPECTOR_TECNICO';
-        const isEmployee = user.role === 'ASESOR_CONCIERGE';
-        const isClient = user.role === 'CLIENTE_VIP';
+        const role = user.roleCode || user.role;
+        const isAdminOrInspector = role === 'ADMIN' || role === 'INSPECTOR_TECNICO';
+        const isEmployee = role === 'ASESOR_CONCIERGE';
+        const isClient = role === 'CLIENTE_VIP';
         const roleLabel = user.roleName || user.role;
         const lvl = user.privilegeLevel ?? 1;
         container.innerHTML = `
-          <div class="relative group">
-            <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-[#111113] hover:border-[#DA291C] text-xs font-mono-tech text-white transition-all whitespace-nowrap shrink-0">
+          <details class="aura-account relative">
+            <summary aria-label="Cuenta de ${esc(user.name)}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-[#111113] hover:border-[#DA291C] text-xs font-mono-tech text-white transition-colors whitespace-nowrap shrink-0">
+              <span aria-hidden="true" class="aura-account-initial sm:hidden text-sm font-semibold">${esc(String(user.name ?? '').trim().charAt(0).toUpperCase() || 'A')}</span>
               <span class="w-2 h-2 rounded-full bg-[#28CD41]"></span>
               <span class="font-semibold truncate max-w-[110px]">${esc(user.name)}</span>
               <svg class="w-3 h-3 text-[#9E9EA7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="absolute right-0 top-full mt-2 w-64 bg-[#111113] border border-[#27272D] rounded-xl shadow-2xl py-2 hidden group-hover:block z-50 text-xs font-mono-tech">
+            </summary>
+            <div class="aura-account-panel absolute right-0 top-full mt-2 w-64 bg-[#111113] border border-[#27272D] rounded-xl shadow-2xl py-2 z-50 text-xs font-mono-tech">
               <div class="px-3 py-2 border-b border-[#27272D] space-y-1">
                 <div class="text-[10px] text-[#9E9EA7] truncate">${esc(user.email)}</div>
                 <div class="flex items-center justify-between gap-2 text-[9px] uppercase">
@@ -853,11 +843,6 @@
               ${isClient ? `
                 <a href="${miAuraHref}" class="block px-3 py-2 text-white hover:bg-[#1A1A1E] hover:text-[#DA291C] transition-colors font-semibold">
                   MI AURA CONCIERGE →
-                </a>
-              ` : ''}
-              ${!user.emailVerified && isClient ? `
-                <a href="${verifyHref}" class="block px-3 py-1.5 text-[10px] text-[#FFC000] hover:bg-[#1A1A1E] transition-colors">
-                  Verificar correo electrónico →
                 </a>
               ` : ''}
               ${isEmployee ? `
@@ -878,11 +863,11 @@
                 <span class="text-[9px] text-[#9E9EA7]">✕</span>
               </button>
             </div>
-          </div>
+          </details>
         `;
       } else {
         container.innerHTML = `
-          <button type="button" class="auth-open-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 hover:border-[#DA291C] text-xs font-mono-tech text-[#D1D1D6] hover:text-white transition-all">
+          <button type="button" aria-label="Ingresar" aria-haspopup="dialog" class="auth-open-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 hover:border-[#DA291C] text-xs font-mono-tech text-[#D1D1D6] hover:text-white transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             <span>INGRESAR</span>
           </button>
@@ -893,6 +878,7 @@
     document.querySelectorAll('.auth-change-pwd-btn').forEach((btn) => {
       btn.onclick = (e) => {
         e.preventDefault();
+        btn.closest('details')?.removeAttribute('open');
         openChangePasswordModal();
       };
     });
@@ -901,13 +887,6 @@
       btn.onclick = (e) => {
         e.preventDefault();
         logout();
-      };
-    });
-
-    document.querySelectorAll('.auth-open-btn').forEach((btn) => {
-      btn.onclick = (e) => {
-        e.preventDefault();
-        openAuthModal(null, 'Acceda con su cuenta registrada o cree un perfil para gestionar citas y cotizaciones.');
       };
     });
 
@@ -1056,19 +1035,36 @@
     syncGuestFavoritesToServer
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const modal = ensureAuthModal();
-    ensurePermissionModal();
+  // Auth is loaded after the page markup. A deferred third-party script must not delay the access button.
+  function initAuth() {
     setupContactGateListeners();
     updateAuthUI();
     refreshSession();
     setupContactNavigationInterceptor();
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('.auth-open-btn');
+      if (trigger) {
+        event.preventDefault();
+        openAuthModal(null, 'Acceda con su cuenta registrada o cree un perfil para gestionar citas y cotizaciones.');
+      }
+      for (const account of document.querySelectorAll('.aura-account[open]')) {
+        if (!account.contains(event.target)) account.open = false;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const account = document.querySelector('.aura-account[open]');
+      if (!account) return;
+      account.open = false;
+      account.querySelector('summary')?.focus();
+    });
 
     try {
       const params = new URLSearchParams(window.location.search);
       const resetTok = params.get('resetToken');
       if (resetTok && !window.location.pathname.includes('restablecer.html')) {
         openAuthModal(null, 'Defina su nueva contraseña segura.');
+        const modal = document.getElementById('auth-modal');
         modal?._showAuthMode?.('reset', 2);
         const tokInp = modal?.querySelector('#auth-reset-token');
         if (tokInp) tokInp.value = resetTok;
@@ -1077,5 +1073,7 @@
         }
       }
     } catch {}
-  });
+  }
+
+  initAuth();
 })();

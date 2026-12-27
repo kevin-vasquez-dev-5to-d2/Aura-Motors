@@ -113,7 +113,7 @@ try {
     return true;
   });
   console.log(info.nombre+' · '+(advisorMigration?'Aplicada':'Ya aplicada')+': '+advisors);
-  for(const migration of ['39-lead-scoring.sql','40-aura-automations.sql','41-aura-experience.sql','42-aura-intelligence.sql']){
+  for(const migration of ['39-lead-scoring.sql','40-aura-automations.sql','41-aura-experience.sql','42-aura-intelligence.sql','43-reinicio-bloqueo-autenticacion.sql']){
     const definition=await readFile(new URL('../database/'+migration,import.meta.url),'utf8');
     const applied=await withTransaction(async db=>{
       await db.query("SET LOCAL lock_timeout = '3s'");

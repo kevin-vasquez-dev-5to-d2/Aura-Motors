@@ -1,7 +1,7 @@
 import {one,pool} from '../db.js';
 import {asyncRoute,fail} from '../services/util.js';
 export const COOKIE='aura_sid';
-const options={httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',path:'/'};
+const options={httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production'||process.env.AURA_TUNNEL==='true'||process.env.AURA_WORKER_ORIGIN==='true',path:'/'};
 export const setCookie=(res,token)=>res.cookie(COOKIE,token,{...options,maxAge:7*86400000});
 export const clearCookie=res=>res.clearCookie(COOKIE,options);
 export function token(req){const auth=req.headers.authorization;const raw=req.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)||(auth?.startsWith('Bearer ')?auth.slice(7):null);return /^[0-9a-f]{64}$/.test(raw||'')?raw:null;}
