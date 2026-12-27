@@ -258,7 +258,10 @@ try {
       const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',acceptDownloads:true});
       const failures=[];
       page.on('pageerror',error=>failures.push(error.message));
-      page.on('console',message=>{if(message.type()==='error'&&message.location().url.startsWith(origin))failures.push(message.text());});
+      page.on('console',message=>{
+        const {url}=message.location();
+        if(message.type()==='error'&&url.startsWith(origin)) failures.push(new URL(url).pathname+' '+message.text());
+      });
       page.on('response',response=>{if(response.url().startsWith(origin+'/api/')&&response.status()>=400)failures.push(response.status()+' '+new URL(response.url()).pathname);});
       page.on('requestfailed',request=>{if(request.url().startsWith(origin+'/api/')&&request.failure()?.errorText!=='net::ERR_ABORTED')failures.push(new URL(request.url()).pathname);});
       await page.addInitScript(value=>localStorage.setItem('aura_theme',value),theme);

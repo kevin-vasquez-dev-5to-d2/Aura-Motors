@@ -15,6 +15,7 @@ let recoveryMode = 'success';
 let registrations = 0;
 let sessionRole = null;
 const testId = '00000000-0000-4000-8000-000000000001';
+const client = {id:testId,name:'Persona de prueba',email:'persona@example.org',role:'cliente',roleCode:'CLIENTE_VIP',emailVerified:true};
 page.on('pageerror', error => errors.push(error.message));
 await page.route('**/api/auth/recover', async route => {
   recoveryCalls++;
@@ -29,7 +30,7 @@ await page.route('**/api/auth/register', async route => {
   assert.equal(name, 'Persona de prueba');
   assert.equal(email, 'persona@example.org');
   assert.equal(phone, '+44 123 4567');
-  await route.fulfill({ status: 201, json: { verificationRequired: true, pendingVerification: true, message: 'Revisa tu correo para activar tu cuenta.' } });
+  await route.fulfill({ status: 201, json: { authenticated:true, user:client } });
 });
 await page.route('**/api/auth/me', route => {
   if (!sessionRole) return route.fallback();
@@ -139,9 +140,10 @@ try {
   await confirmation.fill('abcdefgh');
   assert.equal(await confirmation.getAttribute('aria-invalid'),null);
   await page.locator('#auth-register-form button[type=submit]').click();
-  const registrationStatus = page.locator('#auth-modal-success');
-  await registrationStatus.waitFor();
-  assert.equal(await registrationStatus.textContent(),'Revisa tu correo para activar tu cuenta.');
+  await page.locator('#auth-modal').waitFor({state:'hidden'});
+  await page.locator('#aura-auth-toast').getByText('¡Cuenta creada! Bienvenido, Persona de prueba.').waitFor();
+  await page.locator('.aura-account summary').click();
+  await page.locator('.aura-account').getByRole('link',{name:/Mi Aura Concierge/i}).waitFor();
   assert.equal(registrations,1);
 
   const emailToken = 'a'.repeat(64);

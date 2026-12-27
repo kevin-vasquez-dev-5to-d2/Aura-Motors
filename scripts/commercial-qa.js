@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import express from 'express';
 
 if (!/^AuraMotorsQA_[A-Za-z0-9_]+$/.test(process.env.DB_NAME || '') || process.env.DATABASE_URL ||
@@ -15,10 +16,10 @@ try {
   const identity=await one('SELECT current_database() AS name,inet_server_addr()::text AS address');
   assert.equal(identity.name,process.env.DB_NAME);
   assert.match(identity.address,/^(127\.|::1)/);
-  const op=await one("SELECT o.*,a.id approval,a.valor_solicitado descuento,v.precio_rd precio FROM oportunidades_comerciales o JOIN autorizaciones_comerciales a ON a.oportunidad_id=o.id JOIN vehiculos v ON v.id_vehiculo=o.vehiculo_id WHERE o.codigo=3 AND a.numero=1 AND a.estado='Aprobada' AND a.expira_en>now() AND o.cotizacion_id IS NULL AND o.venta_id IS NULL");
-  assert.ok(op,'Se requiere una copia previa a la prueba OP-3 y AC-1.');
-  const admin=await one("SELECT u.id_usuario id FROM usuarios u JOIN roles r ON r.id_rol=u.rol_id WHERE u.activo AND r.codigo='ADMIN' ORDER BY u.created_at LIMIT 1");
-  const principals=new Map(await Promise.all(Object.entries({asesor:op.asesor_id,cliente:op.cliente_id,admin:admin.id})
+  const {rows:accounts}=await pool.query("SELECT DISTINCT ON (r.codigo) r.codigo,u.id_usuario AS id FROM usuarios u JOIN roles r ON r.id_rol=u.rol_id WHERE u.activo AND u.correo_verificado AND NOT u.contacto_crm AND r.codigo IN ('ADMIN','ASESOR_CONCIERGE','CLIENTE_VIP') ORDER BY r.codigo,u.created_at");
+  const users=Object.fromEntries(accounts.map(account=>[account.codigo,account.id]));
+  assert.ok(users.ADMIN&&users.ASESOR_CONCIERGE&&users.CLIENTE_VIP,'La copia QA requiere los tres roles.');
+  const principals=new Map(await Promise.all(Object.entries({asesor:users.ASESOR_CONCIERGE,cliente:users.CLIENTE_VIP,admin:users.ADMIN})
     .map(async ([label,id])=>[label,await userById(pool,id)])));
   const http=express();
   http.use((req,res,next)=>{req.user=principals.get(req.get('x-aura-qa-role'));next();});
@@ -33,6 +34,24 @@ try {
     console.log('OK',label,r.status);
     return v;
   }
+  const suffix=randomUUID().slice(0,8);
+  const priceRd=2500000;
+  const {vehicle:initial}=await request('Registrar unidad para la prueba de descuentos','admin','POST','/admin/vehicles',{
+    brand:'Aura QA',model:'Comercial',sku:'QA-COM-'+suffix,year:2025,priceNumeric:priceRd,
+    category:'Nuevo',bodyType:'sedan',location:'santo-domingo',power:'150 CV',published:true
+  },201);
+  assert.equal((await one('SELECT count(*)::int AS total FROM vw_promociones_aplicables WHERE vehiculo_id=$1',[initial.id])).total,0);
+  const opportunity=await request('Preparar oportunidad de prueba','asesor','POST','/oportunidades',{
+    cliente_id:users.CLIENTE_VIP,vehiculo_id:initial.id,origen:'Directa',presupuesto_rd:priceRd,
+    valor_rd:priceRd,probabilidad:50,prioridad:'Normal',siguiente_accion:'Cotización QA'
+  },201);
+  const discount=1000;
+  const authorization=await request('Solicitar descuento de prueba','asesor','POST','/autorizaciones',{
+    oportunidad_id:opportunity.id,tipo:'Descuento',valor_original:0,valor_solicitado:discount,justificacion:'Descuento aislado QA'
+  },201);
+  await request('Aprobar descuento de prueba','admin','PATCH','/autorizaciones/'+authorization.id,{estado:'Aprobada',nota:'Aprobación QA'},204);
+  const op={id:opportunity.id,cliente_id:users.CLIENTE_VIP,asesor_id:users.ASESOR_CONCIERGE,
+    vehiculo_id:initial.id,precio:priceRd,descuento:discount,approval:authorization.id};
   const draft={cliente:op.cliente_id,vehiculo:op.vehiculo_id,moneda:'RD',condiciones:'Prueba aislada'};
   const q='/cotizaciones',f='/empleado/financing/simulate',s='/empleado/sales';
   await request('Emisión directa con autorización','asesor','POST',q+'/emision-directa',{...draft,autorizacion:op.approval},409);
@@ -44,7 +63,7 @@ try {
   await request('Editar borrador','asesor','PUT',path,{...draft,condiciones:'Prueba QA revisada'},204);
   await request('Segundo borrador para la misma oportunidad','asesor','POST',q,{...draft,oportunidad:op.id},409);
   const other=await request('Borrador independiente','asesor','POST',q,draft,201);
-  await request('AC-1 incompatible con otro borrador','asesor','POST',q+'/'+other.id+'/autorizacion',{autorizacion:op.approval},404);
+  await request('Autorización incompatible con otro borrador','asesor','POST',q+'/'+other.id+'/autorizacion',{autorizacion:op.approval},404);
   const adminDraft=await request('Borrador administrador','admin','POST',q,draft,201);
   const approval=await request('Solicitud contextual','admin','POST','/autorizaciones',
     {cotizacion_id:adminDraft.id,tipo:'Descuento',valor_original:0,valor_solicitado:1000,justificacion:'Segregación en QA'},201);
@@ -55,7 +74,7 @@ try {
   await request('Aprobar precio especial en administración','admin','PATCH','/autorizaciones/'+priceApproval.id,{estado:'Aprobada',nota:'Validación de QA'},204);
   await request('Aplicar precio especial','asesor','POST',q+'/'+other.id+'/autorizacion',{autorizacion:priceApproval.id},204);
   assert.equal((await request('Consultar precio especial','asesor','GET',q+'/'+other.id,null,200)).datos.total,Number(op.precio)-10000);
-  await request('Aplicar AC-1','asesor','POST',path+'/autorizacion',{autorizacion:op.approval},204);
+  await request('Aplicar autorización de descuento','asesor','POST',path+'/autorizacion',{autorizacion:op.approval},204);
   const record=await request('Consultar desglose','asesor','GET',path,null,200);
   assert.equal(record.datos.descuento,Number(op.descuento));
   assert.equal(record.datos.total,Number(op.precio)-Number(op.descuento));
@@ -112,13 +131,13 @@ try {
   const sold=await request('Cerrar al contado','asesor','POST',s,cash,201);
   assert.equal((await one('SELECT financiamiento_id FROM ventas WHERE id_venta=$1',[sold.sale.id])).financiamiento_id,null);
   const fix='/admin/rentabilidad';
-  const firstPolicy=await request('Política de comisión QA','admin','POST',fix+'/politicas',{nombre:'Política fija de pruebas QA',tipo:'Fija',tarifa:1000},201);
-  const secondPolicy=await request('Segunda política de prueba','admin','POST',fix+'/politicas',{nombre:'Política porcentual de pruebas QA',tipo:'Porcentaje venta',tarifa:2},201);
+  const firstPolicy=await request('Política de comisión QA','admin','POST',fix+'/politicas',{nombre:'Política fija de pruebas QA '+suffix,tipo:'Fija',tarifa:1000},201);
+  const secondPolicy=await request('Segunda política de prueba','admin','POST',fix+'/politicas',{nombre:'Política porcentual de pruebas QA '+suffix,tipo:'Porcentaje venta',tarifa:2},201);
   await request('Registrar comisión','admin','POST',fix+'/comisiones',{vehiculo:unit.id,politica:firstPolicy.id},201);
   await request('Bloquear segunda comisión activa','admin','POST',fix+'/comisiones',{vehiculo:unit.id,politica:secondPolicy.id},409);
   const nextUnit=await one("SELECT id_vehiculo id,sede_id FROM vehiculos WHERE publicado AND estado_inventario='DISPONIBLE' ORDER BY id_vehiculo LIMIT 1");
-  const expired=await one("INSERT INTO reservas_citas(codigo_reserva,usuario_id,vehiculo_id,sede_id,asesor_id,tipo_cita,fecha_hora_cita,estado,expira_en) VALUES('RES-QA-EXPIRA',$1,$2,$3,$4,'RESERVA_COMPRA',now()-interval '4 days','CONFIRMADA',now()-interval '1 hour') RETURNING id_reserva",
-    [op.cliente_id,nextUnit.id,nextUnit.sede_id,op.asesor_id]);
+  const expired=await one("INSERT INTO reservas_citas(codigo_reserva,usuario_id,vehiculo_id,sede_id,asesor_id,tipo_cita,fecha_hora_cita,estado,expira_en) VALUES($5,$1,$2,$3,$4,'RESERVA_COMPRA',now()-interval '4 days','CONFIRMADA',now()-interval '1 hour') RETURNING id_reserva",
+    [op.cliente_id,nextUnit.id,nextUnit.sede_id,op.asesor_id,'RES-QA-'+suffix]);
   assert.ok(await expireDueReservations()>=1);
   const expiredState=await one('SELECT r.estado,v.estado_inventario FROM reservas_citas r JOIN vehiculos v ON v.id_vehiculo=r.vehiculo_id WHERE r.id_reserva=$1',[expired.id_reserva]);
   assert.equal(expiredState.estado,'EXPIRADA');
