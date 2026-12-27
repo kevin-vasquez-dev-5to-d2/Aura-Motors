@@ -1,5 +1,9 @@
 # GUÍA DE EXPOSICIÓN TÉCNICA Y DEMOSTRACIÓN — AURA MOTORS
 
+## Exposición con Cloudflare Workers
+
+Usa el Worker existente con Express protegido y conectado a Supabase. Después de promover la versión corregida, abre `/__worker/health` desde el enlace público y confirma el perfil `workers-origin`. Durante la exposición conserva la PC, Express y cloudflared en ejecución. Si necesitas la contingencia local, abre `http://localhost:3000/`. Consulta el [guion actualizado](IMPLEMENTACION_FINAL/11_GUION_EXPOSICION_PASO_A_PASO.docx) y los [pasos de activación manual](IMPLEMENTACION_FINAL/15_MANUAL_ACTUALIZACION_PRODUCCION.md).
+
 ## Recorrido comprobado para el lunes 30 de noviembre
 
 1. Abre [Aura Motors](http://localhost:3000) y muestra el catálogo real y una ficha con fotos.

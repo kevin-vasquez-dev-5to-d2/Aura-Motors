@@ -18,6 +18,10 @@ Abre [Aura Motors](http://localhost:3000). El archivo local `.env` conserva la c
 
 Sistema web completo para gestión comercial, financiera, técnica y digital de concesionario automotriz de alta gama (*Aura New Fleet* y *Aura Certified Pre-Owned*).
 
+## Cloudflare Workers y Express
+
+Ejecuta `npm run dev` para el desarrollo habitual con PostgreSQL local. `npm run dev:workers` sirve los archivos públicos en el puerto 8787. Para probar también la API con Wrangler, el origen Express y sus parámetros de QA se configuran en `scripts/test-workers-integration.mjs`. La ruta `/__worker/health` confirma que el origen responde y que PostgreSQL está conectado. [Manual de Cloudflare Workers](docs/IMPLEMENTACION_FINAL/06_MANUAL_DESPLIEGUE_CLOUDFLARE.md)
+
 ## Portales y Módulos
 1. **Portal Público (`index.html`, `pages/*.html`):** Home cinemático, Catálogo dinámico con filtros reales, Comparador técnico lado a lado, Aura Studio (`pages/studio.html` configurador en 5 pasos con motor de compatibilidad en servidor y enlace compartido), Nosotros, Contacto y flujos de verificación/recuperación de cuenta (`verificar.html`, `recuperar.html`, `pages/restablecer.html`).
 2. **Mi Aura (`mi-aura.html`):** Portal privado del `CLIENTE_VIP` con Vista General, Mi Garaje, Favoritos sincronizados (`favoritos_cliente`), Suscripciones gratuitas a marcas, Seguimiento de compra en 10 etapas, Agenda de citas con franjas disponibles reales, Cotizaciones con documento imprimible, Simulador de financiamiento con tabla de amortización, Configuraciones guardadas, Lista de espera, Tasación Trade-In con fotos privadas, Mensajería Concierge, Posventa y Preferencias/Seguridad.
