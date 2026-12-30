@@ -39,7 +39,100 @@ function configuredOrigin(env, visitor, privateService) {
   }
 }
 
+function configuredRenderOrigin(env, visitor) {
+  const raw = env.AURA_RENDER_ORIGIN_URL;
+  if (!raw) return { enabled: false, url: null };
+  try {
+    const url = new URL(raw);
+    if (
+      url.protocol !== 'https:'
+      || url.username
+      || url.password
+      || url.pathname !== '/'
+      || url.search
+      || url.hash
+      || url.host === visitor.host
+      || loopback.has(url.hostname)
+    ) {
+      return { enabled: true, url: null };
+    }
+    return { enabled: true, url };
+  } catch {
+    return { enabled: true, url: null };
+  }
+}
+
 export async function forwardOrigin(request, env, visitor, { health = false } = {}) {
+  if (env.AURA_WORKER_TEST_LOOPBACK !== 'true') {
+    const renderConfig = configuredRenderOrigin(env, visitor);
+    if (renderConfig.enabled) {
+      if (!renderConfig.url) return unavailable('configuration');
+      const target = new URL(renderConfig.url);
+      target.pathname = health ? '/health' : visitor.pathname;
+      target.search = health ? '' : visitor.search;
+
+      const method = health ? 'GET' : request.method.toUpperCase();
+      let headers;
+      if (health) {
+        headers = new Headers({ Accept: 'application/json' });
+      } else {
+        headers = cleanHeaders(new Headers(request.headers));
+        for (const name of [authHeader, publicHeader, clientHeader, verifiedHeader, 'forwarded',
+          'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-real-ip', 'host',
+          'cf-access-client-id', 'cf-access-client-secret', 'cf-access-jwt-assertion']) headers.delete(name);
+        const clientIp = request.headers.get('cf-connecting-ip');
+        if (clientIp) headers.set('x-forwarded-for', clientIp);
+      }
+
+      const hasBody = !health && !['GET', 'HEAD'].includes(method);
+      const options = {
+        method,
+        headers,
+        body: hasBody ? request.body : undefined,
+        redirect: 'manual',
+        cache: 'no-store',
+        ...(hasBody ? { duplex: 'half' } : {})
+      };
+
+      let upstream;
+      try {
+        upstream = await fetch(target, options);
+      } catch {
+        return unavailable('connection');
+      }
+
+      if (health) {
+        const payload = await upstream.json().catch(() => null);
+        if (!upstream.ok || !payload?.ok) return unavailable('database');
+        return Response.json(
+          { ok: true, profile: 'render-origin', database: payload.database || 'connected' },
+          { headers: { 'Cache-Control': 'no-store' } }
+        );
+      }
+
+      const responseHeaders = cleanHeaders(new Headers(upstream.headers));
+      for (const name of [authHeader, publicHeader, clientHeader, verifiedHeader]) responseHeaders.delete(name);
+      if (/^\/api(?:\/|$)/i.test(visitor.pathname)) responseHeaders.set('Cache-Control', 'no-store');
+
+      const location = responseHeaders.get('location');
+      if (location) {
+        try {
+          const redirect = new URL(location, target);
+          if (redirect.origin === target.origin) {
+            const publicLocation = new URL(visitor.origin);
+            publicLocation.pathname = redirect.pathname;
+            publicLocation.search = redirect.search;
+            publicLocation.hash = redirect.hash;
+            responseHeaders.set('location', publicLocation.href);
+          }
+        } catch {
+          responseHeaders.delete('location');
+        }
+      }
+      return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: responseHeaders });
+    }
+  }
+
   const privateService = env.AURA_WORKER_TEST_LOOPBACK === 'true' ? null : env.AURA_ORIGIN;
   const target = configuredOrigin(env, visitor, privateService);
   if (!target) return unavailable('configuration');

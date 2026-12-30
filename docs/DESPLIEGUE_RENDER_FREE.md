@@ -1,6 +1,6 @@
 # Despliegue del Backend en Render Free (Cloudflare Pages + Supabase)
 
-> **Estado actual:** Desplegado y verificado en producción en **`https://aura-motors-c5az.onrender.com`** (Render Free, rama `antigravity/continuidad-20261226`, conectado a Supabase PostgreSQL `17.12` vía Supavisor pooler `6543` con `PGSSLMODE=verify-full` y `PGSSLROOTCERT_PEM`).
+> **Estado actual:** Backend desplegado y verificado en **`https://aura-motors-c5az.onrender.com`** (Render Free, rama `antigravity/continuidad-20261226`, Supabase PostgreSQL `17.12` vía Supavisor pooler `6543` con `PGSSLMODE=verify-full` y `PGSSLROOTCERT_PEM`). Frontend y proxy first-party activos en el Cloudflare Worker **`https://aura-motors.kevinazaeldelacruzvasquez34.workers.dev`** (`AURA_RENDER_ORIGIN_URL`, versión `2684d4e8-aa47-41c3-bf06-829e6593ca0e`).
 
 ---
 

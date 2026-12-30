@@ -83,3 +83,63 @@ test('the private VPC origin forwards the authenticated SSE stream and never fal
   assert.equal(fetchPrivate.mock.callCount(), 1);
   assert.equal(publicFetch.mock.callCount(), 0);
 });
+
+test('Render origin fails closed for unsafe URLs', async () => {
+  for (const url of ['http://aura-motors-c5az.onrender.com', 'https://user:pw@aura-motors-c5az.onrender.com',
+    'https://aura-motors-c5az.onrender.com/api', 'https://aura-motors-c5az.onrender.com?x=1',
+    'https://aura.example.invalid', 'https://127.0.0.1']) {
+    const response = await forwardOrigin(request, { AURA_RENDER_ORIGIN_URL: url }, visitor);
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+  }
+});
+
+test('Render origin proxies health and API requests cleanly without requiring verified header', async t => {
+  const renderOrigin = 'https://aura-motors-c5az.onrender.com';
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push({ href: url.href, method: options.method, headers: options.headers, redirect: options.redirect });
+    if (url.pathname === '/health') {
+      return Response.json({ ok: true, database: 'connected' }, { status: 200 });
+    }
+    const headers = new Headers({
+      'Content-Type': 'application/json',
+      'Location': `${renderOrigin}/mi-aura.html?ok=1`
+    });
+    headers.append('Set-Cookie', 'aura_sid=abc; Path=/; HttpOnly; Secure; SameSite=Lax');
+    headers.append('Set-Cookie', 'aura_pref=dark; Path=/');
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  });
+
+  const env = { AURA_RENDER_ORIGIN_URL: renderOrigin };
+  const healthRes = await forwardOrigin(new Request('https://aura.example.invalid/__worker/health'), env, new URL('https://aura.example.invalid/__worker/health'), { health: true });
+  assert.equal(healthRes.status, 200);
+  assert.equal(healthRes.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await healthRes.json(), { ok: true, profile: 'render-origin', database: 'connected' });
+
+  const loginReq = new Request(visitor, {
+    method: 'POST',
+    body: '{"email":"a@b.com"}',
+    headers: {
+      'Content-Type': 'application/json',
+      'Origin': visitor.origin,
+      'Cookie': 'aura_sid=old',
+      'CF-Connecting-IP': '203.0.113.10',
+      'X-Forwarded-For': '10.0.0.1',
+      'X-Aura-Origin-Token': 'browser'
+    }
+  });
+  const loginRes = await forwardOrigin(loginReq, env, visitor);
+  assert.equal(loginRes.status, 200);
+  assert.equal(loginRes.headers.get('cache-control'), 'no-store');
+  assert.equal(loginRes.headers.get('location'), `${visitor.origin}/mi-aura.html?ok=1`);
+  assert.equal(loginRes.headers.getSetCookie().length, 2);
+  assert.equal(calls[0].href, `${renderOrigin}/health`);
+  assert.equal(calls[1].href, `${renderOrigin}/api/auth/login`);
+  assert.equal(calls[1].method, 'POST');
+  assert.equal(calls[1].redirect, 'manual');
+  assert.equal(calls[1].headers.get('origin'), visitor.origin);
+  assert.equal(calls[1].headers.get('cookie'), 'aura_sid=old');
+  assert.equal(calls[1].headers.get('x-forwarded-for'), '203.0.113.10');
+  assert.equal(calls[1].headers.has('x-aura-origin-token'), false);
+});

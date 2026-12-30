@@ -7,9 +7,12 @@
   "workers_dev": true,
   "preview_urls": false,
   "send_metrics": false,
-  "vpc_services": [
-    { "binding": "AURA_ORIGIN", "service_id": "01a260bf-db9e-7712-ab73-bc2f47b4c459" }
-  ],
+  "vars": {
+    "AURA_RENDER_ORIGIN_URL": "https://aura-motors-c5az.onrender.com"
+  },
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": "./.worker-assets",
     "binding": "ASSETS",

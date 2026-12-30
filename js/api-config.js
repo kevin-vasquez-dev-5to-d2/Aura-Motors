@@ -27,8 +27,14 @@
       return '';
     }
     const meta = document.querySelector('meta[name="aura-api-base"]');
-    const candidate = window.__AURA_API_BASE__ || (meta ? meta.getAttribute('content') : '') || PRODUCTION_API_BASE_URL;
-    return normalizeOrigin(candidate);
+    const explicit = window.__AURA_API_BASE__ || (meta ? meta.getAttribute('content') : '');
+    if (explicit) {
+      return normalizeOrigin(explicit);
+    }
+    if (window.location.hostname.endsWith('.workers.dev')) {
+      return '';
+    }
+    return normalizeOrigin(PRODUCTION_API_BASE_URL);
   }
 
   const apiBaseUrl = detectApiBaseUrl();

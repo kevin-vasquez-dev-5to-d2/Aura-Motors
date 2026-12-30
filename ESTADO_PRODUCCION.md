@@ -1,5 +1,16 @@
 # Estado del enlace público
 
+## Cloudflare Worker actualizado (2026-12-30)
+
+El Worker público **`aura-motors`** quedó actualizado y recibiendo el **100 % del tráfico**, conectado directamente por HTTPS al backend de Render Free (ya no depende del túnel VPC de la PC local):
+- **URL pública del sitio:** `https://aura-motors.kevinazaeldelacruzvasquez34.workers.dev`
+- **Versión activa:** `2684d4e8-aa47-41c3-bf06-829e6593ca0e` (Deployment `8dc68c66-9824-4881-9e4d-ecfd2609c74d`, 100 %).
+- **Assets estáticos:** 128 recursos publicados (20 nuevos/actualizados, incluyendo el rediseño de `pages/nosotros.html`, la corrección de selectores en `css/pages/home.css` y `js/api-config.js`).
+- **Enrutamiento del Worker:** `/api/*`, `/uploads/vehicles/*` y `/__worker/health` (mapeado a `/health`) se reenvían por HTTPS hacia `AURA_RENDER_ORIGIN_URL` (`https://aura-motors-c5az.onrender.com`) vía `workers/origin.mjs`.
+- **Sesiones first-party:** En `*.workers.dev`, `js/api-config.js` usa mismo origen (`''`), de modo que las cookies `aura_sid` operan como **first-party** (compatibles con Safari/iOS y sin preflights CORS). En hosts estáticos como `*.pages.dev`, mantiene `PRODUCTION_API_BASE_URL = https://aura-motors-c5az.onrender.com`.
+- **Verificación en vivo:** `GET /`, `/css/pages/home.css`, `/js/api-config.js`, `/pages/nosotros.html`, `/__worker/health` (`{"ok":true,"profile":"render-origin","database":"connected"}`), `/api/public/vehicles` (`13`), `/api/public/ateliers` (`2`), `/api/configurador/modelos` (`13`), `/api/auth/me` (`authenticated:false`), `/api/admin/dashboard` (`401`), CSRF (`401` origen válido / `403` origen no autorizado) y ciclo de cookie first-party (`register -> me -> logout`, `201 -> 200 -> 200` con usuario QA controlado `qa.worker.1798645190701@auramotors.test`).
+- **Observability:** `observability.enabled: true` habilitado en el Worker.
+
 ## Backend activo en Render Free (2026-12-30)
 
 El backend Node.js/Express de Aura Motors quedó desplegado y verificado en **Render Free**:
