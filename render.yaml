@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: aura-motors-backend
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: AURA_WORKER_ORIGIN
+        value: "false"
+      - key: AURA_TUNNEL
+        value: "false"
+      - key: AURA_BACKGROUND_JOBS
+        value: "true"
+      - key: AURA_DB_EXPECTED_NAME
+        value: postgres
+      - key: PGSSLMODE
+        value: verify-full
+      - key: PGPOOL_MAX
+        value: "3"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSLROOTCERT_PEM
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BACKEND_PUBLIC_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: GOOGLE_MAPS_EMBED_KEY
+        sync: false

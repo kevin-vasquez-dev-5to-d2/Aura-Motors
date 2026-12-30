@@ -6,6 +6,7 @@ import { DATA_ROOT } from './services/uploads.js';
 import { getDbPool } from './db.js';
 import { fileURLToPath } from 'url';
 import { createPostgresRouter } from './postgres/router.js';
+import { isOriginAllowed } from './config/origins.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +17,32 @@ export function createApp(api = createPostgresRouter()) {
   app.disable('x-powered-by');
 
   const workerOrigin = process.env.AURA_WORKER_ORIGIN === 'true';
+  // Health check público para Render y monitoreo (verifica conectividad real a PostgreSQL)
+  app.get(['/health', '/api/health'], async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const dbPool = getDbPool();
+      if (!dbPool) {
+        return res.status(503).json({ ok: false, service: 'aura-motors-backend', database: 'unconfigured' });
+      }
+      await dbPool.query('SELECT 1');
+      return res.status(200).json({
+        ok: true,
+        service: 'aura-motors-backend',
+        database: 'connected',
+        uptimeSeconds: Math.floor(process.uptime()),
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.warn('Health check PostgreSQL no disponible:', error.code || error.name);
+      return res.status(503).json({
+        ok: false,
+        service: 'aura-motors-backend',
+        database: 'disconnected'
+      });
+    }
+  });
+
   if (workerOrigin) {
     if (process.env.NODE_ENV === 'production') {
       if (!path.isAbsolute(process.env.AURA_DATA_DIR || '')) {
@@ -38,6 +65,10 @@ export function createApp(api = createPostgresRouter()) {
     });
   }
 
+  if (!workerOrigin && process.env.AURA_TUNNEL !== 'true' && (process.env.RENDER === 'true' || process.env.TRUST_PROXY === 'true')) {
+    app.set('trust proxy', 1);
+  }
+
   // Cabeceras de seguridad base para Portal, Employee Workspace, Mi Aura y Admin
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -45,6 +76,26 @@ export function createApp(api = createPostgresRouter()) {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     if (req.path.startsWith('/api')) {
       res.setHeader('Cache-Control', 'no-store');
+    }
+    next();
+  });
+
+  // CORS estricto basado en orígenes autorizados (Cloudflare Pages <-> Render Free)
+  app.use((req, res, next) => {
+    const origin = req.get('origin');
+    if (origin) {
+      res.append('Vary', 'Origin');
+      if (isOriginAllowed(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Requested-With');
+        res.setHeader('Access-Control-Max-Age', '600');
+      }
+    }
+    if (req.method === 'OPTIONS') {
+      if (!origin || isOriginAllowed(origin)) return res.sendStatus(204);
+      return res.status(403).json({ error: 'Origen no autorizado' });
     }
     next();
   });
@@ -76,6 +127,7 @@ export function createApp(api = createPostgresRouter()) {
       '/scripts/',
       '/tests/',
       '/private_uploads/',
+      '/backups/',
       '/docs/',
       '/design/',
       '/references/',
@@ -92,6 +144,7 @@ export function createApp(api = createPostgresRouter()) {
       '/package-lock.json',
       '/bun.lock',
       '/metadata.json',
+      '/render.yaml',
       '/readme.md',
       '/design.md',
       '/.env',
@@ -101,6 +154,32 @@ export function createApp(api = createPostgresRouter()) {
       return res.status(404).send('Not found');
     }
     next();
+  });
+
+  // Health check público para Render y monitoreo (verifica conectividad real a PostgreSQL)
+  app.get(['/health', '/api/health'], async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const dbPool = getDbPool();
+      if (!dbPool) {
+        return res.status(503).json({ ok: false, service: 'aura-motors-backend', database: 'unconfigured' });
+      }
+      await dbPool.query('SELECT 1');
+      return res.status(200).json({
+        ok: true,
+        service: 'aura-motors-backend',
+        database: 'connected',
+        uptimeSeconds: Math.floor(process.uptime()),
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.warn('Health check PostgreSQL no disponible:', error.code || error.name);
+      return res.status(503).json({
+        ok: false,
+        service: 'aura-motors-backend',
+        database: 'disconnected'
+      });
+    }
   });
 
   if (workerOrigin) {

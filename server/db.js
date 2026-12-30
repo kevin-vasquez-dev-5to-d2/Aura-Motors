@@ -72,12 +72,14 @@ export function getDbPool() {
   const maximum = Number(process.env.PGPOOL_MAX || (supabase ? 3 : 10));
   if (!Number.isInteger(maximum) || maximum < 1 || maximum > 30) throw new Error('PGPOOL_MAX debe estar entre 1 y 30.');
   const caFile = process.env.PGSSLROOTCERT?.trim();
+  const caPemRaw = process.env.PGSSLROOTCERT_PEM?.trim();
+  const ca = caPemRaw ? caPemRaw.replace(/\\n/g, '\n') : (caFile ? readFileSync(caFile, 'utf8') : undefined);
   const config = {
     ...(url ? { connectionString: url.href } : params),
     max: maximum,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 8000,
-    ssl: useSsl ? { rejectUnauthorized: true, ...(caFile ? { ca: readFileSync(caFile, 'utf8') } : {}) } : false,
+    ssl: useSsl ? { rejectUnauthorized: true, ...(ca ? { ca } : {}) } : false,
     ...(supabase ? { onConnect: async client => {
       if (!transactionPooler) {
         await client.query('SET search_path TO public, extensions');

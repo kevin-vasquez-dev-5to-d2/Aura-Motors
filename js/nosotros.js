@@ -1,23 +1,26 @@
 /**
  * AURA MOTORS — NOSOTROS.JS
- * Orquesta animaciones editoriales GSAP + ScrollTrigger, barra de lectura,
- * selector interactivo de filosofía, narrativa progresiva, selector de plataforma
- * y sincronización exclusiva con métricas públicas reales (/api/public/vehicles).
+ * Interacciones editoriales, revelaciones compositor-only, selector de divisiones
+ * (New Fleet / Certified 150 Pts), recorrido interactivo de compra y sincronización
+ * en vivo con datos públicos verificados (/api/public/vehicles y /api/public/ateliers).
  */
 (function () {
-  const prefersReducedMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+  const prefersReducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
   function initReadingProgress() {
     const bar = document.getElementById('nosotros-scroll-progress');
     if (!bar) return;
 
     let ticking = false;
-    const updateBar = () => {
+    const update = () => {
       ticking = false;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
 
@@ -26,404 +29,363 @@
       () => {
         if (!ticking) {
           ticking = true;
-          requestAnimationFrame(updateBar);
+          requestAnimationFrame(update);
         }
       },
       { passive: true }
     );
-    updateBar();
+    window.addEventListener('resize', update, { passive: true });
+    update();
   }
 
-  function initImageFallbacks() {
-    document.querySelectorAll('.editorial-frame img').forEach((img) => {
-      const markFallback = () => {
-        const frame = img.closest('.editorial-frame');
-        if (frame) frame.classList.add('is-image-fallback');
-      };
-      img.addEventListener('error', markFallback);
-      if (img.complete && img.naturalWidth === 0) {
-        markFallback();
+  function initMotionReveals() {
+    if (prefersReducedMotion()) return;
+    document.documentElement.classList.add('am-js-motion');
+
+    if (!('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') {
+      return;
+    }
+
+    const revealTargets = Array.from(
+      document.querySelectorAll('[data-am-reveal], [data-am-plate-reveal]')
+    );
+    if (!revealTargets.length) return;
+
+    const animated = new WeakSet();
+    let userScrolled = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY > 12) userScrolled = true;
+      },
+      { passive: true, once: true }
+    );
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || animated.has(entry.target)) return;
+          animated.add(entry.target);
+          obs.unobserve(entry.target);
+          if (!userScrolled || prefersReducedMotion()) return;
+
+          if (entry.target.hasAttribute('data-am-plate-reveal')) {
+            const img = entry.target.querySelector('img');
+            if (img) {
+              img.animate(
+                [
+                  { clipPath: 'inset(0 0 8% 0)', transform: 'scale(1.04)' },
+                  { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' }
+                ],
+                { duration: 680, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+              );
+            }
+          } else {
+            entry.target.animate(
+              [
+                { opacity: 0.35, transform: 'translateY(16px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+              ],
+              { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    revealTargets.forEach((el) => observer.observe(el));
+  }
+
+  function initBoundedDepth() {
+    if (prefersReducedMotion()) return;
+
+    const heroStage = document.getElementById('am-hero-parallax');
+    const heroSection = document.querySelector('.nosotros-hero');
+    const horizonMedia = document.getElementById('am-horizon-parallax');
+    const horizonSection = document.querySelector('.am-horizon-close');
+    if (!heroStage && !horizonMedia) return;
+
+    let ticking = false;
+    const updateDepth = () => {
+      ticking = false;
+      if (prefersReducedMotion()) {
+        if (heroStage) heroStage.style.transform = '';
+        if (horizonMedia) horizonMedia.style.transform = '';
+        return;
       }
+
+      const vh = window.innerHeight || 900;
+
+      if (heroStage && heroSection) {
+        const rect = heroSection.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
+          const shift = progress * 38;
+          heroStage.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        }
+      }
+
+      if (horizonMedia && horizonSection) {
+        const rect = horizonSection.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const total = vh + rect.height;
+          const progress = Math.min(Math.max((vh - rect.top) / Math.max(total, 1), 0), 1);
+          const shift = (progress - 0.5) * 44;
+          horizonMedia.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        }
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateDepth);
+        }
+      },
+      { passive: true }
+    );
+    updateDepth();
+  }
+
+  function initDivisionTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-division-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-division-panel]'));
+    const visuals = Array.from(document.querySelectorAll('[data-division-visual]'));
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (targetTab, shouldFocus) => {
+      const key = targetTab.getAttribute('data-division-tab');
+      tabs.forEach((tab) => {
+        const isActive = tab === targetTab;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.tabIndex = isActive ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-division-panel') === key;
+        panel.hidden = !match;
+      });
+
+      visuals.forEach((layer) => {
+        const match = layer.getAttribute('data-division-visual') === key;
+        layer.classList.toggle('is-active', match);
+      });
+
+      if (shouldFocus) targetTab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', (event) => {
+        const map = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        const nextIdx = map[event.key];
+        if (typeof nextIdx !== 'number') return;
+        event.preventDefault();
+        activate(tabs[nextIdx], true);
+      });
     });
   }
 
-  function initPhilosophySelector() {
-    const items = Array.from(document.querySelectorAll('[data-philosophy-item]'));
-    const mediaImg = document.getElementById('philosophy-stage-img');
-    const mediaLabel = document.getElementById('philosophy-stage-label');
-    const mediaTitle = document.getElementById('philosophy-stage-title');
-    const mediaCounter = document.getElementById('philosophy-stage-counter');
-    if (!items.length) return;
+  function initBuyingJourney() {
+    const items = Array.from(document.querySelectorAll('[data-journey-item]'));
+    const visuals = Array.from(document.querySelectorAll('[data-journey-visual]'));
+    const progressFill = document.getElementById('am-journey-progress');
+    const counterEl = document.getElementById('am-journey-counter');
+    const ctaEl = document.getElementById('am-journey-cta');
+    if (!items.length || !visuals.length) return;
 
-    const activate = (item) => {
-      const idx = items.indexOf(item);
-      items.forEach((el) => {
-        const active = el === item;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-expanded', active ? 'true' : 'false');
+    const activateStep = (index) => {
+      const safeIndex = Math.min(Math.max(index, 0), items.length - 1);
+
+      items.forEach((item, i) => {
+        const active = i === safeIndex;
+        item.classList.toggle('is-active', active);
+        const btn = item.querySelector('.am-journey-trigger');
+        if (btn) btn.setAttribute('aria-expanded', active ? 'true' : 'false');
       });
 
-      const nextImg = item.getAttribute('data-image');
-      const nextAlt = item.getAttribute('data-alt') || '';
-      const nextLabel = item.getAttribute('data-label') || '';
-      const nextTitle = item.getAttribute('data-title') || '';
+      visuals.forEach((layer, i) => {
+        layer.classList.toggle('is-active', i === safeIndex);
+      });
 
-      if (mediaImg && nextImg && mediaImg.getAttribute('src') !== nextImg) {
-        const frame = mediaImg.closest('.editorial-frame');
-        if (frame) frame.classList.remove('is-image-fallback');
-
-        if (prefersReducedMotion) {
-          mediaImg.setAttribute('src', nextImg);
-          if (nextAlt) mediaImg.setAttribute('alt', nextAlt);
-        } else {
-          mediaImg.style.opacity = '0.3';
-          setTimeout(() => {
-            mediaImg.setAttribute('src', nextImg);
-            if (nextAlt) mediaImg.setAttribute('alt', nextAlt);
-            mediaImg.style.opacity = '1';
-          }, 130);
-        }
+      if (progressFill) {
+        const ratio = (safeIndex + 1) / items.length;
+        progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
-      if (mediaLabel) mediaLabel.textContent = nextLabel;
-      if (mediaTitle) mediaTitle.textContent = nextTitle;
-      if (mediaCounter && idx >= 0) {
-        mediaCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+
+      const activeItem = items[safeIndex];
+      if (activeItem) {
+        if (counterEl) {
+          counterEl.textContent = activeItem.getAttribute('data-step-label') || '';
+        }
+        if (ctaEl) {
+          const labelSpan = ctaEl.querySelector('span');
+          const nextLabel = activeItem.getAttribute('data-cta-label');
+          const nextHref = activeItem.getAttribute('data-cta-href');
+          if (labelSpan && nextLabel) labelSpan.textContent = nextLabel;
+          if (nextHref) ctaEl.setAttribute('href', nextHref);
+        }
       }
     };
 
     items.forEach((item, index) => {
-      item.addEventListener('click', () => activate(item));
-      item.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate(item);
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          const next = items[(index + 1) % items.length];
-          next.focus();
-          activate(next);
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          const prev = items[(index - 1 + items.length) % items.length];
-          prev.focus();
-          activate(prev);
-        }
-      });
-    });
-  }
+      const trigger = item.querySelector('.am-journey-trigger');
+      if (!trigger) return;
 
-  function initExperienceNarrative() {
-    const stages = Array.from(document.querySelectorAll('[data-exp-stage]'));
-    const layers = Array.from(document.querySelectorAll('[data-exp-visual]'));
-    const counterEl = document.getElementById('exp-stage-counter');
-    const captionEl = document.getElementById('exp-stage-caption');
-    const eyebrowEl = document.getElementById('exp-stage-eyebrow');
-    if (!stages.length || !layers.length) return;
-
-    const activateStage = (stageKey) => {
-      stages.forEach((st) => {
-        const isTarget = st.getAttribute('data-exp-stage') === stageKey;
-        st.classList.toggle('is-active', isTarget);
-        st.setAttribute('aria-current', isTarget ? 'step' : 'false');
-      });
-      layers.forEach((ly) =>
-        ly.classList.toggle('is-active', ly.getAttribute('data-exp-visual') === stageKey)
-      );
-
-      const activeStage = stages.find((st) => st.getAttribute('data-exp-stage') === stageKey);
-      if (activeStage) {
-        if (counterEl) counterEl.textContent = activeStage.getAttribute('data-stage-num') || stageKey;
-        if (captionEl) captionEl.textContent = activeStage.getAttribute('data-stage-caption') || '';
-        if (eyebrowEl) {
-          eyebrowEl.textContent = `ETAPA ${activeStage.getAttribute('data-stage-num') || stageKey} DE ${String(stages.length).padStart(2, '0')}`;
-        }
-      }
-    };
-
-    stages.forEach((st) => {
-      st.addEventListener('click', () => {
-        const key = st.getAttribute('data-exp-stage');
-        if (key) activateStage(key);
-      });
-      st.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const key = st.getAttribute('data-exp-stage');
-          if (key) activateStage(key);
-        }
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const key = entry.target.getAttribute('data-exp-stage');
-              if (key) activateStage(key);
-            }
-          });
-        },
-        { rootMargin: '-32% 0px -48% 0px', threshold: 0.12 }
-      );
-      stages.forEach((st) => observer.observe(st));
-    }
-  }
-
-  function initPlatformCapabilities() {
-    const tabs = Array.from(document.querySelectorAll('[data-platform-tab]'));
-    const panels = Array.from(document.querySelectorAll('[data-platform-panel]'));
-    const stageImg = document.getElementById('platform-stage-img');
-    const stageCaption = document.getElementById('platform-stage-caption');
-    if (!tabs.length || !panels.length) return;
-
-    const selectTab = (tab) => {
-      const key = tab.getAttribute('data-platform-tab');
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-        t.tabIndex = active ? 0 : -1;
-      });
-
-      panels.forEach((p) => {
-        const match = p.getAttribute('data-platform-panel') === key;
-        p.classList.toggle('hidden', !match);
-      });
-
-      const nextImg = tab.getAttribute('data-image');
-      const nextAlt = tab.getAttribute('data-alt') || '';
-      const nextCaption = tab.getAttribute('data-caption') || '';
-      if (stageImg && nextImg && stageImg.getAttribute('src') !== nextImg) {
-        const frame = stageImg.closest('.editorial-frame');
-        if (frame) frame.classList.remove('is-image-fallback');
-        stageImg.setAttribute('src', nextImg);
-        if (nextAlt) stageImg.setAttribute('alt', nextAlt);
-      }
-      if (stageCaption && nextCaption) {
-        stageCaption.textContent = nextCaption;
-      }
-    };
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => selectTab(tab));
-      tab.addEventListener('keydown', (event) => {
-        const index = tabs.indexOf(tab);
-        const destinations = {
-          ArrowUp: (index + tabs.length - 1) % tabs.length,
-          ArrowDown: (index + 1) % tabs.length,
+      trigger.addEventListener('click', () => activateStep(index));
+      trigger.addEventListener('keydown', (event) => {
+        const map = {
+          ArrowDown: (index + 1) % items.length,
+          ArrowUp: (index - 1 + items.length) % items.length,
           Home: 0,
-          End: tabs.length - 1
+          End: items.length - 1
         };
-        const destination = destinations[event.key];
-        if (typeof destination !== 'number') return;
+        const nextIdx = map[event.key];
+        if (typeof nextIdx !== 'number') return;
         event.preventDefault();
-        selectTab(tabs[destination]);
-        tabs[destination].focus();
+        activateStep(nextIdx);
+        const nextTrigger = items[nextIdx]?.querySelector('.am-journey-trigger');
+        if (nextTrigger) nextTrigger.focus();
       });
     });
+
+    activateStep(0);
   }
 
-  function animateCounter(el, target) {
-    if (!el) return;
-    const end = Number(target) || 0;
-    if (prefersReducedMotion || end <= 0) {
-      el.textContent = String(end);
-      return;
+  function renderAteliers(ateliers) {
+    const container = document.getElementById('am-atelier-list');
+    if (!container || !Array.isArray(ateliers) || !ateliers.length) return;
+
+    const activeAteliers = ateliers.filter((a) => a && a.active !== false);
+    if (!activeAteliers.length) return;
+
+    const fragment = document.createDocumentFragment();
+
+    activeAteliers.forEach((atelier) => {
+      const row = document.createElement('article');
+      row.className = 'am-atelier-row';
+
+      const header = document.createElement('div');
+      header.className = 'am-atelier-header';
+
+      const name = document.createElement('h3');
+      name.className = 'am-atelier-name';
+      name.textContent = atelier.name || 'Atelier Aura Motors';
+      header.appendChild(name);
+
+      if (atelier.principal || atelier.province) {
+        const badge = document.createElement('span');
+        badge.className = 'am-atelier-city';
+        badge.textContent = atelier.principal ? 'Sede Principal' : (atelier.province || 'Sede Activa');
+        header.appendChild(badge);
+      }
+
+      row.appendChild(header);
+
+      if (atelier.address) {
+        const addr = document.createElement('p');
+        addr.className = 'am-atelier-address';
+        addr.textContent = atelier.address;
+        row.appendChild(addr);
+      }
+
+      const metaParts = [atelier.hours, atelier.phone].filter(Boolean);
+      if (metaParts.length) {
+        const meta = document.createElement('p');
+        meta.className = 'am-atelier-meta';
+        meta.textContent = metaParts.join(' · ');
+        row.appendChild(meta);
+      }
+
+      const links = document.createElement('div');
+      links.className = 'am-atelier-links';
+
+      const bookLink = document.createElement('a');
+      bookLink.href = 'contacto.html#cita';
+      bookLink.textContent = 'Agendar visita →';
+      links.appendChild(bookLink);
+
+      if (typeof atelier.directionsUrl === 'string' && /^https?:\/\//i.test(atelier.directionsUrl)) {
+        const dirLink = document.createElement('a');
+        dirLink.href = atelier.directionsUrl;
+        dirLink.target = '_blank';
+        dirLink.rel = 'noopener noreferrer';
+        dirLink.textContent = 'Cómo llegar →';
+        links.appendChild(dirLink);
+      }
+
+      row.appendChild(links);
+      fragment.appendChild(row);
+    });
+
+    container.textContent = '';
+    container.appendChild(fragment);
+  }
+
+  async function initLiveData() {
+    const heroPulse = document.getElementById('am-hero-pulse');
+    const heroVehiclesEl = document.getElementById('hero-metric-vehicles');
+    const heroBrandsEl = document.getElementById('hero-metric-brands');
+    const heroAteliersEl = document.getElementById('hero-metric-ateliers');
+
+    const ledger = document.getElementById('am-fleet-ledger');
+    const ledgerVehiclesEl = document.getElementById('ledger-vehicles');
+    const ledgerNewEl = document.getElementById('ledger-new');
+    const ledgerUsedEl = document.getElementById('ledger-used');
+    const ledgerBrandsEl = document.getElementById('ledger-brands');
+
+    const [vehiclesRes, ateliersRes] = await Promise.allSettled([
+      fetch('/api/public/vehicles', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/public/ateliers', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null))
+    ]);
+
+    const vehiclesPayload = vehiclesRes.status === 'fulfilled' ? vehiclesRes.value : null;
+    const ateliersPayload = ateliersRes.status === 'fulfilled' ? ateliersRes.value : null;
+
+    const vehicles = Array.isArray(vehiclesPayload?.vehicles) ? vehiclesPayload.vehicles : [];
+    const ateliers = Array.isArray(ateliersPayload?.ateliers)
+      ? ateliersPayload.ateliers.filter((a) => a && a.active !== false)
+      : [];
+
+    if (ateliers.length) {
+      renderAteliers(ateliers);
     }
 
-    const duration = 850;
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = String(Math.round(end * eased));
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = String(end);
-      }
-    };
-
-    requestAnimationFrame(step);
-  }
-
-  async function initPublicMetrics() {
-    const section = document.getElementById('cifras-reales');
-    const vehiclesEl = document.getElementById('metric-vehicles');
-    const brandsEl = document.getElementById('metric-brands');
-    const modelsEl = document.getElementById('metric-models');
-    const locationsEl = document.getElementById('metric-locations');
-    const breakdownEl = document.getElementById('metric-breakdown');
-    if (!section) return;
-
-    try {
-      const res = await fetch('/api/public/vehicles', { credentials: 'same-origin' });
-      if (!res.ok) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      const payload = await res.json();
-      const vehicles = Array.isArray(payload.vehicles) ? payload.vehicles : [];
-
-      if (!vehicles.length) {
-        section.classList.add('hidden');
-        return;
-      }
-
+    if (vehicles.length) {
       const brands = new Set(vehicles.map((v) => String(v.brand || '').trim()).filter(Boolean));
-      const models = new Set(
-        vehicles
-          .map((v) => `${String(v.brand || '').trim()}:${String(v.model || v.title || '').trim()}`)
-          .filter((x) => x !== ':')
-      );
-      const locations = new Set(vehicles.map((v) => String(v.location || '').trim()).filter(Boolean));
       const newCount = vehicles.filter((v) => String(v.category || '').toLowerCase() === 'nuevo').length;
       const usedCount = vehicles.filter((v) => String(v.category || '').toLowerCase() === 'usado').length;
+      const locations = new Set(vehicles.map((v) => String(v.location || '').trim()).filter(Boolean));
+      const atelierCount = ateliers.length || Math.max(locations.size, 1);
 
-      const metricsData = [
-        { el: vehiclesEl, value: vehicles.length },
-        { el: brandsEl, value: brands.size },
-        { el: modelsEl, value: models.size },
-        { el: locationsEl, value: Math.max(locations.size, 1) }
-      ];
+      if (heroVehiclesEl) heroVehiclesEl.textContent = String(vehicles.length);
+      if (heroBrandsEl) heroBrandsEl.textContent = String(brands.size);
+      if (heroAteliersEl) heroAteliersEl.textContent = String(atelierCount);
+      if (heroPulse) heroPulse.hidden = false;
 
-      if (breakdownEl) {
-        const locList = Array.from(locations).join(' · ');
-        breakdownEl.textContent = `${newCount} unidades nuevas 0 km · ${usedCount} usados certificados${locList ? ` · Disponibilidad en ${locList}` : ''}`;
-      }
-
-      let animated = false;
-      const triggerNumbers = () => {
-        if (animated) return;
-        animated = true;
-        metricsData.forEach((m) => animateCounter(m.el, m.value));
-      };
-
-      if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              triggerNumbers();
-              obs.disconnect();
-            }
-          },
-          { threshold: 0.15 }
-        );
-        obs.observe(section);
-      } else {
-        triggerNumbers();
-      }
-    } catch {
-      section.classList.add('hidden');
-    }
-  }
-
-  function initGsapEditorialMotion() {
-    if (prefersReducedMotion || typeof window.gsap === 'undefined') return;
-    const gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(window.ScrollTrigger);
-    }
-
-    try {
-      const heroTargets = document.querySelectorAll('.hero-anim-item');
-      if (heroTargets.length) {
-        gsap.from(heroTargets, {
-          y: 22,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.09,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        });
-      }
-
-      const masthead = document.querySelector('.nosotros-hero-masthead');
-      if (masthead) {
-        gsap.from(masthead, {
-          y: 16,
-          opacity: 0,
-          duration: 1.05,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        });
-      }
-
-      if (typeof window.ScrollTrigger !== 'undefined') {
-        const heroMedia = document.querySelector('.nosotros-hero-media');
-        if (heroMedia) {
-          gsap.to(heroMedia, {
-            yPercent: 9,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.nosotros-hero',
-              start: 'top top',
-              end: 'bottom top',
-              scrub: true
-            }
-          });
-        }
-
-        document.querySelectorAll('.gsap-reveal').forEach((el) => {
-          gsap.from(el, {
-            y: 24,
-            opacity: 0,
-            duration: 0.72,
-            ease: 'power3.out',
-            immediateRender: false,
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 87%',
-              once: true
-            }
-          });
-        });
-
-        document.querySelectorAll('.gsap-media-reveal img').forEach((img) => {
-          gsap.from(img, {
-            scale: 1.06,
-            duration: 1.0,
-            ease: 'power2.out',
-            immediateRender: false,
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: img,
-              start: 'top 88%',
-              once: true
-            }
-          });
-        });
-
-        const immersiveImg = document.querySelector('.immersive-statement img');
-        if (immersiveImg) {
-          gsap.to(immersiveImg, {
-            yPercent: 9,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.immersive-statement',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          });
-        }
-      }
-    } catch {
-      // Fallback: elements stay visible naturally
+      if (ledgerVehiclesEl) ledgerVehiclesEl.textContent = String(vehicles.length);
+      if (ledgerNewEl) ledgerNewEl.textContent = String(newCount);
+      if (ledgerUsedEl) ledgerUsedEl.textContent = String(usedCount);
+      if (ledgerBrandsEl) ledgerBrandsEl.textContent = String(brands.size);
+      if (ledger) ledger.hidden = false;
     }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initReadingProgress();
-    initImageFallbacks();
-    initPhilosophySelector();
-    initExperienceNarrative();
-    initPlatformCapabilities();
-    initPublicMetrics();
-    initGsapEditorialMotion();
+    initMotionReveals();
+    initBoundedDepth();
+    initDivisionTabs();
+    initBuyingJourney();
+    initLiveData();
   });
 })();

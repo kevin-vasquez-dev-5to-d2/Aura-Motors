@@ -9,6 +9,7 @@
 Aura Motors soporta dos modos de operación con el mismo código backend:
 - **Modo Local (`npm run dev` / `npm start`):** El navegador accede directamente a Express (`127.0.0.1:3000`), que sirve estáticos, `/uploads`, `/api/*` y conecta a PostgreSQL local (`AuraMotorsDB`).
 - **Modo Cloudflare Workers + Origen Express (`AURA_WORKER_ORIGIN=true`):** El navegador accede al Worker (`aura-motors`), que sirve estáticos desde `ASSETS` (`.worker-assets`) y reenvía `/api/*`, `/uploads/vehicles/*` y `/__worker/health` a Express por VPC Service (`AURA_ORIGIN`) o HTTPS con token compartido.
+- **Modo Render Free + Cloudflare Pages (`RENDER=true`, `AURA_WORKER_ORIGIN=false`):** Perfil preparado para alojar el backend Express en Render Free (`0.0.0.0:$PORT`, `GET /health`, CORS estricto, cookie `SameSite=None; Secure`) conectado a Supabase PostgreSQL Free, con URL centralizada en `js/api-config.js`. Detalles, variables de entorno y limitaciones en [`docs/DESPLIEGUE_RENDER_FREE.md`](docs/DESPLIEGUE_RENDER_FREE.md).
 
 ```mermaid
 flowchart LR
