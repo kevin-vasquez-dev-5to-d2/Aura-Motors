@@ -1,5 +1,18 @@
 # Estado del enlace público
 
+## Backend activo en Render Free (2026-12-30)
+
+El backend Node.js/Express de Aura Motors quedó desplegado y verificado en **Render Free**:
+- **URL pública del backend:** `https://aura-motors-c5az.onrender.com`
+- **Health checks:** `https://aura-motors-c5az.onrender.com/health` y `/api/health` (`HTTP 200`, `"database":"connected"`)
+- **Base de datos:** Supabase PostgreSQL `17.12` vía Supavisor pooler IPv4 (`aws-2-us-east-1.pooler.supabase.com:6543`, rol `aura_app`, `PGSSLMODE=verify-full`, `PGSSLROOTCERT_PEM`).
+- **Rama desplegada:** `antigravity/continuidad-20261226` (con **Build Command** `npm ci` y **Start Command** `npm start`).
+- **Frontend:** `js/api-config.js` apunta en producción a `https://aura-motors-c5az.onrender.com` (y mantiene mismo origen en desarrollo local). CORS/CSRF autorizan `https://aura-motors.kevinazaeldelacruzvasquez34.workers.dev`. Ver detalles y limitaciones de Render Free en [`docs/DESPLIEGUE_RENDER_FREE.md`](docs/DESPLIEGUE_RENDER_FREE.md).
+
+---
+
+## Histórico — Túnel local previo (2026-12-10)
+
 El 10 de diciembre de 2026, Cloudflare confirmó que la versión `678b794a-b6ea-4c8d-b936-ecb388146a46` recibe el 100 % del tráfico. La página de inicio, el catálogo y la consulta de sesión respondieron HTTP 200 mediante el túnel de la PC. [Activación en Cloudflare](docs/IMPLEMENTACION_FINAL/15_MANUAL_ACTUALIZACION_PRODUCCION.md)
 
 Con Proton VPN activo en el mismo Wi-Fi, Express conectó con Supabase por el pooler IPv4 de transacciones en `6543` con el rol `aura_app` y TLS verificado. El arranque comprueba el `search_path` del rol porque el pooler puede cambiar la conexión física. La opción de sesión en `5432` sigue disponible y agotó su tiempo de conexión desde esta red.

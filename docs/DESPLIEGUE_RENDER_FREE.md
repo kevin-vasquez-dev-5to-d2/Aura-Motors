@@ -1,6 +1,6 @@
 # Despliegue del Backend en Render Free (Cloudflare Pages + Supabase)
 
-> **Estado actual:** Preparado y verificado localmente en modo de producción simulado (`RENDER=true`, `NODE_ENV=production`). Pendiente de autorización de commit/push, conexión en Render Dashboard y carga de secretos reales (sin credenciales en Git).
+> **Estado actual:** Desplegado y verificado en producción en **`https://aura-motors-c5az.onrender.com`** (Render Free, rama `antigravity/continuidad-20261226`, conectado a Supabase PostgreSQL `17.12` vía Supavisor pooler `6543` con `PGSSLMODE=verify-full` y `PGSSLROOTCERT_PEM`).
 
 ---
 
@@ -92,8 +92,8 @@ El pool en [`server/db.js`](../server/db.js) mantiene soporte para Supavisor (`5
 ## 5. Health Check
 
 Endpoints públicos sin caché (`Cache-Control: no-store`):
-- `GET /health`
-- `GET /api/health`
+- `https://aura-motors-c5az.onrender.com/health`
+- `https://aura-motors-c5az.onrender.com/api/health`
 
 Comportamiento:
 - Ejecuta `SELECT 1` sobre el pool activo de PostgreSQL.
@@ -106,7 +106,7 @@ Comportamiento:
 
 1. Toda la configuración de URL del backend en frontend está centralizada en [`js/api-config.js`](../js/api-config.js), cargado antes de `formularios.js` en las 14 páginas HTML públicas y portales.
 2. En desarrollo local (`localhost`, `127.0.0.1`, `[::1]`) usa mismo origen (`''`), preservando el flujo local sin cambios.
-3. Una vez que Render proporcione la URL pública real (`https://<servicio>.onrender.com`), asignar ese valor a `PRODUCTION_API_BASE_URL` en `js/api-config.js` (o inyectar `<meta name="aura-api-base" content="https://<servicio>.onrender.com">`).
+3. En producción, `PRODUCTION_API_BASE_URL` en `js/api-config.js` ya apunta a `https://aura-motors-c5az.onrender.com` (y también acepta `<meta name="aura-api-base" content="...">` o `window.__AURA_API_BASE__`).
 4. En modo cross-origin (`Cloudflare Pages` → `Render`):
    - `fetch` reescribe automáticamente rutas relativas `/api/*` y `/uploads/*` y establece `credentials: 'include'`.
    - `EventSource` (notificaciones SSE) añade `{ withCredentials: true }`.

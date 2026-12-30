@@ -7,7 +7,7 @@
  *   o window.__AURA_API_BASE__ = 'https://tu-backend.onrender.com';
  */
 (function () {
-  const PRODUCTION_API_BASE_URL = '';
+  const PRODUCTION_API_BASE_URL = 'https://aura-motors-c5az.onrender.com';
   const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
   function normalizeOrigin(raw) {
